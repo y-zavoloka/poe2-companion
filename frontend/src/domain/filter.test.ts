@@ -50,6 +50,9 @@ describe('portable configurations', () => {
     const document = parseConfig(configText(catalog, { ...defaults, audio: false }))
     expect(document.defaults.audio).toBe(false)
     expect(document.rules).toEqual(catalog.rules)
+    expect(
+      parseConfig(JSON.stringify({ ...catalog, currencyFamilies: null })).currencyFamilies,
+    ).toBeNull()
   })
 
   it('reports invalid settings before preview validation', () => {

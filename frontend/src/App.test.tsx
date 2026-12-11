@@ -85,18 +85,38 @@ function fakePreview(request: PreviewRequest): PreviewResponse {
   }
 }
 
-function mount() {
+function mount({
+  previewResponse,
+  initialPresets = [],
+  presetStorageUnavailable = false,
+}: {
+  previewResponse?: (
+    request: PreviewRequest,
+    signal?: AbortSignal | null,
+  ) => Promise<Response> | undefined
+  initialPresets?: SavedPreset[]
+  presetStorageUnavailable?: boolean
+} = {}) {
   const previews: PreviewRequest[] = []
-  let presets: SavedPreset[] = []
+  let presets = initialPresets
   const transport = vi.fn(async (url: string, init?: RequestInit) => {
     const method = init?.method ?? 'GET'
     if (url === '/api/v1/catalog') return Response.json(catalog)
     if (url === '/api/v1/filters/preview' && method === 'POST') {
       const request = JSON.parse(String(init?.body)) as PreviewRequest
       previews.push(request)
-      return Response.json(fakePreview(request))
+      return previewResponse?.(request, init?.signal) ?? Response.json(fakePreview(request))
     }
-    if (url === '/api/v1/presets' && method === 'GET') return Response.json(presets)
+    if (url.startsWith('/api/v1/presets?') && method === 'GET') {
+      if (presetStorageUnavailable) {
+        presetStorageUnavailable = false
+        return Response.json({ detail: 'Preset storage is unavailable.' }, { status: 503 })
+      }
+      const params = new URL(url, 'http://localhost').searchParams
+      const offset = Number(params.get('offset') ?? 0)
+      const limit = Number(params.get('limit') ?? 25)
+      return Response.json(presets.slice(offset, offset + limit))
+    }
     if (url === '/api/v1/presets' && method === 'POST') {
       const payload = JSON.parse(String(init?.body)) as Pick<
         SavedPreset,
@@ -142,12 +162,50 @@ describe('filter workshop', () => {
     ).toHaveValue('# maps\nShow\n')
   })
 
+  it('previews, inspects, and removes a custom drop', async () => {
+    const { user, previews } = mount()
+    await user.click(await screen.findByRole('button', { name: 'Add custom item' }))
+    const dialog = within(screen.getByRole('dialog', { name: 'Test an item' }))
+    await user.type(dialog.getByRole('combobox', { name: 'Base type' }), 'Unlisted Orb')
+    await user.type(dialog.getByRole('combobox', { name: 'Item class' }), 'Stackable Currency')
+    const stackSize = dialog.getByRole('spinbutton', { name: 'Stack size' })
+    await user.clear(stackSize)
+    await user.type(stackSize, '4')
+    await user.click(dialog.getByRole('button', { name: 'Add to scene' }))
+
+    const drop = await screen.findByRole('button', { name: /Unlisted Orb/ })
+    expect(previews.at(-1)?.customItems).toEqual([
+      expect.objectContaining({
+        name: 'Unlisted Orb',
+        BaseType: 'Unlisted Orb',
+        Class: 'Stackable Currency',
+        StackSize: 4,
+      }),
+    ])
+
+    await user.click(drop)
+    expect(drop).toHaveAttribute('aria-pressed', 'true')
+    const inspector = within(screen.getByRole('complementary', { name: 'Filter decision' }))
+    expect(inspector.getByRole('heading', { name: 'Unlisted Orb' })).toBeInTheDocument()
+    expect(inspector.getByText('Currency to pick up')).toBeInTheDocument()
+
+    await user.click(inspector.getByRole('button', { name: 'Remove custom item' }))
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: /Unlisted Orb/ })).not.toBeInTheDocument(),
+    )
+    expect(inspector.getByRole('heading', { name: 'Divine Orb' })).toBeInTheDocument()
+  })
+
   it('validates imports and stores presets through the generated API client', async () => {
     const { user, previews, transport } = mount()
     await user.click(await screen.findByRole('tab', { name: 'Configuration' }))
     const editor = screen.getByRole('textbox', { name: 'Configuration JSON' })
     await user.clear(editor)
     await user.paste('{"rules":[]}')
+
+    await user.click(screen.getByRole('tab', { name: 'Preview' }))
+    await user.click(screen.getByRole('tab', { name: 'Configuration' }))
+    expect(editor).toHaveValue('{"rules":[]}')
 
     await user.click(screen.getByRole('button', { name: 'Apply JSON' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid configuration')
@@ -169,5 +227,63 @@ describe('filter workshop', () => {
       '/api/v1/presets/preset-1',
       expect.objectContaining({ method: 'DELETE' }),
     )
+  })
+
+  it('keeps a newer settings choice when a portable import resolves out of order', async () => {
+    const importedPreview = Promise.withResolvers<Response>()
+    const { user, previews } = mount({
+      previewResponse: (request) => (request.catalog ? importedPreview.promise : undefined),
+    })
+    await user.click(await screen.findByRole('tab', { name: 'Configuration' }))
+    const editor = screen.getByRole('textbox', { name: 'Configuration JSON' })
+    const imported = { ...catalog, defaults: { ...catalog.defaults, audio: false } }
+    await user.clear(editor)
+    await user.paste(JSON.stringify(imported))
+    await user.click(screen.getByRole('button', { name: 'Apply JSON' }))
+    await waitFor(() => expect(previews.at(-1)?.catalog?.defaults.audio).toBe(false))
+
+    const profile = screen.getByRole('combobox', { name: 'Profile' })
+    await user.selectOptions(profile, 'maps')
+    importedPreview.resolve(Response.json(fakePreview({ catalog: imported })))
+
+    await screen.findByText('Configuration import canceled because the preview changed.')
+    expect(profile).toHaveValue('maps')
+    expect(screen.getByRole('checkbox', { name: 'Filter sounds' })).toBeChecked()
+  })
+
+  it('loads saved presets beyond the first page', async () => {
+    const initialPresets = Array.from({ length: 26 }, (_, index): SavedPreset => ({
+      id: `preset-${index}`,
+      name: `Test preset ${index + 1}`,
+      createdAt: '2026-12-12T01:00:00Z',
+      options: catalog.defaults,
+    }))
+    const { user, transport } = mount({ initialPresets })
+    await user.click(await screen.findByRole('tab', { name: 'Configuration' }))
+    expect(await screen.findByRole('button', { name: 'Load Test preset 25' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Load Test preset 26' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Load more presets' }))
+    expect(await screen.findByRole('button', { name: 'Load Test preset 26' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Load Test preset 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Load more presets' })).not.toBeInTheDocument()
+    expect(transport).toHaveBeenCalledWith(
+      '/api/v1/presets?limit=25&offset=25',
+      expect.objectContaining({ method: 'GET' }),
+    )
+  })
+
+  it('keeps portable configuration available when preset storage is unavailable', async () => {
+    const { user } = mount({ presetStorageUnavailable: true })
+    await user.click(await screen.findByRole('tab', { name: 'Configuration' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Preset storage is unavailable.')
+    await user.type(screen.getByRole('textbox', { name: 'Preset name' }), 'Campaign')
+    const save = screen.getByRole('button', { name: 'Save preset' })
+    expect(save).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Download JSON' })).toBeEnabled()
+
+    await user.click(screen.getByRole('button', { name: 'Retry presets' }))
+    await screen.findByText('No presets saved.')
+    expect(save).toBeEnabled()
   })
 })

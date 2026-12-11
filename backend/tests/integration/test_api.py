@@ -80,6 +80,20 @@ def test_portable_preview_matches_documented_response(client):
     assert result.json() == PREVIEW_SAMPLE
 
 
+def test_preview_compression_keeps_the_same_response_body(client):
+    path = "/api/v1/filters/preview"
+    request = {"scenarioId": "highlights"}
+    plain = client.post(path, json=request, headers={"Accept-Encoding": "identity"})
+    compressed = client.post(path, json=request, headers={"Accept-Encoding": "gzip"})
+
+    assert plain.status_code == compressed.status_code == 200
+    assert "content-encoding" not in plain.headers
+    assert compressed.headers["content-encoding"] == "gzip"
+    assert "accept-encoding" in compressed.headers["vary"].lower()
+    assert int(compressed.headers["content-length"]) < int(plain.headers["content-length"])
+    assert compressed.content == plain.content
+
+
 def test_compiled_download_and_preview_use_identical_text(client):
     catalog = client.get("/api/v1/catalog").json()
     custom_item = {

@@ -12,5 +12,12 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     setupFiles: ['./src/test-setup.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/api/generated.ts', 'src/**/*.test.{ts,tsx}', 'src/test-setup.ts'],
+      reporter: ['text', 'html', 'json-summary'],
+      thresholds: { lines: 65, branches: 60 },
+    },
   },
 })

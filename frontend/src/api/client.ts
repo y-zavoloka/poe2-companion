@@ -1,5 +1,5 @@
 import { createPreset, deletePreset, getCatalog, listPresets, previewFilter } from './generated'
-import type { PresetCreate, PreviewRequest } from './generated'
+import type { ListPresetsParams, PresetCreate, PreviewRequest } from './generated'
 
 export type {
   Catalog,
@@ -16,7 +16,7 @@ export type {
 export const api = {
   catalog: (signal?: AbortSignal) => getCatalog({ signal }),
   preview: (body: PreviewRequest, signal?: AbortSignal) => previewFilter(body, { signal }),
-  presets: (signal?: AbortSignal) => listPresets(undefined, { signal }),
+  presets: (page: ListPresetsParams, signal?: AbortSignal) => listPresets(page, { signal }),
   savePreset: (body: PresetCreate) => createPreset(body),
   deletePreset: (presetId: string) => deletePreset(presetId),
 }

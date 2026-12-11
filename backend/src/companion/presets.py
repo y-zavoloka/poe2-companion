@@ -10,10 +10,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.responses import Response
 
+from .catalog import compile_catalog
 from .db import Preset
 from .examples import SAMPLE_PRESET, SAMPLE_PRESET_REQUEST
-from .filter_engine import compile_filter
-from .filters import effective_catalog
 from .models import PresetCreate, SavedPreset
 from .problems import DATABASE_UNAVAILABLE, INVALID_INPUT, PRESET_NOT_FOUND, ApiProblem, documented
 
@@ -111,15 +110,15 @@ def create_preset(
     ],
     session: DatabaseSession,
 ) -> SavedPreset:
-    options = request.options.model_dump(by_alias=True)
-    catalog = effective_catalog(request.catalog)
     try:
-        compile_filter(catalog, options)
+        catalog, compiled = compile_catalog(request.catalog, request.options)
     except ValueError as exc:
         raise ApiProblem(422, str(exc)) from exc
 
     preset = Preset(
-        name=request.name, options=options, catalog=catalog if request.catalog is not None else None
+        name=request.name,
+        options=compiled["options"],
+        catalog=catalog if request.catalog is not None else None,
     )
     session.add(preset)
     session.flush()

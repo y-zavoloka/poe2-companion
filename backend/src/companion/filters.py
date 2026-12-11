@@ -4,28 +4,18 @@ from typing import Annotated, Any, Literal
 from fastapi import APIRouter, Body
 from starlette.responses import PlainTextResponse
 
+from .catalog import BUILT_IN_CATALOG, compile_catalog
 from .examples import COMPILED_SAMPLE, PREVIEW_SAMPLE, SAMPLE_CATALOG
-from .filter_engine import compile_filter, evaluate, load_catalog
+from .filter_engine import evaluate
 from .models import Catalog, CompileRequest, PreviewRequest, PreviewResponse
 from .problems import INVALID_INPUT, ApiProblem, documented
 
 router = APIRouter(prefix="/api/v1")
-BUILT_IN_CATALOG = load_catalog()
-
-
-def effective_catalog(catalog: Catalog | None) -> dict[str, Any]:
-    if catalog is None:
-        return BUILT_IN_CATALOG
-    return catalog.model_dump(mode="json", by_alias=True, exclude_none=True)
 
 
 def compile_request(request: CompileRequest) -> tuple[dict[str, Any], dict[str, Any]]:
-    catalog = effective_catalog(request.catalog)
-    overrides = (
-        request.options.model_dump(by_alias=True, exclude_none=True) if request.options else {}
-    )
     try:
-        return catalog, compile_filter(catalog, overrides)
+        return compile_catalog(request.catalog, request.options)
     except ValueError as exc:
         raise ApiProblem(422, str(exc)) from exc
 

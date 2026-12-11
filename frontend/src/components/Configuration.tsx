@@ -1,5 +1,5 @@
 import { formatDistanceToNowStrict, parseISO } from 'date-fns'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Catalog, FilterOptions, SavedPreset } from '../api/client'
 import { configText, parseConfig } from '../domain/config'
@@ -10,7 +10,10 @@ interface ConfigurationProps {
   options: FilterOptions
   presets: SavedPreset[] | undefined
   presetError: Error | null
-  onApply: (catalog: Catalog) => Promise<void>
+  loadingMorePresets: boolean
+  onMorePresets: (() => void) | undefined
+  onRetryPresets: () => void
+  onApply: (readCatalog: () => Promise<Catalog>) => Promise<boolean>
   onReset: () => void
   onSave: (name: string) => Promise<void>
   onLoad: (preset: SavedPreset) => void
@@ -22,25 +25,34 @@ export function Configuration({
   options,
   presets,
   presetError,
+  loadingMorePresets,
+  onMorePresets,
+  onRetryPresets,
   onApply,
   onReset,
   onSave,
   onLoad,
   onDelete,
 }: ConfigurationProps) {
-  const snapshot = configText(catalog, options)
+  const snapshot = useMemo(() => configText(catalog, options), [catalog, options])
   const [draft, setDraft] = useState<string | undefined>()
   const [presetName, setPresetName] = useState('')
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState<{ text: string; error?: boolean }>()
   const filePicker = useRef<HTMLInputElement>(null)
 
-  async function act(work: () => Promise<void>, success: string) {
+  async function act(work: () => Promise<boolean | void>, success: string) {
+    if (pending) return
     setPending(true)
     setMessage(undefined)
     try {
-      await work()
-      setMessage({ text: success })
+      const applied = await work()
+      setMessage({
+        text:
+          applied === false
+            ? 'Configuration import canceled because the preview changed.'
+            : success,
+      })
     } catch (error) {
       setMessage({
         text: error instanceof Error ? error.message : 'The request failed.',
@@ -51,11 +63,15 @@ export function Configuration({
     }
   }
 
-  async function apply(text: string) {
-    setDraft(text)
+  async function apply(read: () => string | Promise<string>) {
     await act(async () => {
-      await onApply(parseConfig(text))
-      setDraft(undefined)
+      const applied = await onApply(async () => {
+        const text = await read()
+        setDraft(text)
+        return parseConfig(text)
+      })
+      if (applied) setDraft(undefined)
+      return applied
     }, 'Configuration applied.')
   }
 
@@ -85,7 +101,7 @@ export function Configuration({
           type="button"
           className="button primary"
           disabled={pending}
-          onClick={() => void apply(draft ?? snapshot)}
+          onClick={() => void apply(() => draft ?? snapshot)}
         >
           Apply JSON
         </button>
@@ -107,9 +123,11 @@ export function Configuration({
             const file = event.target.files?.[0]
             event.target.value = ''
             if (file) {
-              void file
-                .text()
-                .then(apply, () => setMessage({ text: 'The file could not be read.', error: true }))
+              void apply(() =>
+                file.text().catch(() => {
+                  throw new Error('The file could not be read.')
+                }),
+              )
             }
           }}
         />
@@ -137,6 +155,7 @@ export function Configuration({
         className="config-editor"
         aria-label="Configuration JSON"
         value={draft ?? snapshot}
+        readOnly={pending}
         spellCheck={false}
         wrap="off"
         onChange={(event) => setDraft(event.target.value)}
@@ -163,13 +182,25 @@ export function Configuration({
               required
             />
           </label>
-          <button type="submit" className="button primary" disabled={pending || !presetName.trim()}>
+          <button
+            type="submit"
+            className="button primary"
+            disabled={pending || !presets || !presetName.trim()}
+          >
             Save preset
           </button>
         </form>
         {presetError && (
-          <p className="status-line error" role="alert">
+          <div className="status-line error" role="alert">
             {presetError.message}
+            <button type="button" className="button quiet compact" onClick={onRetryPresets}>
+              Retry presets
+            </button>
+          </div>
+        )}
+        {!presets && !presetError && (
+          <p className="panel-caption" role="status">
+            Loading presets…
           </p>
         )}
         {presets?.length === 0 && <p className="panel-caption">No presets saved.</p>}
@@ -210,6 +241,16 @@ export function Configuration({
               </li>
             ))}
           </ul>
+        )}
+        {onMorePresets && (
+          <button
+            type="button"
+            className="button secondary compact"
+            disabled={pending || loadingMorePresets}
+            onClick={onMorePresets}
+          >
+            {loadingMorePresets ? 'Loading more presets…' : 'Load more presets'}
+          </button>
         )}
       </section>
     </div>
