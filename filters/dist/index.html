@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Перегляд правил лут-фільтра Path of Exile 2, варіантів валюти та пріоритетів дропу.">
+  <title>PoE 2 Companion · Лут-фільтр</title>
+  <style>
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com */
+@font-face {
+  font-family: "Fontin Small Caps";
+  src: local("Fontin SmallCaps"), local("Fontin-SmallCaps");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #11111b;
+  --panel: #181825;
+  --raised: #1e1e2e;
+  --input: #161621;
+  --stroke: #35364a;
+  --stroke-strong: #51536d;
+  --text: #e5e8fa;
+  --muted: #a6adc8;
+  --quiet: #9399b2;
+  --accent: #fab387;
+  --accent-strong: #ffc49f;
+  --mint: #a6e3a1;
+  --danger: #f38ba8;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --item-font-scale: .04rem;
+  font-family: var(--sans);
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 26% -40%, #262034 0, transparent 66%),
+    var(--background);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+button, input, select, textarea { font: inherit; }
+button, select, input[type="checkbox"] { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a { color: var(--accent-strong); text-underline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+svg { flex-shrink: 0; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  background: #151520ed;
+  border-bottom: 1px solid #2f2e42;
+}
+
+.header-layout, .page-shell, .site-footer {
+  width: min(1440px, 100% - 64px);
+  margin-inline: auto;
+}
+
+.header-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+  gap: 20px;
+  padding-block: 13px;
+}
+
+.brand, .header-actions, .button, .field-inline, .arena-tools, .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand { gap: 12px; }
+.brand-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+  border: 1px solid #705447;
+  border-radius: 9px;
+  color: var(--accent-strong);
+  background: linear-gradient(145deg, #443044, #332631);
+  font-weight: 750;
+  font-size: 1rem;
+}
+.brand-title { display: block; font-weight: 700; letter-spacing: -.016em; }
+.brand-subtitle { display: block; color: var(--quiet); font-size: .75rem; }
+.header-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+
+.button {
+  display: inline-flex;
+  min-height: 39px;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 1px solid var(--stroke-strong);
+  border-radius: 7px;
+  color: var(--text);
+  background: #252536;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.button:hover:not(:disabled) { border-color: #70738e; background: #303045; }
+.button.primary {
+  border-color: var(--accent);
+  color: #221b20;
+  background: var(--accent);
+}
+.button.primary:hover:not(:disabled) {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+.button.quiet { background: transparent; }
+.button.compact { min-height: 33px; padding: 6px 9px; }
+.button svg { width: 16px; height: 16px; }
+
+.page-shell { padding-block: 33px 38px; }
+.page-intro { margin-bottom: 22px; }
+.intro-title {
+  color: #f3f1fe;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 725;
+  line-height: 1.1;
+  letter-spacing: -.042em;
+}
+.intro-description { margin-top: 8px; color: var(--muted); max-width: 72ch; }
+
+.currency-spotlight {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 13px;
+  padding: 12px 17px 14px;
+  border: 1px solid #54433e;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #242031, var(--panel) 75%);
+}
+.spotlight-heading, .spotlight-item {
+  display: flex;
+  align-items: center;
+}
+.spotlight-heading { justify-content: space-between; gap: 8px; }
+.spotlight-heading .button { min-height: 28px; }
+.spotlight-drops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.spotlight-item {
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+.spotlight-item:hover .loot-label { filter: brightness(1.08); }
+
+.settings-panel, .arena-panel, .inspector-panel, .content-card, .code-panel {
+  min-width: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.settings-panel { padding: 14px 17px; }
+.settings-description { margin-top: 9px; }
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr)) minmax(105px, .55fr) minmax(125px, .72fr);
+  align-items: end;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 5px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 620;
+}
+.field small { color: var(--quiet); font-size: .75rem; font-weight: 400; }
+.field-inline { min-height: 38px; align-content: center; }
+
+select, input:not([type="checkbox"]):not([type="file"]), textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--input);
+  font-size: 1rem;
+  font-weight: 500;
+}
+select, input:not([type="checkbox"]):not([type="file"]) { min-height: 37px; }
+select { padding-right: 23px; }
+input::placeholder { color: var(--quiet); }
+input[type="checkbox"] { width: 15px; height: 15px; margin: 0; flex: none; accent-color: var(--accent); }
+.check { width: fit-content; min-width: 0; min-height: 34px; color: var(--muted); font-size: .875rem; }
+
+.tab-strip {
+  display: flex;
+  gap: 4px;
+  margin-block: 18px 13px;
+  border-bottom: 1px solid var(--stroke);
+  overflow-x: auto;
+}
+.tab {
+  position: relative;
+  padding: 9px 13px 11px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  color: var(--muted);
+  background: transparent;
+  font-weight: 640;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.tab:hover { background: #272739; color: var(--text); }
+.tab[aria-selected="true"] { color: var(--accent-strong); }
+.tab[aria-selected="true"]::after {
+  position: absolute;
+  inset: auto 7px 0;
+  height: 2px;
+  content: "";
+  background: var(--accent);
+}
+.tab:focus-visible { outline-offset: -3px; }
+
+.currency-level-field { width: 104px; }
+.currency-families { padding: 0 17px 17px; }
+.currency-family {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 5fr);
+  gap: 16px;
+  align-items: start;
+  padding-block: 13px;
+  border-top: 1px solid var(--stroke);
+}
+.currency-family-title { font-size: 1rem; overflow-wrap: anywhere; }
+.currency-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.currency-tier { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.currency-tier .loot-label { justify-self: start; }
+.currency-rank { color: var(--muted); font-size: .875rem; font-weight: 700; }
+.currency-tier-status { color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
+.currency-tier.is-hidden .loot-label {
+  border: 1px dashed var(--stroke-strong);
+  color: var(--quiet);
+  background: var(--input);
+  box-shadow: none;
+  font-size: .75rem;
+}
+.currency-tier.is-hidden .currency-tier-status { color: var(--danger); }
+
+.preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 324px);
+  align-items: start;
+  gap: 16px;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 15px;
+  padding: 15px 17px 13px;
+}
+.panel-heading {
+  color: #f0eefb;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -.019em;
+}
+.panel-caption { margin-top: 2px; color: var(--muted); font-size: .875rem; }
+.arena-tools { flex-wrap: wrap; align-self: center; }
+.arena-panel > .arena-tools {
+  justify-content: space-between;
+  padding: 0 17px 13px;
+}
+.arena-panel > .arena-tools .preview-search { flex: 0 1 265px; }
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+  background: var(--input);
+}
+.segmented button {
+  min-height: 25px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 640;
+}
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"] {
+  border-color: #4c4e66;
+  color: var(--text);
+  background: #32344a;
+}
+
+.arena-toolbar {
+  display: grid;
+  grid-template-columns: minmax(132px, 1fr) 88px minmax(172px, auto);
+  align-items: end;
+  gap: 10px;
+  padding: 0 17px 13px;
+}
+.preview-search { min-width: 0; }
+.arena-toolbar > .check { min-height: 37px; line-height: 1.25; }
+
+.loot-board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 166px), 1fr));
+  grid-auto-rows: min-content;
+  align-content: center;
+  align-items: center;
+  gap: 19px 12px;
+  min-height: 347px;
+  padding: 26px 18px;
+  border-block: 1px solid #333646;
+  overflow: hidden;
+  background-color: #1e242a;
+  background-image:
+    radial-gradient(circle at 43% 47%, #354044b0, transparent 61%),
+    radial-gradient(ellipse at 77% 100%, #3933279e, transparent 45%),
+    radial-gradient(ellipse at 12% 16%, #3936249e, transparent 51%),
+    repeating-linear-gradient(147deg, transparent 0 4px, #0d11131f 5px 6px, transparent 7px 22px),
+    repeating-linear-gradient(29deg, transparent 0 43px, #11131654 45px 46px, transparent 48px 94px);
+}
+.loot-board[data-ground="light"] {
+  background-color: #74745f;
+  background-image:
+    radial-gradient(ellipse at 52% 35%, #b7ae8b, transparent 72%),
+    radial-gradient(ellipse at 6% 0%, #908d6c, transparent 60%),
+    radial-gradient(ellipse at 84% 100%, #575d56, transparent 57%),
+    repeating-linear-gradient(147deg, transparent 0 4px, #38382d29 5px 6px, transparent 7px 22px),
+    repeating-linear-gradient(29deg, transparent 0 40px, #3633273b 42px 44px, transparent 46px 84px);
+}
+.loot-board[data-ground="ash"] {
+  background-color: #292425;
+  background-image:
+    radial-gradient(ellipse at 8% 100%, #7450449c, transparent 52%),
+    radial-gradient(ellipse at 87% 11%, #594741a6, transparent 61%),
+    repeating-linear-gradient(153deg, transparent 0 6px, #130f103a 7px 9px, transparent 10px 21px),
+    repeating-linear-gradient(33deg, transparent 0 54px, #10101541 57px 59px, transparent 61px 104px);
+}
+.loot-board::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .38;
+  background:
+    radial-gradient(ellipse at 5% 18%, transparent 0 18%, #0a0c15 96%),
+    repeating-radial-gradient(ellipse at 10% 22%, #b1a39d36 0 1px, #1313155c 2px 3px, transparent 4px 8px);
+  mix-blend-mode: multiply;
+}
+
+.loot-item {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+}
+.loot-item:hover, .loot-item[aria-pressed="true"] {
+  border-color: #faf2e6b3;
+  background: #e6e9ff19;
+}
+.loot-item.has-beam { isolation: isolate; }
+.loot-item.has-beam::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  left: calc(50% - 3px);
+  top: -24px;
+  height: 29px;
+  width: 6px;
+  background: linear-gradient(0deg, var(--beam-color, white), transparent);
+  filter: drop-shadow(0 0 5px var(--beam-color, white));
+  opacity: .76;
+  pointer-events: none;
+}
+
+.loot-label {
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: .18em .38em;
+  border: 1px solid var(--item-border, transparent);
+  border-radius: 0;
+  color: var(--item-fg, #cdd6f4);
+  background-color: var(--item-bg, #181825e8);
+  box-shadow: 0 3px 7px #0005;
+  font-family: "Fontin Small Caps", Georgia, serif;
+  font-size: max(.75rem, calc(var(--item-game-font, 32) * var(--item-font-scale)));
+  font-weight: 400;
+  line-height: 1.17;
+  text-align: center;
+}
+.loot-label-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.loot-item .loot-label { justify-self: center; }
+.loot-footprint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 1.5rem;
+  margin-top: 4px;
+  color: #e5e8fa;
+  font-size: .75rem;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000, 0 1px 5px #000;
+}
+.loot-footprint-grid {
+  width: calc(7px * min(var(--footprint-width), 6));
+  height: calc(7px * min(var(--footprint-height), 5));
+  background: repeating-linear-gradient(90deg, #c4ccdf 0 5px, transparent 5px 7px);
+  mask-image: repeating-linear-gradient(#000 0 5px, transparent 5px 7px);
+}
+.loot-tier {
+  justify-self: center;
+  margin-top: 4px;
+  padding: 0 5px;
+  border: 1px solid #a6adc8a6;
+  color: #cdd6f4;
+  background: #11111b;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.loot-tier-high {
+  border-color: var(--item-tier-accent, #cba6f7);
+  color: var(--item-tier-accent, #cba6f7);
+}
+.loot-icon {
+  display: inline-block;
+  flex: none;
+  width: .54em;
+  height: .54em;
+  border: 1px solid #1e1e2eb7;
+  background: var(--icon-color, currentColor);
+  transform: rotate(45deg);
+}
+.loot-icon[data-shape="circle"] { border-radius: 50%; }
+.loot-icon[data-shape="square"] { transform: none; }
+.loot-icon[data-shape="triangle"] {
+  transform: none;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.loot-icon[data-shape="hexagon"] {
+  transform: none;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.loot-icon[data-shape="pentagon"] {
+  transform: none;
+  clip-path: polygon(50% 0, 100% 38%, 80% 100%, 20% 100%, 0 38%);
+}
+.loot-icon[data-shape="cross"] {
+  transform: none;
+  clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+}
+.loot-icon[data-shape="kite"] {
+  transform: none;
+  clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%);
+}
+.loot-icon[data-shape="raindrop"] {
+  border-radius: 0 50% 50%;
+}
+.loot-icon[data-shape="moon"] {
+  transform: none;
+  border-radius: 50%;
+  mask-image: radial-gradient(circle at 77% 32%, transparent 49%, black 52%);
+}
+.loot-icon[data-shape="upsidedownhouse"] {
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 100% 59%, 50% 100%, 0 59%);
+}
+.loot-icon[data-shape="star"] {
+  width: .7em;
+  height: .7em;
+  transform: none;
+  clip-path: polygon(50% 0, 63% 34%, 100% 38%, 72% 63%, 79% 100%, 50% 79%, 21% 100%, 28% 63%, 0 38%, 37% 34%);
+}
+.loot-item.is-hidden .loot-label {
+  border: 1px dashed #6c7086;
+  color: #bbbeda;
+  background: #272738e5;
+  box-shadow: none;
+  font-size: .75rem;
+}
+.loot-meta {
+  color: #e2dfec;
+  margin-top: 3px;
+  text-shadow: 0 1px 3px #000, 0 1px 5px #000;
+  font-size: .75rem;
+  line-height: 1.2;
+}
+
+.preview-stats, .status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-height: 40px;
+  padding: 8px 17px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.preview-stats strong, .status-line strong { color: var(--text); }
+.status-line[data-kind="error"], .status-line.error { color: var(--danger); }
+.status-line[data-kind="success"], .status-line.success { color: var(--mint); }
+
+.inspector-panel .panel-head { border-bottom: 1px solid #303145; }
+.inspector-body { padding: 15px 17px 17px; }
+.inspection-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.inspection-rule { margin-top: 6px; color: var(--text); font-size: .875rem; line-height: 1.35; }
+.inspection-id {
+  display: block;
+  margin-top: 3px;
+  color: var(--quiet);
+  font: .8125rem/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.inspector-body > .button { margin: 3px 5px 0 0; }
+.inspection-chip {
+  display: inline-flex;
+  width: fit-content;
+  margin-block: 6px;
+  padding: 2px 7px;
+  border: 1px solid #5a6656;
+  border-radius: 5px;
+  color: var(--mint);
+  background: #222d2d;
+  font-size: .875rem;
+  font-weight: 720;
+}
+.inspection-chip.concealed {
+  color: var(--muted);
+  border-color: #51516a;
+  background: #28283b;
+}
+.inspector-list { margin: 9px 0 12px; }
+.property-row {
+  display: grid;
+  grid-template-columns: minmax(74px, .85fr) minmax(0, 1fr);
+  gap: 10px;
+  padding-block: 5px;
+  border-bottom: 1px solid #2d2e40;
+  font-size: .875rem;
+}
+.property-row dt { color: var(--quiet); overflow-wrap: anywhere; }
+.property-row dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.condition-list { margin: 7px 0 12px; padding: 0; list-style: none; }
+.condition-list > li { padding-block: 3px; }
+.condition-code {
+  display: inline;
+  color: var(--accent-strong);
+  background: #302738;
+  box-decoration-break: clone;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font: .8125rem/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 21px 9px;
+  color: var(--muted);
+  text-align: center;
+  font-size: .875rem;
+}
+.loot-board .empty-state {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 10px 14px;
+  color: var(--text);
+  background: #181825ed;
+}
+
+.content-card, .code-panel { margin-bottom: 12px; overflow: hidden; }
+.content-card > :not(.panel-head):not(.rule-table):not(.filter-code):not(.config-editor):not(.status-line),
+.code-panel > :not(.panel-head):not(.filter-code):not(.status-line) { margin-inline: 17px; }
+.rule-table {
+  width: 100%;
+  border-top: 1px solid var(--stroke);
+  font-size: .875rem;
+}
+.rule-row + .rule-row { border-top: 1px solid #2f3044; }
+.rule-summary {
+  display: grid;
+  grid-template-columns: 28px 45px minmax(110px, 1fr) minmax(60px, 14rem) 13px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+.rule-summary::-webkit-details-marker { display: none; }
+.rule-summary:hover, .rule-row[open] .rule-summary { background: #242436; }
+.rule-summary:focus-visible { outline-offset: -2px; }
+.rule-summary::after {
+  content: "›";
+  justify-self: end;
+  color: var(--accent);
+  line-height: 1;
+  font-size: 1.15rem;
+}
+.rule-row[open] .rule-summary::after { transform: rotate(90deg); }
+.rule-order, .rule-id { color: var(--quiet); font: .75rem/1.45 var(--mono); }
+.rule-id, .rule-label { min-width: 0; overflow-wrap: anywhere; }
+.rule-action {
+  width: fit-content;
+  padding: 2px 5px;
+  border: 1px solid #526654;
+  border-radius: 4px;
+  color: var(--mint);
+  background: #23312e;
+  font: .75rem/1.3 var(--mono);
+}
+.rule-action.concealed { border-color: #4b4d67; color: var(--muted); background: #292a40; }
+.rule-details {
+  padding: 9px 16px 13px 99px;
+  background: #161623;
+}
+.rule-details .code-panel {
+  margin: 0;
+  padding: 10px;
+  border-radius: 6px;
+  color: var(--accent-strong);
+  font: .75rem/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rule-details .panel-caption { margin-top: 5px; }
+
+.config-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 4px 13px; }
+.import-label { cursor: pointer; }
+.import-label:has(+ input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.config-editor, .filter-code {
+  display: block;
+  width: calc(100% - 34px);
+  margin: 0 17px 16px;
+  padding: 10px 11px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: var(--input);
+  color: #dce3fa;
+  font: .8125rem/1.5 var(--mono);
+  tab-size: 2;
+}
+.config-editor { min-height: 310px; resize: vertical; }
+.filter-code { max-height: 530px; min-height: 90px; overflow: auto; white-space: pre; }
+
+.dialog {
+  width: min(480px, 100% - 28px);
+  max-height: calc(100% - 26px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--stroke-strong);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 15px 80px #0c0a13ba;
+}
+.dialog::backdrop { background: #0a0811b8; }
+#output-dialog { width: min(800px, 100% - 28px); }
+#output-dialog .filter-code { min-height: min(54vh, 520px); }
+#output-dialog .dialog-head { margin-bottom: 14px; }
+#custom-dialog { width: min(550px, 100% - 28px); }
+.dialog-head, .dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+}
+.dialog-head { border-bottom: 1px solid var(--stroke); }
+.dialog-footer { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--stroke); }
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 16px;
+}
+.custom-grid > .full { grid-column: 1 / -1; }
+.site-footer {
+  padding-block: 0 22px;
+  color: var(--quiet);
+  font-size: .75rem;
+}
+
+@media (max-width: 1040px) {
+  .header-layout, .page-shell, .site-footer { width: calc(100% - 40px); }
+  .preview-layout { grid-template-columns: minmax(0, 1fr) minmax(251px, 290px); }
+  .arena-toolbar { grid-template-columns: minmax(118px, 1fr) 76px minmax(172px, auto); }
+}
+
+@media (max-width: 840px) {
+  .settings-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .preview-layout { grid-template-columns: minmax(0, 1fr); }
+  .inspector-panel { min-height: 140px; }
+  .loot-board { min-height: 270px; }
+}
+
+@media (max-width: 620px) {
+  :root { --item-font-scale: .034rem; }
+  .header-layout, .page-shell, .site-footer { width: calc(100% - 24px); }
+  .header-layout { min-height: 60px; flex-wrap: wrap; gap: 7px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 31px; height: 31px; padding: 4px; border-radius: 7px; }
+  .brand-title { font-size: .875rem; }
+  .header-actions .button { min-height: 34px; padding: 5px 8px; }
+  .header-actions .button svg { width: 13px; height: 13px; }
+  .header-actions { gap: 4px; }
+  .page-shell { padding-top: 25px; }
+  .page-intro { margin-bottom: 16px; }
+  .currency-spotlight { padding: 10px 11px 11px; }
+  .spotlight-drops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .currency-families { padding-inline: 11px; }
+  .currency-family { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .currency-tiers { gap: 7px; }
+  .settings-panel { padding: 11px; }
+  .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tab { padding-inline: 9px; }
+  .panel-head { padding: 12px 11px 10px; }
+  .arena-toolbar { grid-template-columns: minmax(0, 1fr) 70px; padding: 0 11px 10px; gap: 7px; }
+  .ground-field { grid-column: 1 / -1; }
+  .ground-field .segmented { width: fit-content; }
+  .arena-panel > .arena-tools { padding: 0 11px 10px; }
+  .arena-panel > .arena-tools .preview-search { flex: 1 1 157px; }
+  .loot-board { grid-template-columns: repeat(auto-fill, minmax(min(100%, 135px), 1fr)); padding: 15px 8px; gap: 10px 4px; }
+  .preview-stats, .status-line { padding-inline: 10px; }
+  .config-editor, .filter-code { width: calc(100% - 22px); margin-inline: 11px; }
+  .config-editor { font-size: 1rem; }
+  .rule-summary { grid-template-columns: 23px 39px minmax(0, 1fr) 10px; gap: 7px; padding-inline: 9px; }
+  .rule-id { grid-column: 3; grid-row: 2; }
+  .rule-summary::after { grid-column: 4; grid-row: 1; }
+  .rule-details { padding-inline: 11px; }
+}
+
+@media (max-width: 450px) {
+  .currency-tiers { grid-template-columns: minmax(0, 1fr); }
+  .currency-tier {
+    grid-template-columns: minmax(0, 5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .currency-tier-status { grid-column: 2; }
+}
+
+@media (max-width: 360px) {
+  .header-layout { align-items: flex-start; }
+  .header-actions { flex-basis: 100%; justify-content: flex-start; }
+  .brand-subtitle { display: none; }
+  .settings-grid, .custom-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-layout">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 34 18 18 34 2 18Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M18 9 27 18 18 27 9 18Z" fill="currentColor" fill-opacity=".19" stroke="currentColor" stroke-width="1.5"/><path d="M18 13v10m-5-5h10" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><span class="brand-title">PoE 2 Companion</span><span class="brand-subtitle">Майстерня лут-фільтра</span></div>
+      </div>
+      <div class="header-actions">
+        <button class="button secondary" id="open-output" type="button">Код фільтра</button>
+        <button class="button primary" id="download-filter" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-3.5-3.5 3.5 3.5L13.5 9M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Завантажити .filter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-intro">
+      <h1 class="intro-title">Лут-фільтр</h1>
+      <p class="intro-description">Вибери профіль, перевір дроп на тестовій сцені й відкрий правило, яке спрацювало.</p>
+    </div>
+
+    <section class="currency-spotlight" id="currency-spotlight" aria-labelledby="currency-spotlight-title" hidden>
+      <div class="spotlight-heading">
+        <h2 class="panel-heading" id="currency-spotlight-title">Дорога валюта</h2>
+        <button class="button quiet compact" id="open-currency" type="button">Варіанти валют</button>
+      </div>
+      <div class="spotlight-drops" id="spotlight-drops"></div>
+    </section>
+
+    <section class="settings-panel" aria-label="Налаштування фільтра">
+      <div class="settings-grid">
+        <label class="field"><span>Профіль</span><select id="profile"><option value="start">Старт ліги</option><option value="maps">Строгі мапи</option></select></label>
+        <label class="field"><span>Білд</span><select id="build"></select></label>
+        <label class="field"><span>Палітра</span><select id="theme"></select></label>
+        <label class="field field-tier"><span id="map-tier-label">Робочий тир мап</span><input id="map-tier" type="number" min="1" max="15" step="1" inputmode="numeric"></label>
+        <label class="field-inline check"><input id="audio" type="checkbox"><span>Звуки фільтра</span></label>
+      </div>
+      <p id="build-description" class="panel-caption settings-description" hidden></p>
+    </section>
+
+    <nav class="tab-strip" role="tablist" aria-label="Розділи майстерні">
+      <button class="tab" id="preview-tab" role="tab" aria-controls="preview-panel" aria-selected="true" type="button">Прев’ю</button>
+      <button class="tab" id="currency-tab" role="tab" aria-controls="currency-panel" aria-selected="false" tabindex="-1" type="button">Валюта</button>
+      <button class="tab" id="rules-tab" role="tab" aria-controls="rules-panel" aria-selected="false" tabindex="-1" type="button">Правила</button>
+      <button class="tab" id="config-tab" role="tab" aria-controls="config-panel" aria-selected="false" tabindex="-1" type="button">Конфігурація</button>
+    </nav>
+
+    <p class="status-line" id="status" role="status" aria-live="polite" hidden></p>
+
+    <section class="tab-panel preview-layout" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
+      <section class="arena-panel" aria-labelledby="arena-title">
+        <div class="panel-head">
+          <div><h2 class="panel-heading" id="arena-title">Сцена дропу</h2><p class="panel-caption">Вибери предмет, щоб побачити результат фільтра.</p></div>
+          <button class="button secondary compact" id="open-custom" type="button">＋ Свій предмет</button>
+        </div>
+        <div class="arena-toolbar">
+          <label class="field scene-field"><span>Сцена</span><select id="scenario"></select></label>
+          <label class="field area-field"><span>Рівень зони</span><input id="area-level" type="number" min="1" max="100" step="1" inputmode="numeric"></label>
+          <div class="field ground-field"><span id="ground-label">Освітлення</span><div class="segmented" role="group" aria-labelledby="ground-label"><button type="button" data-ground="stone" aria-pressed="true">Темне</button><button type="button" data-ground="light" aria-pressed="false">Світле</button><button type="button" data-ground="ash" aria-pressed="false">Попіл</button></div></div>
+        </div>
+        <div class="arena-tools">
+          <label class="preview-search"><span class="sr-only">Знайти предмет</span><input id="preview-search" type="search" placeholder="Знайти предмет" autocomplete="off"></label>
+          <label class="check"><input id="show-hidden" type="checkbox"><span>Показати приховані</span></label>
+        </div>
+        <div class="loot-board" id="loot-board" data-ground="stone" aria-label="Предмети на сцені"></div>
+        <p class="preview-stats" id="preview-stats" aria-live="polite"></p>
+      </section>
+
+      <aside class="inspector-panel" id="inspector" aria-labelledby="inspector-title">
+        <div class="panel-head"><div><h2 class="panel-heading" id="inspector-title">Рішення фільтра</h2><p class="panel-caption">Перше правило, яке збіглося.</p></div></div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </section>
+
+    <section class="tab-panel content-card" id="currency-panel" role="tabpanel" aria-labelledby="currency-tab" hidden>
+      <div class="panel-head">
+        <div><h2 class="panel-heading">Три ранги орбів</h2><p class="panel-caption">Ранг показує різновид орба. Плашка й статус показують його пріоритет у поточному фільтрі.</p></div>
+        <label class="field currency-level-field"><span>Рівень зони</span><input id="currency-area-level" type="number" min="1" max="100" step="1" inputmode="numeric"></label>
+      </div>
+      <div id="currency-families" class="currency-families"></div>
+    </section>
+
+    <section class="tab-panel content-card" id="rules-panel" role="tabpanel" aria-labelledby="rules-tab" hidden>
+      <div class="panel-head">
+        <div><h2 class="panel-heading">Застосовані правила</h2><p class="panel-caption" id="rule-count"></p></div>
+        <label class="preview-search"><span class="sr-only">Пошук правила</span><input id="rules-search" type="search" placeholder="Назва, ID або умова" autocomplete="off"></label>
+      </div>
+      <div id="rule-table" class="rule-table"></div>
+    </section>
+
+    <section class="tab-panel content-card" id="config-panel" role="tabpanel" aria-labelledby="config-tab" hidden>
+      <div class="panel-head"><div><h2 class="panel-heading">Конфігурація</h2><p class="panel-caption">JSON містить правила, палітри, білди, родини валют і тестові сцени. Зміни застосовуються після перевірки.</p></div></div>
+      <div class="config-actions">
+        <button class="button primary" id="apply-config" type="button">Застосувати JSON</button>
+        <button class="button secondary" id="open-import" type="button">Імпортувати JSON</button><input id="import-config" type="file" accept=".json,application/json" hidden>
+        <button class="button secondary" id="export-config" type="button">Завантажити JSON</button>
+        <button class="button quiet" id="reset-config" type="button">Початковий конфіг</button>
+      </div>
+      <label class="sr-only" for="config-editor">Редактор JSON</label>
+      <textarea class="config-editor" id="config-editor" spellcheck="false" wrap="off"></textarea>
+      <p class="status-line" id="config-status" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="output-dialog" aria-labelledby="output-title">
+    <div class="dialog-head"><div><h2 class="panel-heading" id="output-title">Готовий .filter</h2><p id="output-name" class="panel-caption"></p></div><form method="dialog"><button class="button quiet compact" aria-label="Закрити код фільтра">✕</button></form></div>
+    <label class="sr-only" for="filter-code">Текст згенерованого .filter</label>
+    <textarea id="filter-code" class="filter-code" readonly spellcheck="false" wrap="off"></textarea>
+    <p class="status-line" id="output-status" role="status" aria-live="polite" hidden></p>
+    <div class="dialog-footer"><button class="button secondary" id="copy-filter" type="button">Копіювати</button><button class="button primary" id="download-output" type="button">Завантажити .filter</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="custom-dialog" aria-labelledby="custom-title">
+    <form id="custom-form">
+      <div class="dialog-head"><div><h2 class="panel-heading" id="custom-title">Свій предмет</h2><p class="panel-caption">Вибери відому базу або вкажи її клас. Для перевірки розміру потрібні ширина й висота в клітинках.</p></div><button class="button quiet compact" id="close-custom" aria-label="Закрити форму предмета" type="button">✕</button></div>
+      <div class="custom-grid">
+        <label class="field"><span>BaseType</span><input name="BaseType" list="custom-bases" required maxlength="120"><datalist id="custom-bases"></datalist></label>
+        <label class="field"><span>Class</span><input name="Class" list="custom-classes" required maxlength="64"><datalist id="custom-classes"></datalist></label>
+        <label class="field"><span>Rarity</span><select name="Rarity"><option>Normal</option><option>Magic</option><option>Rare</option><option>Unique</option></select></label>
+        <label class="field"><span>ItemLevel</span><input name="ItemLevel" type="number" min="0" max="100"></label>
+        <label class="field"><span>GemLevel</span><input name="GemLevel" type="number" min="0" max="30"></label>
+        <label class="field"><span>WaystoneTier</span><input name="WaystoneTier" type="number" min="0" max="16"></label>
+        <label class="field"><span>StackSize</span><input name="StackSize" type="number" min="1" value="1"></label>
+        <label class="field"><span>UnidentifiedItemTier</span><input name="UnidentifiedItemTier" type="number" min="0" max="10"></label>
+        <label class="field"><span>Width · клітинки</span><input name="Width" type="number" min="1" max="6"></label>
+        <label class="field"><span>Height · клітинки</span><input name="Height" type="number" min="1" max="5"></label>
+        <label class="field"><span>Sockets</span><input name="Sockets" type="number" min="0" max="6"></label>
+        <label class="field"><span>Quality</span><input name="Quality" type="number" min="0" max="100"></label>
+        <label class="check"><input name="Identified" type="checkbox"><span>Identified</span></label>
+        <label class="check"><input name="Corrupted" type="checkbox"><span>Corrupted</span></label>
+        <label class="check"><input name="Mirrored" type="checkbox"><span>Mirrored</span></label>
+      </div>
+      <p id="custom-status" class="status-line" role="status" aria-live="polite" hidden></p>
+      <div class="dialog-footer"><button class="button secondary" type="button" id="cancel-custom">Скасувати</button><button class="button primary" type="submit">Додати на сцену</button></div>
+    </form>
+  </dialog>
+
+  <noscript><p>Для генератора й прев’ю потрібно ввімкнути JavaScript.</p></noscript>
+  <script>
+window.FILTER_DATA = {"defaults":{"profile":"start","theme":"green","build":"generic","mapTier":15,"audio":true},"builds":{"generic":{"label":"Універсальний старт","description":"Для першого персонажа без обраного архетипу. Цінні бази, екіпа кампанії та матеріали залишаються видимими.","weaponClasses":[],"gearClasses":[],"focusBases":[]},"chaos-lich":{"label":"Lich · ED / Contagion","description":"Бази для chaos-кастера з акцентом на wand, staff та focus.","weaponClasses":["Wands","Staves"],"gearClasses":["Foci"],"focusBases":["Twisted Wand","Withered Wand","Perching Staff","Sacred Focus","Vile Robe"]},"lightning-arrow":{"label":"Deadeye · Lightning Arrow","description":"Бази луків і сагайдаків для прокачування, далі вибіркові бази для мап.","weaponClasses":["Bows"],"gearClasses":["Quivers"],"focusBases":["Heartwood Shortbow","Gemini Bow","Warmonger Bow","Primed Quiver","Visceral Quiver"]},"shield-wall":{"label":"Warbringer · Shield Wall","description":"Одноручні булави на ранній етап і щити на перехід до Shield Wall.","weaponClasses":["One Hand Maces"],"gearClasses":["Shields"],"focusBases":["Tawhoan Tower Shield","Intricate Crest Shield","Glacial Fortress","Aberrant Sledge"]},"whirling-titan":{"label":"Titan · Whirling Assault","description":"Боєві посохи для Whirling Assault, із вибірковими базами для мап.","weaponClasses":["Quarterstaves"],"gearClasses":[],"focusBases":["Skullcrusher Quarterstaff","Razor Quarterstaff","Striking Quarterstaff","Warding Quarterstaff"]}},"themes":{"green":{"label":"Mocha · Зелень і бурштин","styles":{"jackpot":{"fontSize":45,"text":"#1E1E2E","background":"#F9E2AFFF","border":"#45475A","sound":{"id":6,"volume":220},"icon":{"size":0,"color":"Yellow","shape":"Star"},"beam":{"color":"Yellow","temporary":false}},"valuable":{"fontSize":43,"text":"#1E1E2E","background":"#FAB387FF","border":"#45475A","sound":{"id":3,"volume":125},"icon":{"size":1,"color":"Orange","shape":"Diamond"},"beam":{"color":"Orange","temporary":true}},"check":{"fontSize":39,"text":"#1E1E2E","background":"#CBA6F7FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"currency":{"fontSize":33,"text":"#F2CDCD","background":"#1E1E2EE6","border":"#F2CDCD"},"quietCurrency":{"fontSize":25,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"own":{"fontSize":37,"text":"#A6E3A1","background":"#313244F2","border":"#A6E3A1"},"trade":{"fontSize":32,"text":"#89B4FA","background":"#1E1E2EE6","border":"#6C7086"},"tradeCompact":{"fontSize":35,"text":"#89B4FA","background":"#313244","border":"#89B4FA"},"tradeMedium":{"fontSize":27,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"craftGreater":{"fontSize":35,"text":"#F2CDCD","background":"#181825EB","border":"#F2CDCD"},"craftEnhanced":{"fontSize":38,"text":"#F2CDCD","background":"#313244F7","border":"#F2CDCD"},"ownPrime":{"fontSize":42,"text":"#1E1E2E","background":"#A6E3A1FF","border":"#45475A","icon":{"size":1,"color":"Green","shape":"Diamond"}},"tradePrime":{"fontSize":40,"text":"#1E1E2E","background":"#89B4FAFF","border":"#45475A","icon":{"size":2,"color":"Blue","shape":"Circle"}},"tradeTierFour":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EEB","border":"#89B4FA"},"salvage":{"fontSize":27,"text":"#89DCEB","background":"#1E1E2ED9","border":"#6C7086"},"utility":{"fontSize":22,"text":"#BAC2DE","background":"#11111BC0","border":"#00000000"},"gem":{"fontSize":29,"text":"#94E2D5","background":"#1E1E2ED9","border":"#6C7086"},"gemProgress":{"fontSize":36,"text":"#94E2D5","background":"#313244F2","border":"#94E2D5"},"gemRare":{"fontSize":43,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","sound":{"id":3,"volume":115},"icon":{"size":1,"color":"Cyan","shape":"Triangle"},"beam":{"color":"Cyan","temporary":true}},"map":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EE6","border":"#89B4FA"},"mapReserve":{"fontSize":26,"text":"#A6ADC8","background":"#11111BD6","border":"#6C7086"},"mapHigh":{"fontSize":41,"text":"#1E1E2E","background":"#B4BEFEFF","border":"#45475A","icon":{"size":1,"color":"Blue","shape":"Square"}},"fragment":{"fontSize":36,"text":"#FAB387","background":"#1E1E2EE6","border":"#6C7086","icon":{"size":2,"color":"Orange","shape":"Hexagon"}},"quiet":{"fontSize":24,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"unknown":{"fontSize":40,"text":"#1E1E2E","background":"#CBA6F7FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"quest":{"fontSize":41,"text":"#A6E3A1","background":"#313244FF","border":"#A6E3A1","icon":{"size":1,"color":"Green","shape":"Cross"}}}},"ice":{"label":"Mocha · Крижана","styles":{"jackpot":{"fontSize":45,"text":"#1E1E2E","background":"#F9E2AFFF","border":"#45475A","sound":{"id":6,"volume":220},"icon":{"size":0,"color":"Yellow","shape":"Star"},"beam":{"color":"Yellow","temporary":false}},"valuable":{"fontSize":43,"text":"#1E1E2E","background":"#FAB387FF","border":"#45475A","sound":{"id":3,"volume":125},"icon":{"size":1,"color":"Orange","shape":"Diamond"},"beam":{"color":"Orange","temporary":true}},"check":{"fontSize":39,"text":"#1E1E2E","background":"#F38BA8FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"currency":{"fontSize":33,"text":"#74C7EC","background":"#1E1E2EE6","border":"#74C7EC"},"quietCurrency":{"fontSize":25,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"own":{"fontSize":37,"text":"#89DCEB","background":"#313244F2","border":"#89DCEB"},"trade":{"fontSize":32,"text":"#89B4FA","background":"#1E1E2EE6","border":"#6C7086"},"tradeCompact":{"fontSize":35,"text":"#89B4FA","background":"#313244","border":"#89B4FA"},"tradeMedium":{"fontSize":27,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"craftGreater":{"fontSize":35,"text":"#74C7EC","background":"#181825EB","border":"#74C7EC"},"craftEnhanced":{"fontSize":38,"text":"#74C7EC","background":"#313244F7","border":"#74C7EC"},"ownPrime":{"fontSize":42,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","icon":{"size":1,"color":"Cyan","shape":"Diamond"}},"tradePrime":{"fontSize":40,"text":"#1E1E2E","background":"#89B4FAFF","border":"#45475A","icon":{"size":2,"color":"Blue","shape":"Circle"}},"tradeTierFour":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EEB","border":"#89B4FA"},"salvage":{"fontSize":27,"text":"#89DCEB","background":"#1E1E2ED9","border":"#6C7086"},"utility":{"fontSize":22,"text":"#BAC2DE","background":"#11111BC0","border":"#00000000"},"gem":{"fontSize":29,"text":"#94E2D5","background":"#1E1E2ED9","border":"#6C7086"},"gemProgress":{"fontSize":36,"text":"#94E2D5","background":"#313244F2","border":"#94E2D5"},"gemRare":{"fontSize":43,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","sound":{"id":3,"volume":115},"icon":{"size":1,"color":"Cyan","shape":"Triangle"},"beam":{"color":"Cyan","temporary":true}},"map":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EE6","border":"#89B4FA"},"mapReserve":{"fontSize":26,"text":"#A6ADC8","background":"#11111BD6","border":"#6C7086"},"mapHigh":{"fontSize":41,"text":"#1E1E2E","background":"#B4BEFEFF","border":"#45475A","icon":{"size":1,"color":"Blue","shape":"Square"}},"fragment":{"fontSize":36,"text":"#FAB387","background":"#1E1E2EE6","border":"#6C7086","icon":{"size":2,"color":"Orange","shape":"Hexagon"}},"quiet":{"fontSize":24,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"unknown":{"fontSize":40,"text":"#1E1E2E","background":"#F38BA8FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"quest":{"fontSize":41,"text":"#A6E3A1","background":"#313244FF","border":"#A6E3A1","icon":{"size":1,"color":"Green","shape":"Cross"}}}},"peach":{"label":"Mocha · Персик і бірюза","styles":{"jackpot":{"fontSize":45,"text":"#1E1E2E","background":"#F9E2AFFF","border":"#45475A","sound":{"id":6,"volume":220},"icon":{"size":0,"color":"Yellow","shape":"Star"},"beam":{"color":"Yellow","temporary":false}},"valuable":{"fontSize":43,"text":"#1E1E2E","background":"#F5E0DCFF","border":"#45475A","sound":{"id":3,"volume":125},"icon":{"size":1,"color":"Orange","shape":"Diamond"},"beam":{"color":"Orange","temporary":true}},"check":{"fontSize":39,"text":"#1E1E2E","background":"#CBA6F7FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"currency":{"fontSize":33,"text":"#94E2D5","background":"#1E1E2EE6","border":"#94E2D5"},"quietCurrency":{"fontSize":25,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"own":{"fontSize":37,"text":"#FAB387","background":"#313244F2","border":"#FAB387"},"trade":{"fontSize":32,"text":"#F38BA8","background":"#1E1E2EE6","border":"#6C7086"},"tradeCompact":{"fontSize":35,"text":"#F38BA8","background":"#313244","border":"#F38BA8"},"tradeMedium":{"fontSize":27,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"craftGreater":{"fontSize":35,"text":"#94E2D5","background":"#181825EB","border":"#94E2D5"},"craftEnhanced":{"fontSize":38,"text":"#94E2D5","background":"#313244F7","border":"#94E2D5"},"ownPrime":{"fontSize":42,"text":"#1E1E2E","background":"#FAB387FF","border":"#45475A","icon":{"size":1,"color":"Orange","shape":"Diamond"}},"tradePrime":{"fontSize":40,"text":"#1E1E2E","background":"#F38BA8FF","border":"#45475A","icon":{"size":2,"color":"Pink","shape":"Circle"}},"tradeTierFour":{"fontSize":36,"text":"#F38BA8","background":"#1E1E2EEB","border":"#F38BA8"},"salvage":{"fontSize":27,"text":"#89DCEB","background":"#1E1E2ED9","border":"#6C7086"},"utility":{"fontSize":22,"text":"#BAC2DE","background":"#11111BC0","border":"#00000000"},"gem":{"fontSize":29,"text":"#94E2D5","background":"#1E1E2ED9","border":"#6C7086"},"gemProgress":{"fontSize":36,"text":"#94E2D5","background":"#313244F2","border":"#94E2D5"},"gemRare":{"fontSize":43,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","sound":{"id":3,"volume":115},"icon":{"size":1,"color":"Cyan","shape":"Triangle"},"beam":{"color":"Cyan","temporary":true}},"map":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EE6","border":"#89B4FA"},"mapReserve":{"fontSize":26,"text":"#A6ADC8","background":"#11111BD6","border":"#6C7086"},"mapHigh":{"fontSize":41,"text":"#1E1E2E","background":"#B4BEFEFF","border":"#45475A","icon":{"size":1,"color":"Blue","shape":"Square"}},"fragment":{"fontSize":36,"text":"#FAB387","background":"#1E1E2EE6","border":"#6C7086","icon":{"size":2,"color":"Orange","shape":"Hexagon"}},"quiet":{"fontSize":24,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"unknown":{"fontSize":40,"text":"#1E1E2E","background":"#CBA6F7FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"quest":{"fontSize":41,"text":"#A6E3A1","background":"#313244FF","border":"#A6E3A1","icon":{"size":1,"color":"Green","shape":"Cross"}}}},"plum":{"label":"Mocha · Слива й нефрит","styles":{"jackpot":{"fontSize":45,"text":"#1E1E2E","background":"#F9E2AFFF","border":"#45475A","sound":{"id":6,"volume":220},"icon":{"size":0,"color":"Yellow","shape":"Star"},"beam":{"color":"Yellow","temporary":false}},"valuable":{"fontSize":43,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","sound":{"id":3,"volume":125},"icon":{"size":1,"color":"Orange","shape":"Diamond"},"beam":{"color":"Orange","temporary":true}},"check":{"fontSize":39,"text":"#1E1E2E","background":"#FAB387FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"currency":{"fontSize":33,"text":"#A6E3A1","background":"#1E1E2EE6","border":"#A6E3A1"},"quietCurrency":{"fontSize":25,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"own":{"fontSize":37,"text":"#CBA6F7","background":"#11111BF2","border":"#CBA6F7"},"trade":{"fontSize":32,"text":"#74C7EC","background":"#1E1E2EE6","border":"#6C7086"},"tradeCompact":{"fontSize":35,"text":"#74C7EC","background":"#313244","border":"#74C7EC"},"tradeMedium":{"fontSize":27,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"craftGreater":{"fontSize":35,"text":"#A6E3A1","background":"#181825EB","border":"#A6E3A1"},"craftEnhanced":{"fontSize":38,"text":"#A6E3A1","background":"#313244F7","border":"#A6E3A1"},"ownPrime":{"fontSize":42,"text":"#1E1E2E","background":"#CBA6F7FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Diamond"}},"tradePrime":{"fontSize":40,"text":"#1E1E2E","background":"#74C7ECFF","border":"#45475A","icon":{"size":2,"color":"Cyan","shape":"Circle"}},"tradeTierFour":{"fontSize":36,"text":"#74C7EC","background":"#1E1E2EEB","border":"#74C7EC"},"salvage":{"fontSize":27,"text":"#89DCEB","background":"#1E1E2ED9","border":"#6C7086"},"utility":{"fontSize":22,"text":"#BAC2DE","background":"#11111BC0","border":"#00000000"},"gem":{"fontSize":29,"text":"#94E2D5","background":"#1E1E2ED9","border":"#6C7086"},"gemProgress":{"fontSize":36,"text":"#94E2D5","background":"#313244F2","border":"#94E2D5"},"gemRare":{"fontSize":43,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","sound":{"id":3,"volume":115},"icon":{"size":1,"color":"Cyan","shape":"Triangle"},"beam":{"color":"Cyan","temporary":true}},"map":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EE6","border":"#89B4FA"},"mapReserve":{"fontSize":26,"text":"#A6ADC8","background":"#11111BD6","border":"#6C7086"},"mapHigh":{"fontSize":41,"text":"#1E1E2E","background":"#B4BEFEFF","border":"#45475A","icon":{"size":1,"color":"Blue","shape":"Square"}},"fragment":{"fontSize":36,"text":"#FAB387","background":"#1E1E2EE6","border":"#6C7086","icon":{"size":2,"color":"Orange","shape":"Hexagon"}},"quiet":{"fontSize":24,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"unknown":{"fontSize":40,"text":"#1E1E2E","background":"#FAB387FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"quest":{"fontSize":41,"text":"#A6E3A1","background":"#313244FF","border":"#A6E3A1","icon":{"size":1,"color":"Green","shape":"Cross"}}}},"mono":{"label":"Mocha · Майже монохром","styles":{"jackpot":{"fontSize":45,"text":"#1E1E2E","background":"#F9E2AFFF","border":"#45475A","sound":{"id":6,"volume":220},"icon":{"size":0,"color":"Yellow","shape":"Star"},"beam":{"color":"Yellow","temporary":false}},"valuable":{"fontSize":43,"text":"#1E1E2E","background":"#F5E0DCFF","border":"#45475A","sound":{"id":3,"volume":125},"icon":{"size":1,"color":"Orange","shape":"Diamond"},"beam":{"color":"Orange","temporary":true}},"check":{"fontSize":39,"text":"#1E1E2E","background":"#F38BA8FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"currency":{"fontSize":33,"text":"#94E2D5","background":"#1E1E2EE6","border":"#94E2D5"},"quietCurrency":{"fontSize":25,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"own":{"fontSize":37,"text":"#CDD6F4","background":"#313244F2","border":"#CDD6F4"},"trade":{"fontSize":32,"text":"#A6ADC8","background":"#1E1E2EE6","border":"#6C7086"},"tradeCompact":{"fontSize":35,"text":"#A6ADC8","background":"#313244","border":"#A6ADC8"},"tradeMedium":{"fontSize":27,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"craftGreater":{"fontSize":35,"text":"#94E2D5","background":"#181825EB","border":"#94E2D5"},"craftEnhanced":{"fontSize":38,"text":"#94E2D5","background":"#313244F7","border":"#94E2D5"},"ownPrime":{"fontSize":42,"text":"#1E1E2E","background":"#CDD6F4FF","border":"#45475A","icon":{"size":1,"color":"White","shape":"Diamond"}},"tradePrime":{"fontSize":40,"text":"#1E1E2E","background":"#A6ADC8FF","border":"#45475A","icon":{"size":2,"color":"Grey","shape":"Circle"}},"tradeTierFour":{"fontSize":36,"text":"#A6ADC8","background":"#1E1E2EEB","border":"#A6ADC8"},"salvage":{"fontSize":27,"text":"#89DCEB","background":"#1E1E2ED9","border":"#6C7086"},"utility":{"fontSize":22,"text":"#BAC2DE","background":"#11111BC0","border":"#00000000"},"gem":{"fontSize":29,"text":"#94E2D5","background":"#1E1E2ED9","border":"#6C7086"},"gemProgress":{"fontSize":36,"text":"#94E2D5","background":"#313244F2","border":"#94E2D5"},"gemRare":{"fontSize":43,"text":"#1E1E2E","background":"#89DCEBFF","border":"#45475A","sound":{"id":3,"volume":115},"icon":{"size":1,"color":"Cyan","shape":"Triangle"},"beam":{"color":"Cyan","temporary":true}},"map":{"fontSize":36,"text":"#89B4FA","background":"#1E1E2EE6","border":"#89B4FA"},"mapReserve":{"fontSize":26,"text":"#A6ADC8","background":"#11111BD6","border":"#6C7086"},"mapHigh":{"fontSize":41,"text":"#1E1E2E","background":"#B4BEFEFF","border":"#45475A","icon":{"size":1,"color":"Blue","shape":"Square"}},"fragment":{"fontSize":36,"text":"#FAB387","background":"#1E1E2EE6","border":"#6C7086","icon":{"size":2,"color":"Orange","shape":"Hexagon"}},"quiet":{"fontSize":24,"text":"#A6ADC8","background":"#11111BD0","border":"#00000000"},"unknown":{"fontSize":40,"text":"#1E1E2E","background":"#F38BA8FF","border":"#45475A","icon":{"size":1,"color":"Purple","shape":"Pentagon"}},"quest":{"fontSize":41,"text":"#A6E3A1","background":"#313244FF","border":"#A6E3A1","icon":{"size":1,"color":"Green","shape":"Cross"}}}}},"rules":[{"id":"quest-items","label":"Квестові й локальні предмети","action":"Show","style":"quest","conditions":[["Class","==",["Quest Items","Instance Local Items"]]]},{"id":"currency-jackpot","label":"Найцінніша валюта","action":"Show","style":"jackpot","conditions":[["BaseType","==",["Hinekora's Lock","Mirror of Kalandra"]]]},{"id":"currency-valuable","label":"Дорога валюта за історією раннього ринку","action":"Show","style":"valuable","conditions":[["BaseType","==",["Divine Orb","Perfect Jeweller's Orb","Perfect Chaos Orb","Perfect Exalted Orb","Omen of Light","Omen of Whittling"]]]},{"id":"currency-watch","label":"Знайома валюта з мінливою ціною","action":"Show","style":"check","conditions":[["BaseType","==",["Fracturing Orb","Vaal Cultivation Orb"]]]},{"id":"league-bloodvials","label":"Bloodvials для перевірки ціни","action":"Show","style":"unknown","conditions":[["BaseType","==",["Bloodvial of Eldra","Bloodvial of Komaki","Bloodvial of Rithva"]]]},{"id":"league-forgemarks","label":"Матеріали Conquerors для крафту кампанії","action":"Show","style":"currency","conditions":[["BaseType","==",["Crimson Iron","Scarlet Hide","Vermilion Gold"]]]},{"id":"currency-enhanced-orbs","label":"Затребувані Greater та вибіркові Perfect Orbs","action":"Show","style":"craftEnhanced","conditions":[["BaseType","==",["Greater Chaos Orb","Greater Exalted Orb","Greater Jeweller's Orb","Perfect Orb of Augmentation","Perfect Orb of Transmutation","Perfect Regal Orb"]]]},{"id":"currency-greater-regal","label":"Greater Regal Orb","action":"Show","style":"craftGreater","conditions":[["BaseType","==","Greater Regal Orb"]]},{"id":"currency-greater-craft","label":"Greater Orbs для крафту","action":"Show","style":"currency","conditions":[["BaseType","==",["Greater Orb of Transmutation","Greater Orb of Augmentation"]]]},{"id":"currency-selected-craft","label":"Затребувані матеріали для крафту","action":"Show","style":"currency","conditions":[["BaseType","==",["Architect's Orb","Orb of Annulment","Omen of Abyssal Echoes","Orb of Extraction","Essence of Delirium","Essence of Horror","Essence of Hysteria"]]]},{"id":"currency-stacks","label":"Кампанійні матеріали великим стаком","action":"Show","style":"currency","conditions":[["BaseType","==",["Artificer's Shard","Orb of Augmentation","Orb of Transmutation","Regal Shard"]],["AreaLevel","\u003c=",64],["StackSize",">=",5]]},{"id":"currency-main","label":"Ходова валюта","action":"Show","style":"currency","conditions":[["BaseType","==",["Artificer's Orb","Chaos Orb","Exalted Orb","Gemcutter's Prism","Orb of Alchemy","Regal Orb","Vaal Orb"]]]},{"id":"gold-stack","label":"Велика купка золота","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Gold"]],["StackSize",">=",1500]]},{"id":"gold","label":"Золото тихою плашкою","action":"Show","style":"quiet","conditions":[["BaseType","==",["Gold"]]]},{"id":"gem-level-20","label":"Uncut Skill або Spirit від рівня 20","action":"Show","style":"gemRare","conditions":[["BaseType","=",["Uncut Skill Gem","Uncut Spirit Gem"]],["GemLevel",">=",20]]},{"id":"gem-level-19","label":"Uncut Skill або Spirit рівня 19","action":"Show","style":"gemProgress","conditions":[["BaseType","=",["Uncut Skill Gem","Uncut Spirit Gem"]],["GemLevel","==",19]]},{"id":"gem-spirit-campaign","label":"Spirit для прогресу кампанії","action":"Show","style":"gemProgress","conditions":[["BaseType","=","Uncut Spirit Gem"],["AreaLevel","\u003c=",64]]},{"id":"gem-support-v-campaign","label":"Support V для прогресу кампанії","action":"Show","style":"gemProgress","conditions":[["BaseType","=","Uncut Support Gem (Level 5)"],["AreaLevel","\u003c=",64]]},{"id":"gem-support-v-maps","label":"Support V після кампанії","action":"Show","style":"gem","conditions":[["BaseType","=","Uncut Support Gem (Level 5)"]]},{"id":"gem-skill-early-progress","label":"Skill 4+ у ранніх зонах","action":"Show","style":"gemProgress","conditions":[["BaseType","=","Uncut Skill Gem"],["AreaLevel","\u003c=",16],["GemLevel",">=",4]]},{"id":"gem-skill-middle-progress","label":"Skill 7+ у зонах 17–31","action":"Show","style":"gemProgress","conditions":[["BaseType","=","Uncut Skill Gem"],["AreaLevel",">=",17],["AreaLevel","\u003c=",31],["GemLevel",">=",7]]},{"id":"gem-skill-late-progress","label":"Skill 10+ у зонах 32–45","action":"Show","style":"gemProgress","conditions":[["BaseType","=","Uncut Skill Gem"],["AreaLevel",">=",32],["AreaLevel","\u003c=",45],["GemLevel",">=",10]]},{"id":"gem-skill-final-progress","label":"Skill 13+ наприкінці кампанії","action":"Show","style":"gemProgress","conditions":[["BaseType","=","Uncut Skill Gem"],["AreaLevel",">=",46],["AreaLevel","\u003c=",64],["GemLevel",">=",13]]},{"id":"gem-campaign-basics","label":"Інші Uncut Gems у кампанії","action":"Show","style":"gem","conditions":[["BaseType","=",["Uncut Skill Gem","Uncut Spirit Gem","Uncut Support Gem"]],["AreaLevel","\u003c=",64]]},{"id":"gem-map-level-18","label":"Skill або Spirit рівня 18 на мапах","action":"Show","style":"gem","conditions":[["BaseType","=",["Uncut Skill Gem","Uncut Spirit Gem"]],["GemLevel","==",18]]},{"id":"gem-maps-hide-old","label":"Старі Skill і Spirit на стабільному фармі","action":"Hide","profiles":["maps"],"conditions":[["BaseType","=",["Uncut Skill Gem","Uncut Spirit Gem"]],["GemLevel","\u003c=",17],["AreaLevel",">=",74]]},{"id":"gem-maps-hide-old-support","label":"Низькі ранги Support на стабільному фармі","action":"Hide","profiles":["maps"],"conditions":[["BaseType","==",["Uncut Support Gem (Level 1)","Uncut Support Gem (Level 2)","Uncut Support Gem (Level 3)","Uncut Support Gem (Level 4)"]],["AreaLevel",">=",74]]},{"id":"gem-uncut-remaining","label":"Решта Uncut Gems","action":"Show","style":"gem","conditions":[["BaseType","=",["Uncut Skill Gem","Uncut Spirit Gem","Uncut Support Gem"]]]},{"id":"gem-finished","label":"Lineage й інші готові ґеми","action":"Show","style":"gemProgress","conditions":[["Class","==",["Skill Gems","Support Gems"]]]},{"id":"map-tier-16","label":"Waystone T16 і вище","action":"Show","style":"mapHigh","conditions":[["Class","==","Waystones"],["WaystoneTier",">=",16]]},{"id":"map-tier-ahead","label":"Waystone вище за робочий тир","action":"Show","style":"mapHigh","profiles":["maps"],"conditions":[["Class","==","Waystones"],["WaystoneTier",">",{"ref":"mapTier"}]]},{"id":"map-tier-current","label":"Робочий тир Waystone","action":"Show","style":"map","profiles":["maps"],"conditions":[["Class","==","Waystones"],["WaystoneTier","==",{"ref":"mapTier"}]]},{"id":"map-tier-reserve","label":"Резервний Waystone на тир нижче","action":"Show","style":"mapReserve","profiles":["maps"],"conditions":[["Class","==","Waystones"],["WaystoneTier","==",{"ref":"mapTier","offset":-1}]]},{"id":"map-tier-trim-maps","label":"Нижчі Waystones на стабільному фармі","action":"Hide","profiles":["maps"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",65],["WaystoneTier","\u003c",{"ref":"mapTier","offset":-1}]]},{"id":"map-start-ahead-65-66","label":"Наступна група Waystones на перших мапах","action":"Show","style":"mapHigh","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",65],["AreaLevel","\u003c=",66],["WaystoneTier",">=",3]]},{"id":"map-start-current-65-66","label":"Робочі Waystones у зонах 65–66","action":"Show","style":"map","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",65],["AreaLevel","\u003c=",66],["WaystoneTier",">=",1]]},{"id":"map-start-ahead-67-70","label":"Наступна група Waystones у зонах 67–70","action":"Show","style":"mapHigh","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",67],["AreaLevel","\u003c=",70],["WaystoneTier",">=",7]]},{"id":"map-start-current-67-70","label":"Робочі Waystones у зонах 67–70","action":"Show","style":"map","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",67],["AreaLevel","\u003c=",70],["WaystoneTier",">=",3]]},{"id":"map-start-ahead-71-75","label":"Наступна група Waystones у зонах 71–75","action":"Show","style":"mapHigh","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",71],["AreaLevel","\u003c=",75],["WaystoneTier",">=",12]]},{"id":"map-start-current-71-75","label":"Робочі Waystones у зонах 71–75","action":"Show","style":"map","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",71],["AreaLevel","\u003c=",75],["WaystoneTier",">=",7]]},{"id":"map-start-ahead-76-plus","label":"Waystone T15 у зонах 76–78","action":"Show","style":"mapHigh","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",76],["AreaLevel","\u003c=",78],["WaystoneTier",">=",15]]},{"id":"map-start-current-76-plus","label":"Робочі Waystones у зонах 76 і вище","action":"Show","style":"map","profiles":["start"],"conditions":[["Class","==","Waystones"],["AreaLevel",">=",76],["WaystoneTier",">=",12]]},{"id":"map-tier-any","label":"Інші Waystones під час виходу на Atlas","action":"Show","style":"mapReserve","conditions":[["Class","==","Waystones"]]},{"id":"vault-keys","label":"Reliquary та інші Vault Keys","action":"Show","style":"valuable","conditions":[["Class","==","Vault Keys"]]},{"id":"fragments-capstone","label":"Ключі й входи до кінцевих босів","action":"Show","style":"fragment","conditions":[["BaseType","==",["An Audience with the King","Ancient Crisis Fragment","Breachlord Sac","Breachstone","Faded Crisis Fragment","Head of the King","Kulemak's Invitation","Origin Cradle","Origin Spark","Simulacrum","Weathered Crisis Fragment"]]]},{"id":"fragment-splinter-stack","label":"Стак осколків механік Atlas","action":"Show","style":"fragment","conditions":[["BaseType","==",["Breach Splinter","Petition Splinter","Runic Splinter","Simulacrum Splinter"]],["StackSize",">=",5]]},{"id":"fragment-splinter","label":"Окремі осколки механік Atlas","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Breach Splinter","Petition Splinter","Runic Splinter","Simulacrum Splinter"]]]},{"id":"fragment-trial-key","label":"Ключі для випробувань","action":"Show","style":"fragment","conditions":[["BaseType","==",["Djinn Barya","Inscribed Ultimatum","Test of Cunning Barya","Test of Strength Barya","Test of Time Barya","Test of Will Barya"]]]},{"id":"fragment-map","label":"Планшети, логбуки й фрагменти Atlas","action":"Show","style":"fragment","conditions":[["Class","=",["Map Fragments","Tablet","Pinnacle Keys","Expedition Logbook"]]]},{"id":"jewel-time-lost","label":"Time-Lost Jewels для оцінки","action":"Show","style":"check","conditions":[["Class","==","Jewels"],["BaseType","=","Time-Lost"]]},{"id":"jewels","label":"Самоцвіти","action":"Show","style":"trade","conditions":[["Class","==","Jewels"]]},{"id":"trial-relics","label":"Реліквії випробування","action":"Show","style":"fragment","conditions":[["BaseType","==",["Amphora Relic","Coffer Relic","Incense Relic","Seal Relic","Tapestry Relic","Urn Relic","Vase Relic"]]]},{"id":"currency-shards-early","label":"Шарди та крафт на проходження кампанії","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Alchemy Shard","Artificer's Shard","Orb of Augmentation","Orb of Transmutation","Regal Shard","Transmutation Shard"]],["AreaLevel","\u003c=",64]]},{"id":"currency-wisdom-early","label":"Wisdom Scroll у перших зонах","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Scroll of Wisdom"]],["AreaLevel","\u003c=",31]]},{"id":"currency-supplies-trim","label":"Витратні дрібниці після кампанії","action":"Hide","profiles":["maps"],"conditions":[["BaseType","==",["Alchemy Shard","Artificer's Shard","Orb of Augmentation","Orb of Transmutation","Regal Shard","Scroll of Wisdom","Transmutation Shard"]],["AreaLevel",">=",65]]},{"id":"currency-supplies","label":"Відомі шарди й витратні дрібниці","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Alchemy Shard","Artificer's Shard","Orb of Augmentation","Orb of Transmutation","Regal Shard","Scroll of Wisdom","Transmutation Shard"]]]},{"id":"currency-early-essences","label":"Essence для крафту кампанії","action":"Show","style":"currency","conditions":[["BaseType","==",["Lesser Essence of Abrasion","Lesser Essence of Alacrity","Lesser Essence of Battle","Lesser Essence of Command","Lesser Essence of Electricity","Lesser Essence of Enhancement","Lesser Essence of Flames","Lesser Essence of Grounding","Lesser Essence of Haste","Lesser Essence of Ice","Lesser Essence of Insulation","Lesser Essence of Opulence","Lesser Essence of Ruin","Lesser Essence of Seeking","Lesser Essence of Sorcery","Lesser Essence of Thawing","Lesser Essence of the Body","Lesser Essence of the Infinite","Lesser Essence of the Mind"]],["AreaLevel","\u003c=",64]]},{"id":"currency-lesser-essences","label":"Відомі Lesser Essences після кампанії","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Lesser Essence of Abrasion","Lesser Essence of Alacrity","Lesser Essence of Battle","Lesser Essence of Command","Lesser Essence of Electricity","Lesser Essence of Enhancement","Lesser Essence of Flames","Lesser Essence of Grounding","Lesser Essence of Haste","Lesser Essence of Ice","Lesser Essence of Insulation","Lesser Essence of Opulence","Lesser Essence of Ruin","Lesser Essence of Seeking","Lesser Essence of Sorcery","Lesser Essence of Thawing","Lesser Essence of the Body","Lesser Essence of the Infinite","Lesser Essence of the Mind"]]]},{"id":"currency-essences","label":"Відомі essences, решта","action":"Show","style":"currency","conditions":[["BaseType","==",["Essence of Abrasion","Essence of Alacrity","Essence of Battle","Essence of Command","Essence of Electricity","Essence of Enhancement","Essence of Flames","Essence of Grounding","Essence of Haste","Essence of Ice","Essence of Insanity","Essence of Insulation","Essence of Opulence","Essence of Ruin","Essence of Seeking","Essence of Sorcery","Essence of Thawing","Essence of the Abyss","Essence of the Body","Essence of the Breach","Essence of the Infinite","Essence of the Mind","Greater Essence of Abrasion","Greater Essence of Alacrity","Greater Essence of Battle","Greater Essence of Command","Greater Essence of Electricity","Greater Essence of Enhancement","Greater Essence of Flames","Greater Essence of Grounding","Greater Essence of Haste","Greater Essence of Ice","Greater Essence of Insulation","Greater Essence of Opulence","Greater Essence of Ruin","Greater Essence of Seeking","Greater Essence of Sorcery","Greater Essence of Thawing","Greater Essence of the Body","Greater Essence of the Infinite","Greater Essence of the Mind","Perfect Essence of Abrasion","Perfect Essence of Alacrity","Perfect Essence of Battle","Perfect Essence of Command","Perfect Essence of Electricity","Perfect Essence of Enhancement","Perfect Essence of Flames","Perfect Essence of Grounding","Perfect Essence of Haste","Perfect Essence of Ice","Perfect Essence of Insulation","Perfect Essence of Opulence","Perfect Essence of Ruin","Perfect Essence of Seeking","Perfect Essence of Sorcery","Perfect Essence of Thawing","Perfect Essence of the Body","Perfect Essence of the Infinite","Perfect Essence of the Mind"]]]},{"id":"currency-catalysts","label":"Відомі catalysts","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Adaptive Catalyst","Carapace Catalyst","Chayula's Catalyst","Esh's Catalyst","Flesh Catalyst","Necrotic Catalyst","Neural Catalyst","Reaver Catalyst","Refined Adaptive Catalyst","Refined Carapace Catalyst","Refined Chayula's Catalyst","Refined Esh's Catalyst","Refined Flesh Catalyst","Refined Necrotic Catalyst","Refined Neural Catalyst","Refined Reaver Catalyst","Refined Sibilant Catalyst","Refined Skittering Catalyst","Refined Tul's Catalyst","Refined Uul-Netol's Catalyst","Refined Xoph's Catalyst","Sibilant Catalyst","Skittering Catalyst","Tul's Catalyst","Uul-Netol's Catalyst","Xoph's Catalyst"]]]},{"id":"currency-distilled","label":"Відомі Distilled Emotions","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Ancient Concentrated Liquid Fear","Ancient Concentrated Liquid Isolation","Ancient Concentrated Liquid Suffering","Ancient Diluted Liquid Greed","Ancient Diluted Liquid Guilt","Ancient Diluted Liquid Ire","Ancient Liquid Despair","Ancient Liquid Disgust","Ancient Liquid Envy","Ancient Liquid Paranoia","Ancient Potent Liquid Contempt","Ancient Potent Liquid Ferocity","Ancient Potent Liquid Melancholy","Concentrated Liquid Fear","Concentrated Liquid Isolation","Concentrated Liquid Suffering","Diluted Liquid Greed","Diluted Liquid Guilt","Diluted Liquid Ire","Liquid Despair","Liquid Disgust","Liquid Envy","Liquid Paranoia","Potent Liquid Contempt","Potent Liquid Ferocity","Potent Liquid Melancholy"]]]},{"id":"currency-omens","label":"Відомі Omens та саги","action":"Show","style":"currency","conditions":[["BaseType","==",["Aldur's Saga","Medved's Saga","Olroth's Saga","Omen of Amelioration","Omen of Answered Prayers","Omen of Bartering","Omen of Catalysing Exaltation","Omen of Chance","Omen of Chaotic Effectiveness","Omen of Chaotic Monsters","Omen of Chaotic Quantity","Omen of Chaotic Rarity","Omen of Corruption","Omen of Dextral Annulment","Omen of Dextral Crystallisation","Omen of Dextral Erasure","Omen of Dextral Exaltation","Omen of Dextral Necromancy","Omen of Gambling","Omen of Greater Exaltation","Omen of Putrefaction","Omen of Refreshment","Omen of Reinforcements","Omen of Resurgence","Omen of Sanctification","Omen of Secret Compartments","Omen of Sinistral Annulment","Omen of Sinistral Crystallisation","Omen of Sinistral Erasure","Omen of Sinistral Exaltation","Omen of Sinistral Necromancy","Omen of the Ancients","Omen of the Blackblooded","Omen of the Blessed","Omen of the Hunt","Omen of the Liege","Omen of the Sovereign","Uhtred's Saga","Vorana's Saga"]]]},{"id":"currency-basic","label":"Інша відома валюта","action":"Show","style":"quietCurrency","conditions":[["BaseType","==",["Albino Rhoa Feather","Altered Collarbone","Ancient Collarbone","Ancient Infuser","Ancient Jawbone","Ancient Rib","Arcanist's Etcher","Armourer's Scrap","Blacksmith's Whetstone","Chance Shard","Core Destabiliser","Crystallised Corruption","Glassblower's Bauble","Gnawed Collarbone","Gnawed Jawbone","Gnawed Rib","Kamasa's Orb of Sacrifice","Kopec's Orb of Sacrifice","Lesser Jeweller's Orb","Orb of Chance","Preserved Collarbone","Preserved Cranium","Preserved Jawbone","Preserved Rib","Vaal Arcanist's Infuser","Vaal Armourer's Infuser","Vaal Blacksmith's Infuser","Vaal Catalysing Infuser","Vaal Siphoner","Yaomac's Orb of Sacrifice","Yugul's Orb of Sacrifice"]]]},{"id":"currency-socketables","label":"Відомі руни, ідоли та Soul Cores","action":"Show","style":"currency","conditions":[["BaseType","==",["Adept Rune","Aldur's Legacy","Amanamu's Gaze","Ancient Rune of Animosity","Ancient Rune of Control","Ancient Rune of Decay","Ancient Rune of Detonation","Ancient Rune of Discovery","Ancient Rune of Dueling","Ancient Rune of Prowess","Ancient Rune of Retaliation","Ancient Rune of Shattering","Ancient Rune of Splinters","Ancient Rune of the Horde","Ancient Rune of the Titan","Ancient Rune of Witchcraft","Astrid's Creativity","Atmohua's Soul Core of Retreat","Atziri's Soul Core of Alacrity","Atziri's Soul Core of Devotion","Atziri's Soul Core of Inoculation","Atziri's Soul Core of Vitality","Bear Idol","Betrayal of Aldur","Boar Idol","Body Rune","Breath of Aldur","Cadigan's Epiphany","Cat Idol","Charging Rune","Cholotl's Soul Core of War","Citaqualotl's Soul Core of Foulness","Citaqualotl's Thesis","Countess Seske's Rune of Archery","Courtesan Mannan's Rune of Cruelty","Craiceann's Rune of Recovery","Craiceann's Rune of Warding","Desert Rune","Estazunti's Soul Core of Convalescence","Farrul's Rune of Grace","Farrul's Rune of the Chase","Farrul's Rune of the Hunt","Fenumus' Rune of Agony","Fenumus' Rune of Draining","Fenumus' Rune of Spinning","Fox Idol","Glacial Rune","Greater Adept Rune","Greater Body Rune","Greater Charging Rune","Greater Desert Rune","Greater Glacial Rune","Greater Inspiration Rune","Greater Iron Rune","Greater Mind Rune","Greater Rebirth Rune","Greater Resolve Rune","Greater Robust Rune","Greater Rune of Alacrity","Greater Rune of Leadership","Greater Rune of Nobility","Greater Rune of Tithing","Greater Stone Rune","Greater Storm Rune","Greater Vision Rune","Greater Ward Rune","Guatelitzi's Soul Core of Endurance","Guatelitzi's Thesis","Hawk Idol","Hayoxi's Soul Core of Heatproofing","Hedgewitch Assandra's Rune of Wisdom","Idol of Alira","Idol of Eeshta","Idol of Egrin","Idol of Eramir","Idol of Greust","Idol of Grold","Idol of Kraityn","Idol of Maxarius","Idol of Oak","Idol of Ralakesh","Idol of Silk","Idol of Sirrius","Idol of the Martyr","Idol of the Pharisee","Idol of the Sycophant","Idol of Thruldana","Idol of Yeena","Inspiration Rune","Ire of Aldur","Iron Rune","Jiquani's Soul Core of Abundance","Jiquani's Soul Core of Automation","Jiquani's Soul Core of Malediction","Jiquani's Soul Core of Munitions","Jiquani's Soul Core of Quaking","Jiquani's Soul Core of Radiance","Jiquani's Soul Core of Rallying","Jiquani's Soul Core of Rippling","Jiquani's Soul Core of Severing","Jiquani's Soul Core of Snares","Jiquani's Soul Core of Squalls","Jiquani's Soul Core of Targeting","Jiquani's Soul Core of Thundering","Jiquani's Thesis","Katla's Gloom","Kolr's Hunt","Kurgal's Gaze","Lady Hestra's Rune of Winter","Lesser Adept Rune","Lesser Body Rune","Lesser Charging Rune","Lesser Desert Rune","Lesser Glacial Rune","Lesser Inspiration Rune","Lesser Iron Rune","Lesser Mind Rune","Lesser Rebirth Rune","Lesser Resolve Rune","Lesser Robust Rune","Lesser Stone Rune","Lesser Storm Rune","Lesser Vision Rune","Lesser Ward Rune","Masterwork Rune","Medved's Tending","Mind Rune","Opiloti's Soul Core of Assault","Owl Idol","Ox Idol","Panther Idol","Passion of Aldur","Primate Idol","Quipolatl's Soul Core of Flow","Quipolatl's Thesis","Rabbit Idol","Raven-Touched Shard","Rebirth Rune","Resolve Rune","Robust Rune","Rune of Accumulation","Rune of Acrobatics","Rune of Confrontation","Rune of Consistency","Rune of Culmination","Rune of Foundations","Rune of Reach","Rune of Renown","Rune of the Blossom","Rune of the Hunt","Rune of the Prism","Rune of Vital Flame","Rune of Vitality","Saqawal's Rune of Erosion","Saqawal's Rune of Memory","Saqawal's Rune of the Sky","Serle's Triumph","Snake Idol","Soul Core of Atmohua","Soul Core of Azcapa","Soul Core of Cholotl","Soul Core of Citaqualotl","Soul Core of Jiquani","Soul Core of Opiloti","Soul Core of Puhuarte","Soul Core of Quipolatl","Soul Core of Tacati","Soul Core of Ticaba","Soul Core of Topotante","Soul Core of Tzamoto","Soul Core of Xopec","Soul Core of Zalatl","Soul Core of Zantipi","Stag Idol","Stoat Idol","Stone Rune","Storm Rune","Tacati's Soul Core of Affliction","Tecrod's Gaze","Thane Girt's Rune of Wildness","Thane Grannell's Rune of Mastery","Thane Leld's Rune of Spring","Thane Myrk's Rune of Summer","The Greatwolf's Rune of Claws","The Greatwolf's Rune of Willpower","Thrud's Might","Topotante's Soul Core of Dampening","Tzamoto's Soul Core of Ferocity","Uhtred's Sidereus","Ulaman's Gaze","Uromoti's Soul Core of Attenuation","Vision Rune","Vorana's Carnage","Ward Rune","Warding Rune of Annihilation","Warding Rune of Armature","Warding Rune of Bodyguards","Warding Rune of Courage","Warding Rune of Desperation","Warding Rune of Disintegration","Warding Rune of Equinox","Warding Rune of Glancing","Warding Rune of Heart","Warding Rune of Hollowing","Warding Rune of Nourishment","Warding Rune of Obsession","Warding Rune of Protection","Warding Rune of Reinforcement","Warding Rune of Salvaging","Warding Rune of Stability","Warding Rune of Symbiosis","Wolf Idol","Xipocado's Soul Core of Dominion","Xopec's Soul Core of Power","Zalatl's Soul Core of Insulation"]]]},{"id":"currency-unknown","label":"Нова або непокрита валюта","action":"Show","style":"unknown","conditions":[["Class","==",["Stackable Currency","Omen","Augment","Incubators"]]]},{"id":"trade-shared-unique","label":"Унікальна база для перевірки","action":"Show","style":"check","conditions":[["BaseType","==",["Heavy Belt","Silk Robe","Stellar Amulet","Sapphire Ring"]],["Rarity","==","Unique"]]},{"id":"trade-uniques","label":"Усі інші унікальні предмети","action":"Show","style":"trade","conditions":[["Rarity","==","Unique"]]},{"id":"own-unidentified-tier-five-bases","label":"Невпізнаний rare Tier 5+ на базі білда","action":"Show","style":"ownPrime","conditions":[["BaseType","==",{"ref":"build.focusBases"}],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier",">=",5]]},{"id":"own-unidentified-tier-five-weapon","label":"Невпізнана rare зброя білда Tier 5+","action":"Show","style":"ownPrime","conditions":[["Class","==",{"ref":"build.weaponClasses"}],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier",">=",5]]},{"id":"own-unidentified-tier-five-gear","label":"Невпізнана rare екіпа білда Tier 5+","action":"Show","style":"ownPrime","conditions":[["Class","==",{"ref":"build.gearClasses"}],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier",">=",5]]},{"id":"trade-unidentified-tier-five","label":"Невпізнаний rare Tier 5+ на перевірку","action":"Show","style":"tradePrime","conditions":[["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier",">=",5]]},{"id":"own-focused-map-base","label":"Відібрані бази білда для мап","action":"Show","style":"own","conditions":[["BaseType","==",{"ref":"build.focusBases"}],["AreaLevel",">=",65],["ItemLevel",">=",75],["Rarity","==","Rare"]]},{"id":"own-rare-weapon-map","label":"Rare зброя білда з високим tier","action":"Show","style":"own","conditions":[["Class","==",{"ref":"build.weaponClasses"}],["AreaLevel",">=",65],["ItemLevel",">=",72],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier",">=",3]]},{"id":"own-rare-gear-map","label":"Невпізнане спорядження білда Tier 3+ на мапах","action":"Show","style":"own","conditions":[["Class","==",{"ref":"build.gearClasses"}],["AreaLevel",">=",65],["ItemLevel",">=",72],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier",">=",3]]},{"id":"own-rare-weapon","label":"Rare зброя білда в кампанії","action":"Show","style":"own","conditions":[["Class","==",{"ref":"build.weaponClasses"}],["AreaLevel","\u003c=",64],["Rarity","==","Rare"]]},{"id":"own-rare-gear","label":"Rare спорядження білда в кампанії","action":"Show","style":"own","conditions":[["Class","==",{"ref":"build.gearClasses"}],["AreaLevel","\u003c=",64],["Rarity","==","Rare"]]},{"id":"own-early-weapon","label":"Рання зброя білда","action":"Show","style":"own","conditions":[["Class","==",{"ref":"build.weaponClasses"}],["AreaLevel","\u003c=",12],["Rarity","\u003c=","Magic"]]},{"id":"own-magic-weapon","label":"Magic зброя білда в кампанії","action":"Show","style":"own","conditions":[["Class","==",{"ref":"build.weaponClasses"}],["AreaLevel","\u003c=",45],["Rarity","==","Magic"]]},{"id":"own-early-boots","label":"Чоботи для прокачки","action":"Show","style":"own","conditions":[["Class","==","Boots"],["AreaLevel","\u003c=",21],["Rarity",">=","Magic"],["Rarity","\u003c=","Rare"]]},{"id":"own-rare-boots","label":"Rare чоботи в кампанії","action":"Show","style":"own","conditions":[["Class","==","Boots"],["AreaLevel","\u003c=",64],["Rarity","==","Rare"]]},{"id":"craft-exceptional-quality","label":"Exceptional база з якістю понад 20%","action":"Show","style":"check","conditions":[["ItemLevel",">=",78],["Rarity","\u003c=","Rare"],["Corrupted","==",false],["Mirrored","==",false],["Quality",">",20]]},{"id":"craft-exceptional-three-sockets","label":"Високорівнева база з трьома сокетами","action":"Show","style":"check","conditions":[["Class","==",["Body Armours","Bows","Crossbows","Quarterstaves","Staves","Talismans","Two Hand Maces"]],["ItemLevel",">=",78],["Rarity","\u003c=","Rare"],["Corrupted","==",false],["Mirrored","==",false],["Sockets",">=",3]]},{"id":"craft-exceptional-two-sockets","label":"Високорівнева база з додатковим другим сокетом","action":"Show","style":"check","conditions":[["Class","==",["Boots","Bucklers","Foci","Gloves","Helmets","One Hand Maces","Sceptres","Shields","Spears","Wands"]],["ItemLevel",">=",78],["Rarity","\u003c=","Rare"],["Corrupted","==",false],["Mirrored","==",false],["Sockets",">=",2]]},{"id":"trade-unidentified-tier-four","label":"Невпізнаний rare Tier 4 на перевірку","action":"Show","style":"tradeTierFour","conditions":[["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",4]]},{"id":"trade-high-tier-rare","label":"Невпізнаний rare Tier 3 у кампанії та перших мапах","action":"Show","style":"trade","conditions":[["AreaLevel","\u003c=",71],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-tier-three-single-cell","label":"Невпізнаний rare Tier 3 · 1 клітинка","action":"Show","style":"tradeCompact","conditions":[["AreaLevel",">=",72],["Width","==",1],["Height","==",1],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-tier-three-two-cells-vertical","label":"Невпізнаний rare Tier 3 · 2 клітинки","action":"Show","style":"trade","conditions":[["AreaLevel",">=",72],["Width","==",1],["Height","==",2],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-tier-three-two-cells-horizontal","label":"Невпізнаний rare Tier 3 · 2 клітинки","action":"Show","style":"trade","conditions":[["AreaLevel",">=",72],["Width","==",2],["Height","==",1],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-tier-three-medium-vertical","label":"Невпізнаний rare Tier 3 · 3–4 клітинки","action":"Show","style":"tradeMedium","conditions":[["AreaLevel",">=",72],["Width","==",1],["Height","\u003c=",4],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-tier-three-medium-square","label":"Невпізнаний rare Tier 3 · 3–4 клітинки","action":"Show","style":"tradeMedium","conditions":[["AreaLevel",">=",72],["Width","==",2],["Height","==",2],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-tier-three-medium-horizontal","label":"Невпізнаний rare Tier 3 · 3–4 клітинки","action":"Show","style":"tradeMedium","conditions":[["AreaLevel",">=",72],["Width","\u003c=",4],["Height","==",1],["Rarity","==","Rare"],["Identified","==",false],["UnidentifiedItemTier","==",3]]},{"id":"trade-jewellery-bases","label":"Відібрані бази jewellery для оцінки","action":"Show","style":"trade","conditions":[["BaseType","==",["Bloodstone Amulet","Breach Ring","Gold Amulet","Gold Ring","Heavy Belt","Lunar Amulet","Pearl Ring","Solar Amulet","Stellar Amulet","Unset Ring","Utility Belt"]],["Rarity","==","Rare"],["ItemLevel",">=",36]]},{"id":"trade-high-ilvl-jewellery","label":"Високорівневі rare jewellery","action":"Show","style":"trade","conditions":[["Class","==",["Amulets","Belts","Rings"]],["Rarity","==","Rare"],["ItemLevel",">=",78]]},{"id":"trade-endgame-bases","label":"Відібрані високорівневі бази","action":"Show","style":"trade","conditions":[["BaseType","==",["Acrid Wand","Ancestral Tiara","Blacksteel Crest Shield","Death Mail","Desolate Crossbow","Dueling Wand","Gemini Bow","Omen Sceptre","Primed Quiver","Vile Robe","Withered Wand"]],["Rarity","==","Rare"],["ItemLevel",">=",78]]},{"id":"trade-chancing-belts","label":"Heavy Belt і Utility Belt для Orb of Chance","action":"Show","style":"trade","conditions":[["BaseType","==",["Heavy Belt","Utility Belt"]],["AreaLevel",">=",65],["Rarity","==","Normal"],["Corrupted","==",false],["Mirrored","==",false]]},{"id":"trade-crafting-bases","label":"Чисті відібрані бази для крафту","action":"Show","style":"trade","conditions":[["BaseType","==",["Acrid Wand","Ancestral Tiara","Blacksteel Crest Shield","Breach Ring","Dueling Wand","Gemini Bow","Omen Sceptre","Primed Quiver","Stellar Amulet","Utility Belt","Vile Robe"]],["Rarity","\u003c=","Magic"],["ItemLevel",">=",82],["Corrupted","==",false],["Mirrored","==",false]]},{"id":"salvage-socket-campaign","label":"Предмет із сокетом для Salvage Bench","action":"Show","style":"salvage","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel","\u003c=",64],["Sockets",">=",1],["Corrupted","==",false]]},{"id":"salvage-quality-campaign","label":"Вища якість для Salvage Bench","action":"Show","style":"salvage","conditions":[["Class","==",["Body Armours","Boots","Bows","Bucklers","Charms","Crossbows","Daggers","Foci","Gloves","Helmets","Life Flasks","Mana Flasks","One Hand Maces","One Hand Swords","Quarterstaves","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel","\u003c=",64],["Quality",">=",10],["Corrupted","==",false]]},{"id":"salvage-quality-early","label":"Будь-яка якість у перших зонах","action":"Show","style":"salvage","conditions":[["Class","==",["Body Armours","Boots","Bows","Bucklers","Charms","Crossbows","Daggers","Foci","Gloves","Helmets","Life Flasks","Mana Flasks","One Hand Maces","One Hand Swords","Quarterstaves","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel","\u003c=",31],["Quality",">=",1],["Corrupted","==",false]]},{"id":"utility-rare-acts-1-2","label":"Rare для Regal Shards у перших актах","action":"Show","style":"utility","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel","\u003c=",31],["Rarity","==","Rare"]]},{"id":"utility-rare-compact-tall","label":"Вертикальний компактний rare для Regal Shards","action":"Show","style":"utility","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel",">=",32],["AreaLevel","\u003c=",62],["Width","==",1],["Height","\u003c=",2],["Rarity","==","Rare"]]},{"id":"utility-rare-compact-wide","label":"Горизонтальний компактний rare для Regal Shards","action":"Show","style":"utility","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel",">=",32],["AreaLevel","\u003c=",62],["Width","==",2],["Height","==",1],["Rarity","==","Rare"]]},{"id":"utility-magic-early","label":"Компактні magic для Transmutation Shards на початку","action":"Show","style":"utility","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel","\u003c=",16],["Width","==",1],["Height","\u003c=",2],["Rarity","==","Magic"]]},{"id":"gear-flasks-campaign","label":"Flasks і charms у кампанії","action":"Show","style":"quiet","conditions":[["Class","==",["Charms","Life Flasks","Mana Flasks"]],["AreaLevel","\u003c=",64]]},{"id":"gear-flasks-endgame","label":"Кращі бази flasks і charms","action":"Show","style":"quiet","conditions":[["BaseType","==",["Golden Charm","Silver Charm","Ultimate Life Flask","Ultimate Mana Flask"]],["AreaLevel",">=",65]]},{"id":"gear-jewellery-campaign","label":"Аксесуари для проходження кампанії","action":"Show","style":"quiet","conditions":[["Class","==",["Amulets","Belts","Rings"]],["AreaLevel","\u003c=",42]]},{"id":"gear-opening","label":"Бази у стартових зонах","action":"Show","style":"quiet","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel","\u003c=",9]]},{"id":"gear-maps-first","label":"Rare у перших мапах","action":"Show","style":"quiet","profiles":["start"],"conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Crossbows","Daggers","Foci","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel",">=",65],["AreaLevel","\u003c=",71],["Rarity","==","Rare"]]},{"id":"gear-generic-rare-middle-campaign","label":"Rare броня і зброя для універсального старту в зонах 32–45","action":"Show","style":"quiet","builds":["generic"],"conditions":[["Class","==",["Body Armours","Bows","Crossbows","Daggers","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Shields","Spears","Staves","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel",">=",32],["AreaLevel","\u003c=",45],["ItemLevel",">=",37],["Rarity","==","Rare"]]},{"id":"gear-generic-rare-late-campaign","label":"Rare броня і зброя для універсального старту в зонах 46–64","action":"Show","style":"quiet","builds":["generic"],"conditions":[["Class","==",["Body Armours","Bows","Crossbows","Daggers","Gloves","Helmets","One Hand Maces","One Hand Swords","Quarterstaves","Shields","Spears","Staves","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["AreaLevel",">=",46],["AreaLevel","\u003c=",64],["ItemLevel",">=",51],["Rarity","==","Rare"]]},{"id":"gear-hide-known","label":"Решта відомих класів спорядження","action":"Hide","conditions":[["Class","==",["Amulets","Belts","Body Armours","Boots","Bows","Bucklers","Charms","Crossbows","Daggers","Foci","Gloves","Helmets","Life Flasks","Mana Flasks","One Hand Maces","One Hand Swords","Quarterstaves","Quivers","Rings","Sceptres","Shields","Spears","Staves","Talismans","Traps","Two Hand Maces","Two Hand Swords","Wands"]],["Rarity","\u003c=","Rare"]]},{"id":"unclassified","label":"Непокритий клас предмета","action":"Show","style":"unknown","conditions":[]}],"scenarios":{"highlights":{"label":"Цінний дроп","areaLevel":79,"items":[{"name":"Mirror of Kalandra","Class":"Stackable Currency","BaseType":"Mirror of Kalandra","Rarity":"Normal","StackSize":1},{"name":"Hinekora's Lock","Class":"Stackable Currency","BaseType":"Hinekora's Lock","Rarity":"Normal","StackSize":1},{"name":"Divine Orb","Class":"Stackable Currency","BaseType":"Divine Orb","Rarity":"Normal","StackSize":1},{"name":"Perfect Jeweller's Orb","Class":"Stackable Currency","BaseType":"Perfect Jeweller's Orb","Rarity":"Normal","StackSize":1},{"name":"Withered Wand","Class":"Wands","BaseType":"Withered Wand","Rarity":"Rare","Width":1,"Height":3,"ItemLevel":81,"Identified":false,"UnidentifiedItemTier":3},{"name":"Withered Wand","Class":"Wands","BaseType":"Withered Wand","Rarity":"Rare","Width":1,"Height":3,"ItemLevel":81,"Identified":false,"UnidentifiedItemTier":5},{"name":"Perfect Exalted Orb","Class":"Stackable Currency","BaseType":"Perfect Exalted Orb","Rarity":"Normal","StackSize":1},{"name":"Omen of Whittling","Class":"Stackable Currency","BaseType":"Omen of Whittling","Rarity":"Normal","StackSize":1},{"name":"Fracturing Orb","Class":"Stackable Currency","BaseType":"Fracturing Orb","Rarity":"Normal","StackSize":1},{"name":"Bloodvial of Komaki","Class":"Stackable Currency","BaseType":"Bloodvial of Komaki","Rarity":"Normal","StackSize":1},{"name":"Нова валюта · тестовий предмет","Class":"Stackable Currency","BaseType":"Unknown Currency","Rarity":"Normal","StackSize":1},{"name":"Uncut Skill Gem (Level 20)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 20)","Rarity":"Normal","GemLevel":20},{"name":"Uncut Spirit Gem (Level 19)","Class":"Uncut Spirit Gems","BaseType":"Uncut Spirit Gem (Level 19)","Rarity":"Normal","GemLevel":19},{"name":"Waystone (Tier 15)","Class":"Waystones","BaseType":"Waystone (Tier 15)","Rarity":"Rare","WaystoneTier":15,"ItemLevel":79},{"name":"Waystone (Tier 16)","Class":"Waystones","BaseType":"Waystone (Tier 16)","Rarity":"Rare","WaystoneTier":16,"ItemLevel":79,"Corrupted":true},{"name":"Regal Orb","Class":"Stackable Currency","BaseType":"Regal Orb","Rarity":"Normal","StackSize":1},{"name":"Orb of Transmutation","Class":"Stackable Currency","BaseType":"Orb of Transmutation","Rarity":"Normal","StackSize":1}]},"act1":{"label":"Акт 1 · рівень зони 11","areaLevel":11,"items":[{"name":"Regal Orb","Class":"Stackable Currency","BaseType":"Regal Orb","Rarity":"Normal","StackSize":1},{"name":"Exalted Orb","Class":"Stackable Currency","BaseType":"Exalted Orb","Rarity":"Normal","StackSize":1},{"name":"Orb of Transmutation","Class":"Stackable Currency","BaseType":"Orb of Transmutation","Rarity":"Normal","StackSize":2},{"name":"Scroll of Wisdom","Class":"Stackable Currency","BaseType":"Scroll of Wisdom","Rarity":"Normal","StackSize":1},{"name":"Uncut Skill Gem (Level 4)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 4)","Rarity":"Normal","GemLevel":4},{"name":"Uncut Spirit Gem (Level 4)","Class":"Uncut Spirit Gems","BaseType":"Uncut Spirit Gem (Level 4)","Rarity":"Normal","GemLevel":4},{"name":"Uncut Support Gem (Level 1)","Class":"Uncut Support Gems","BaseType":"Uncut Support Gem (Level 1)","Rarity":"Normal","GemLevel":1},{"name":"Crude Bow","Class":"Bows","BaseType":"Crude Bow","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":11,"Identified":false},{"name":"Bone Wand","Class":"Wands","BaseType":"Bone Wand","Rarity":"Magic","Width":1,"Height":3,"ItemLevel":11,"Identified":false},{"name":"Splintered Tower Shield","Class":"Shields","BaseType":"Splintered Tower Shield","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":11,"Identified":false},{"name":"Iron Ring","Class":"Rings","BaseType":"Iron Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":11,"Identified":false},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":11,"Identified":false},{"name":"Wrapped Sandals","Class":"Boots","BaseType":"Wrapped Sandals","Rarity":"Rare","Width":2,"Height":2,"ItemLevel":11,"Identified":false},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Normal","Width":2,"Height":3,"ItemLevel":11,"Identified":true,"Sockets":1},{"name":"Long Quarterstaff","Class":"Quarterstaves","BaseType":"Long Quarterstaff","Rarity":"Magic","Width":2,"Height":4,"ItemLevel":11,"Identified":false},{"name":"Smithing Tools","Class":"Quest Items","BaseType":"Smithing Tools","Rarity":"Normal"}]},"act3":{"label":"Акт 3 · рівень зони 40","areaLevel":40,"items":[{"name":"Regal Shard","Class":"Stackable Currency","BaseType":"Regal Shard","Rarity":"Normal","StackSize":2},{"name":"Chaos Orb","Class":"Stackable Currency","BaseType":"Chaos Orb","Rarity":"Normal","StackSize":1},{"name":"Divine Orb","Class":"Stackable Currency","BaseType":"Divine Orb","Rarity":"Normal","StackSize":1},{"name":"Crimson Iron","Class":"Stackable Currency","BaseType":"Crimson Iron","Rarity":"Normal","StackSize":1},{"name":"Uncut Skill Gem (Level 10)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 10)","Rarity":"Normal","GemLevel":10},{"name":"Uncut Spirit Gem (Level 8)","Class":"Uncut Spirit Gems","BaseType":"Uncut Spirit Gem (Level 8)","Rarity":"Normal","GemLevel":8},{"name":"Uncut Support Gem (Level 2)","Class":"Uncut Support Gems","BaseType":"Uncut Support Gem (Level 2)","Rarity":"Normal","GemLevel":2},{"name":"Bone Wand","Class":"Wands","BaseType":"Bone Wand","Rarity":"Rare","Width":1,"Height":3,"ItemLevel":40,"Identified":false},{"name":"Woven Focus","Class":"Foci","BaseType":"Woven Focus","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":40,"Identified":false},{"name":"Dualstring Bow","Class":"Bows","BaseType":"Dualstring Bow","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":40,"Identified":false},{"name":"Broadhead Quiver","Class":"Quivers","BaseType":"Broadhead Quiver","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":40,"Identified":false},{"name":"Iron Ring","Class":"Rings","BaseType":"Iron Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":40,"Identified":false},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":40,"Identified":false},{"name":"Gothic Quarterstaff","Class":"Quarterstaves","BaseType":"Gothic Quarterstaff","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":40,"Identified":false},{"name":"Gold Ring","Class":"Rings","BaseType":"Gold Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":40,"Identified":false}]},"act5":{"label":"Пізня кампанія · рівень зони 56","areaLevel":56,"items":[{"name":"Regal Orb","Class":"Stackable Currency","BaseType":"Regal Orb","Rarity":"Normal","StackSize":1},{"name":"Orb of Augmentation","Class":"Stackable Currency","BaseType":"Orb of Augmentation","Rarity":"Normal","StackSize":1},{"name":"Vermilion Gold","Class":"Stackable Currency","BaseType":"Vermilion Gold","Rarity":"Normal","StackSize":1},{"name":"Bloodvial of Komaki","Class":"Stackable Currency","BaseType":"Bloodvial of Komaki","Rarity":"Normal","StackSize":1},{"name":"Greater Jeweller's Orb","Class":"Stackable Currency","BaseType":"Greater Jeweller's Orb","Rarity":"Normal","StackSize":1},{"name":"Uncut Skill Gem (Level 13)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 13)","Rarity":"Normal","GemLevel":13},{"name":"Uncut Spirit Gem (Level 12)","Class":"Uncut Spirit Gems","BaseType":"Uncut Spirit Gem (Level 12)","Rarity":"Normal","GemLevel":12},{"name":"Uncut Support Gem (Level 3)","Class":"Uncut Support Gems","BaseType":"Uncut Support Gem (Level 3)","Rarity":"Normal","GemLevel":3},{"name":"Imperial Robe","Class":"Body Armours","BaseType":"Imperial Robe","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":56,"Identified":false},{"name":"Smithing Hammer","Class":"One Hand Maces","BaseType":"Smithing Hammer","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":56,"Identified":false},{"name":"Broadhead Quiver","Class":"Quivers","BaseType":"Broadhead Quiver","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":56,"Identified":false},{"name":"Iron Ring","Class":"Rings","BaseType":"Iron Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":56,"Identified":false},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":56,"Identified":false},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Magic","Width":2,"Height":3,"ItemLevel":56,"Identified":false,"Quality":14}]},"early-atlas":{"label":"Перші мапи · рівень зони 66","areaLevel":66,"items":[{"name":"Waystone (Tier 1)","Class":"Waystones","BaseType":"Waystone (Tier 1)","Rarity":"Normal","WaystoneTier":1,"ItemLevel":66},{"name":"Waystone (Tier 2)","Class":"Waystones","BaseType":"Waystone (Tier 2)","Rarity":"Magic","WaystoneTier":2,"ItemLevel":66},{"name":"Waystone (Tier 3)","Class":"Waystones","BaseType":"Waystone (Tier 3)","Rarity":"Rare","WaystoneTier":3,"ItemLevel":66},{"name":"Divine Orb","Class":"Stackable Currency","BaseType":"Divine Orb","Rarity":"Normal","StackSize":1},{"name":"Exalted Orb","Class":"Stackable Currency","BaseType":"Exalted Orb","Rarity":"Normal","StackSize":1},{"name":"Orb of Transmutation","Class":"Stackable Currency","BaseType":"Orb of Transmutation","Rarity":"Normal","StackSize":1},{"name":"Breach Splinter","Class":"Stackable Currency","BaseType":"Breach Splinter","Rarity":"Normal","StackSize":8},{"name":"Нова валюта · тестовий предмет","Class":"Stackable Currency","BaseType":"Unknown Currency","Rarity":"Normal","StackSize":1},{"name":"Uncut Skill Gem (Level 15)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 15)","Rarity":"Normal","GemLevel":15},{"name":"Uncut Spirit Gem (Level 15)","Class":"Uncut Spirit Gems","BaseType":"Uncut Spirit Gem (Level 15)","Rarity":"Normal","GemLevel":15},{"name":"Uncut Support Gem (Level 4)","Class":"Uncut Support Gems","BaseType":"Uncut Support Gem (Level 4)","Rarity":"Normal","GemLevel":4},{"name":"Gold Ring","Class":"Rings","BaseType":"Gold Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":66,"Identified":false},{"name":"Dualstring Bow","Class":"Bows","BaseType":"Dualstring Bow","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":66,"Identified":false,"UnidentifiedItemTier":3},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":66,"Identified":false}]},"trade-stash":{"label":"Торгівля · місце в табі","areaLevel":79,"compareFootprints":true,"items":[{"name":"Sapphire Ring","Class":"Rings","BaseType":"Sapphire Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":3},{"name":"Utility Belt","Class":"Belts","BaseType":"Utility Belt","Rarity":"Rare","Width":2,"Height":1,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":3},{"name":"Withered Wand","Class":"Wands","BaseType":"Withered Wand","Rarity":"Rare","Width":1,"Height":3,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":3},{"name":"Vaal Cuirass","Class":"Body Armours","BaseType":"Vaal Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":3},{"name":"Vaal Cuirass","Class":"Body Armours","BaseType":"Vaal Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":4},{"name":"Composite Bow","Class":"Bows","BaseType":"Composite Bow","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":3}]},"t15-maps":{"label":"Фарм T15 · рівень зони 79","areaLevel":79,"items":[{"name":"Waystone (Tier 12)","Class":"Waystones","BaseType":"Waystone (Tier 12)","Rarity":"Normal","WaystoneTier":12,"ItemLevel":79},{"name":"Waystone (Tier 14)","Class":"Waystones","BaseType":"Waystone (Tier 14)","Rarity":"Magic","WaystoneTier":14,"ItemLevel":79},{"name":"Waystone (Tier 15)","Class":"Waystones","BaseType":"Waystone (Tier 15)","Rarity":"Rare","WaystoneTier":15,"ItemLevel":79},{"name":"Waystone (Tier 16)","Class":"Waystones","BaseType":"Waystone (Tier 16)","Rarity":"Rare","WaystoneTier":16,"ItemLevel":79,"Corrupted":true},{"name":"Mirror of Kalandra","Class":"Stackable Currency","BaseType":"Mirror of Kalandra","Rarity":"Normal","StackSize":1},{"name":"Hinekora's Lock","Class":"Stackable Currency","BaseType":"Hinekora's Lock","Rarity":"Normal","StackSize":1},{"name":"Divine Orb","Class":"Stackable Currency","BaseType":"Divine Orb","Rarity":"Normal","StackSize":1},{"name":"Perfect Jeweller's Orb","Class":"Stackable Currency","BaseType":"Perfect Jeweller's Orb","Rarity":"Normal","StackSize":1},{"name":"Fracturing Orb","Class":"Stackable Currency","BaseType":"Fracturing Orb","Rarity":"Normal","StackSize":1},{"name":"Exalted Orb","Class":"Stackable Currency","BaseType":"Exalted Orb","Rarity":"Normal","StackSize":4},{"name":"Orb of Transmutation","Class":"Stackable Currency","BaseType":"Orb of Transmutation","Rarity":"Normal","StackSize":1},{"name":"Bloodvial of Komaki","Class":"Stackable Currency","BaseType":"Bloodvial of Komaki","Rarity":"Normal","StackSize":1},{"name":"Нова валюта · тестовий предмет","Class":"Stackable Currency","BaseType":"Unknown Currency","Rarity":"Normal","StackSize":1},{"name":"Uncut Skill Gem (Level 20)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 20)","Rarity":"Normal","GemLevel":20},{"name":"Uncut Spirit Gem (Level 19)","Class":"Uncut Spirit Gems","BaseType":"Uncut Spirit Gem (Level 19)","Rarity":"Normal","GemLevel":19},{"name":"Uncut Support Gem (Level 5)","Class":"Uncut Support Gems","BaseType":"Uncut Support Gem (Level 5)","Rarity":"Normal","GemLevel":5},{"name":"Uncut Skill Gem (Level 17)","Class":"Uncut Skill Gems","BaseType":"Uncut Skill Gem (Level 17)","Rarity":"Normal","GemLevel":17},{"name":"Withered Wand","Class":"Wands","BaseType":"Withered Wand","Rarity":"Rare","Width":1,"Height":3,"ItemLevel":80,"Identified":false,"UnidentifiedItemTier":4},{"name":"Warmonger Bow","Class":"Bows","BaseType":"Warmonger Bow","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":79,"Identified":false},{"name":"Skullcrusher Quarterstaff","Class":"Quarterstaves","BaseType":"Skullcrusher Quarterstaff","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":3},{"name":"Tawhoan Tower Shield","Class":"Shields","BaseType":"Tawhoan Tower Shield","Rarity":"Rare","Width":2,"Height":4,"ItemLevel":81,"Identified":false,"UnidentifiedItemTier":3},{"name":"Breach Ring","Class":"Rings","BaseType":"Breach Ring","Rarity":"Rare","Width":1,"Height":1,"ItemLevel":79,"Identified":false,"UnidentifiedItemTier":4},{"name":"Heavy Belt","Class":"Belts","BaseType":"Heavy Belt","Rarity":"Unique","Width":2,"Height":1,"ItemLevel":79,"Identified":false},{"name":"Vaal Cuirass","Class":"Body Armours","BaseType":"Vaal Cuirass","Rarity":"Normal","Width":2,"Height":3,"ItemLevel":81,"Quality":25},{"name":"Rusted Cuirass","Class":"Body Armours","BaseType":"Rusted Cuirass","Rarity":"Rare","Width":2,"Height":3,"ItemLevel":79,"Identified":false}]}},"currencyFamilies":{"transmutation":{"label":"Transmutation","tiers":[{"label":"Звичайний","name":"Orb of Transmutation"},{"label":"Greater","name":"Greater Orb of Transmutation"},{"label":"Perfect","name":"Perfect Orb of Transmutation"}]},"augmentation":{"label":"Augmentation","tiers":[{"label":"Звичайний","name":"Orb of Augmentation"},{"label":"Greater","name":"Greater Orb of Augmentation"},{"label":"Perfect","name":"Perfect Orb of Augmentation"}]},"regal":{"label":"Regal","tiers":[{"label":"Звичайний","name":"Regal Orb"},{"label":"Greater","name":"Greater Regal Orb"},{"label":"Perfect","name":"Perfect Regal Orb"}]},"exalted":{"label":"Exalted","tiers":[{"label":"Звичайний","name":"Exalted Orb"},{"label":"Greater","name":"Greater Exalted Orb"},{"label":"Perfect","name":"Perfect Exalted Orb"}]},"chaos":{"label":"Chaos","tiers":[{"label":"Звичайний","name":"Chaos Orb"},{"label":"Greater","name":"Greater Chaos Orb"},{"label":"Perfect","name":"Perfect Chaos Orb"}]},"jeweller":{"label":"Jeweller's Orb","tiers":[{"label":"Lesser","name":"Lesser Jeweller's Orb"},{"label":"Greater","name":"Greater Jeweller's Orb"},{"label":"Perfect","name":"Perfect Jeweller's Orb"}]}}};
+</script>
+  <script>
+(function (root, factory) {
+  const engine = factory();
+  if (typeof module === 'object' && module.exports) module.exports = engine;
+  else root.FilterEngine = engine;
+})(globalThis, function () {
+  'use strict';
+
+  const profiles = ['start', 'maps'];
+  const textFields = ['Class', 'BaseType'];
+  const booleanFields = ['Identified', 'Corrupted', 'Mirrored'];
+  const numberFields = [
+    'AreaLevel', 'ItemLevel', 'Width', 'Height', 'GemLevel', 'WaystoneTier',
+    'StackSize', 'Sockets', 'Quality', 'UnidentifiedItemTier',
+  ];
+  const rank = { Normal: 0, Magic: 1, Rare: 2, Unique: 3 };
+  const buildReferences = ['weaponClasses', 'gearClasses', 'focusBases'];
+  const colours = ['Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'];
+  const shapes = ['Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'Cross', 'Moon', 'Raindrop', 'Kite', 'Pentagon', 'UpsideDownHouse'];
+  const compare = {
+    '=': (a, b) => a === b,
+    '==': (a, b) => a === b,
+    '!=': (a, b) => a !== b,
+    '>': (a, b) => a > b,
+    '>=': (a, b) => a >= b,
+    '<': (a, b) => a < b,
+    '<=': (a, b) => a <= b,
+  };
+
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const isLabel = (value) => typeof value === 'string' && value.trim().length > 0;
+  const isFilterText = (value) => isLabel(value) && !/["\\\x00-\x1f\x7f]/.test(value);
+  const isHex = (value) => typeof value === 'string' && /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(value);
+  const isInteger = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+
+  function requireValue(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function validateStyle(style, name) {
+    requireValue(isObject(style), `Стиль ${name} має бути об’єктом.`);
+    requireValue(isInteger(style.fontSize, 1, 45), `Стиль ${name} потребує fontSize від 1 до 45.`);
+    for (const field of ['text', 'background', 'border']) {
+      requireValue(isHex(style[field]), `Стиль ${name}.${field} потребує #RRGGBB або #RRGGBBAA.`);
+    }
+    if (style.sound !== undefined) {
+      requireValue(isObject(style.sound) && isInteger(style.sound.id, 1, 16) && isInteger(style.sound.volume, 0, 300),
+        `Стиль ${name} потребує звуку ID 1–16 і гучності 0–300.`);
+    }
+    if (style.icon !== undefined) {
+      requireValue(isObject(style.icon) && isInteger(style.icon.size, 0, 2) && colours.includes(style.icon.color) && shapes.includes(style.icon.shape),
+        `Стиль ${name} містить непідтримуваний значок мінімапи.`);
+    }
+    if (style.beam !== undefined) {
+      requireValue(isObject(style.beam) && colours.includes(style.beam.color) &&
+        (style.beam.temporary === undefined || typeof style.beam.temporary === 'boolean'),
+      `Стиль ${name} містить непідтримуваний промінь.`);
+    }
+  }
+
+  function validateCondition(condition, id) {
+    requireValue(Array.isArray(condition) && condition.length === 3, `Умова в ${id} має вигляд [поле, оператор, значення].`);
+    const [field, op, value] = condition;
+    requireValue(typeof field === 'string' && typeof op === 'string' && own(compare, op), `Умова в ${id} має непідтримуване поле або оператор.`);
+
+    if (textFields.includes(field)) {
+      requireValue(['=', '==', '!='].includes(op), `${id}: ${field} підтримує =, == і !=.`);
+      if (isObject(value)) {
+        requireValue(buildReferences.some((name) => value.ref === `build.${name}`) && value.offset === undefined,
+          `${id}: непідтримуване посилання для ${field}.`);
+      } else {
+        const names = Array.isArray(value) ? value : [value];
+        requireValue(names.length > 0 && names.every(isFilterText), `${id}: ${field} потребує непорожніх назв предметів або класів.`);
+      }
+    } else if (numberFields.includes(field)) {
+      if (isObject(value)) {
+        requireValue(value.ref === 'mapTier' && (value.offset === undefined || isInteger(value.offset, -15, 15)),
+          `${id}: числова умова підтримує посилання mapTier та цілий offset.`);
+      } else {
+        requireValue(isInteger(value, 0, 9999), `${id}: ${field} потребує невід’ємного цілого значення.`);
+      }
+    } else if (field === 'Rarity') {
+      requireValue(typeof value === 'string' && own(rank, value), `${id}: невідома рідкісність ${value}.`);
+    } else if (booleanFields.includes(field)) {
+      requireValue(['=', '=='].includes(op) && typeof value === 'boolean', `${id}: ${field} потребує true або false.`);
+    } else {
+      throw new Error(`${id}: поле ${field} не підтримується.`);
+    }
+  }
+
+  function validateOptions(data, options) {
+    requireValue(isObject(options), 'Параметри генератора мають бути об’єктом.');
+    requireValue(profiles.includes(options.profile), 'Оберіть режим start або maps.');
+    requireValue(own(data.themes, options.theme), `Невідома палітра ${options.theme}.`);
+    requireValue(own(data.builds, options.build), `Невідомий білд ${options.build}.`);
+    requireValue(isInteger(options.mapTier, 1, 15), 'Оберіть робочий тир від 1 до 15.');
+    requireValue(typeof options.audio === 'boolean', 'Налаштування audio має бути true або false.');
+  }
+
+  function validateData(data) {
+    requireValue(isObject(data), 'Очікується об’єкт конфігурації.');
+    for (const key of ['themes', 'builds', 'scenarios']) {
+      requireValue(isObject(data[key]) && Object.keys(data[key]).length > 0, `Конфігурація потребує непорожній розділ ${key}.`);
+    }
+    requireValue(Array.isArray(data.rules) && data.rules.length > 0, 'Конфігурація потребує впорядкований масив rules.');
+    const ids = new Set();
+    const styleIds = new Set();
+    for (const [index, rule] of data.rules.entries()) {
+      requireValue(isObject(rule) && isFilterText(rule.id) && isLabel(rule.label), `Правило ${index + 1} потребує id і label.`);
+      requireValue(!ids.has(rule.id), `Правило ${rule.id} повторюється.`);
+      ids.add(rule.id);
+      requireValue(['Show', 'Hide'].includes(rule.action), `${rule.id}: action має бути Show або Hide.`);
+      requireValue(Array.isArray(rule.conditions), `${rule.id}: conditions має бути масивом.`);
+      if (rule.profiles !== undefined) {
+        requireValue(Array.isArray(rule.profiles) && rule.profiles.length > 0 && rule.profiles.every((entry) => profiles.includes(entry)),
+          `${rule.id}: невідомий режим фільтра.`);
+      }
+      if (rule.builds !== undefined) {
+        requireValue(Array.isArray(rule.builds) && rule.builds.length > 0 && rule.builds.every((id) => typeof id === 'string' && own(data.builds, id)),
+          `${rule.id}: невідомий профіль білда.`);
+      }
+      if (rule.style !== undefined) {
+        requireValue(rule.action === 'Show' && isFilterText(rule.style), `${rule.id}: стиль можна вказати для правила Show.`);
+        styleIds.add(rule.style);
+      }
+      rule.conditions.forEach((condition) => validateCondition(condition, rule.id));
+
+      if (index === data.rules.length - 1) {
+        requireValue(rule.action === 'Show' && rule.conditions.length === 0 && rule.profiles === undefined && rule.builds === undefined,
+          'Останнє правило має бути безумовним Show, щоб зберегти невідомі дропи.');
+      } else {
+        requireValue(rule.conditions.length > 0, `${rule.id}: безумовне правило дозволене лише наприкінці.`);
+      }
+    }
+
+    for (const [id, theme] of Object.entries(data.themes)) {
+      requireValue(isFilterText(id) && isObject(theme) && isLabel(theme.label) && isObject(theme.styles), `Палітра ${id} потребує label і styles.`);
+      for (const name of styleIds) requireValue(own(theme.styles, name), `У палітрі ${id} бракує стилю ${name}.`);
+      for (const [name, style] of Object.entries(theme.styles)) validateStyle(style, `${id}.${name}`);
+    }
+    for (const [id, build] of Object.entries(data.builds)) {
+      requireValue(isFilterText(id) && isObject(build) && isLabel(build.label), `Білд ${id} потребує label.`);
+      for (const name of buildReferences) {
+        requireValue(Array.isArray(build[name]) && build[name].every(isFilterText), `${id}.${name} має бути списком назв.`);
+      }
+    }
+    for (const [id, scenario] of Object.entries(data.scenarios)) {
+      requireValue(isObject(scenario) && isLabel(scenario.label) && isInteger(scenario.areaLevel, 1, 100) && Array.isArray(scenario.items),
+        `Сцена ${id} потребує label, areaLevel і items.`);
+      requireValue(scenario.compareFootprints === undefined || typeof scenario.compareFootprints === 'boolean',
+        `Сцена ${id}: compareFootprints має бути true або false.`);
+      requireValue(scenario.items.every((item) => isObject(item) && isLabel(item.name) && isLabel(item.Class) && isLabel(item.BaseType)),
+        `У кожному прикладі сцени ${id} потрібні name, Class і BaseType.`);
+      for (const [field, max] of [['Width', 6], ['Height', 5]]) {
+        requireValue(scenario.items.every((item) => item[field] === undefined || isInteger(item[field], 1, max)),
+          `Сцена ${id}: ${field} має бути цілим числом від 1 до ${max}.`);
+      }
+    }
+    if (data.currencyFamilies !== undefined) {
+      requireValue(isObject(data.currencyFamilies), 'currencyFamilies має бути об’єктом родин валют.');
+      for (const [id, family] of Object.entries(data.currencyFamilies)) {
+        requireValue(isObject(family) && isLabel(family.label) && Array.isArray(family.tiers) && family.tiers.length === 3,
+          `Родина валюти ${id} потребує назви й трьох варіантів.`);
+        requireValue(family.tiers.every((tier) => isObject(tier) && isLabel(tier.label) && isFilterText(tier.name)),
+          `У кожному варіанті родини ${id} потрібні label і точна назва name.`);
+        requireValue(new Set(family.tiers.map((tier) => tier.name)).size === 3, `У родині ${id} повторюється назва валюти.`);
+      }
+    }
+    validateOptions(data, data.defaults);
+    return true;
+  }
+
+  function resolve(value, options, build) {
+    if (!isObject(value)) return value;
+    if (value.ref === 'mapTier') return Math.max(0, options.mapTier + (value.offset ?? 0));
+    return build[value.ref.slice('build.'.length)];
+  }
+
+  function rgba(hex) {
+    const withAlpha = hex.length === 7 ? `${hex}FF` : hex;
+    return withAlpha.slice(1).match(/../g).map((pair) => parseInt(pair, 16)).join(' ');
+  }
+
+  function emitCondition([field, op, value]) {
+    if (booleanFields.includes(field)) return `${field} ${value ? 'True' : 'False'}`;
+    if (textFields.includes(field)) {
+      const names = Array.isArray(value) ? value : [value];
+      return `${field} ${op} ${names.map((name) => `"${name}"`).join(' ')}`;
+    }
+    return `${field} ${op} ${value}`;
+  }
+
+  function emitStyle(style) {
+    if (!style) return [];
+    const lines = [
+      `SetFontSize ${style.fontSize}`,
+      `SetTextColor ${rgba(style.text)}`,
+      `SetBackgroundColor ${rgba(style.background)}`,
+      `SetBorderColor ${rgba(style.border)}`,
+    ];
+    if (style.sound) lines.push(`PlayAlertSound ${style.sound.id} ${style.sound.volume}`);
+    if (style.icon) lines.push(`MinimapIcon ${style.icon.size} ${style.icon.color} ${style.icon.shape}`);
+    if (style.beam) lines.push(`PlayEffect ${style.beam.color}${style.beam.temporary ? ' Temp' : ''}`);
+    return lines;
+  }
+
+  function compile(data, overrides = {}) {
+    validateData(data);
+    requireValue(isObject(overrides), 'Параметри генератора мають бути об’єктом.');
+    const options = { ...data.defaults, ...overrides };
+    validateOptions(data, options);
+    const build = data.builds[options.build];
+    const theme = data.themes[options.theme];
+    const rules = [];
+
+    for (const rule of data.rules) {
+      if (rule.profiles && !rule.profiles.includes(options.profile)) continue;
+      if (rule.builds && !rule.builds.includes(options.build)) continue;
+      const conditions = rule.conditions.map(([field, op, value]) => [field, op, resolve(value, options, build)]);
+      if (conditions.some(([, , value]) => Array.isArray(value) && value.length === 0)) continue;
+      const style = rule.style ? { ...theme.styles[rule.style] } : null;
+      if (style && !options.audio) delete style.sound;
+      rules.push({ ...rule, conditions, resolvedStyle: style });
+    }
+
+    const waystonePolicy = options.profile === 'maps' ? `Waystone tier: ${options.mapTier}` : 'Waystones: area-based progression';
+    const header = [
+      '# PoE 2 Companion | Conquerors of Wraeclast | Review build',
+      `# Profile: ${options.profile} | Theme: ${options.theme} | Build: ${options.build} | ${waystonePolicy}`,
+      '# Generated from config/. The game uses the first matching rule.',
+    ].join('\n');
+    const blocks = rules.map((rule) => {
+      const label = rule.label.replace(/[\r\n]+/g, ' ').trim();
+      const body = [...rule.conditions.map(emitCondition), ...emitStyle(rule.resolvedStyle)];
+      return [`# ${rule.id} | ${label}`, rule.action, ...body.map((line) => `    ${line}`)].join('\n');
+    });
+
+    return { options, rules, text: `${header}\n\n${blocks.join('\n\n')}\n` };
+  }
+
+  function matches([field, op, value], item) {
+    if (textFields.includes(field)) {
+      if (typeof item[field] !== 'string') return false;
+      const actual = item[field].toLowerCase();
+      const names = Array.isArray(value) ? value : [value];
+      const same = names.some((name) => op === '=' ? actual.includes(name.toLowerCase()) : actual === name.toLowerCase());
+      return op === '!=' ? !same : same;
+    }
+    if (field === 'Rarity') {
+      const actual = item.Rarity ?? 'Normal';
+      return own(rank, actual) && compare[op](rank[actual], rank[value]);
+    }
+    if (booleanFields.includes(field)) return (item[field] ?? false) === value;
+
+    const defaults = { StackSize: 1, Sockets: 0, Quality: 0, UnidentifiedItemTier: 0 };
+    const actual = item[field] ?? defaults[field];
+    return Number.isFinite(actual) && compare[op](actual, value);
+  }
+
+  function evaluate(rules, item) {
+    const rule = rules.find((entry) => entry.conditions.every((condition) => matches(condition, item)));
+    return { rule: rule ?? null, style: rule?.resolvedStyle ?? null, visible: rule ? rule.action === 'Show' : true };
+  }
+
+  return { compile, evaluate, validateData };
+});
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const engine = window.FilterEngine;
+  const initialData = window.FILTER_DATA;
+  const byId = (id) => document.getElementById(id);
+  const controls = {
+    profile: byId('profile'),
+    build: byId('build'),
+    theme: byId('theme'),
+    mapTier: byId('map-tier'),
+    audio: byId('audio'),
+  };
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const scenarioSelect = byId('scenario');
+  const showHidden = byId('show-hidden');
+  const areaInput = byId('area-level');
+  const currencyAreaInput = byId('currency-area-level');
+  const board = byId('loot-board');
+  const inspector = byId('inspector-body');
+  const editor = byId('config-editor');
+  const outputDialog = byId('output-dialog');
+  const customDialog = byId('custom-dialog');
+  const customForm = byId('custom-form');
+  const filterCode = byId('filter-code');
+  const colors = {
+    Brown: '#a67f69', Red: '#f38ba8', Green: '#a6e3a1', Blue: '#89b4fa',
+    White: '#f5e0dc', Yellow: '#f9e2af', Cyan: '#94e2d5', Grey: '#a6adc8',
+    Orange: '#fab387', Pink: '#f5c2e7', Purple: '#cba6f7',
+  };
+  const propertyNames = {
+    Class: 'Клас', BaseType: 'База', Rarity: 'Рідкість', AreaLevel: 'Рівень зони',
+    ItemLevel: 'Рівень предмета', GemLevel: 'Рівень ґема', WaystoneTier: 'Тир Waystone',
+    StackSize: 'Розмір стака', UnidentifiedItemTier: 'Тир невпізнаного предмета',
+    Sockets: 'Гнізда', Quality: 'Якість', Identified: 'Ідентифіковано', Corrupted: 'Corrupted', Mirrored: 'Mirrored',
+  };
+  let data;
+  let compiled;
+  let entries = [];
+  let customItems = [];
+  let selectedKey = null;
+  let editorSnapshot;
+  let customBaseExample;
+  let soundPlayer;
+
+  function node(tag, className, content) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (content !== undefined) element.textContent = content;
+    return element;
+  }
+
+  function tell(message, statusId = 'status', isError = false) {
+    const status = byId(statusId);
+    status.textContent = message;
+    status.hidden = !message;
+    status.classList.toggle('error', isError);
+  }
+
+  function showTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      byId(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (selected.id === 'config-tab' && editorSnapshot === undefined) updateConfigText();
+    if (selected.id === 'currency-tab') renderCurrencyFamilies();
+    if (selected.id === 'rules-tab') renderRuleTable();
+  }
+
+  function setOptions(select, options, selected) {
+    select.replaceChildren(...Object.entries(options).map(([value, option]) => {
+      const item = node('option', '', option.label);
+      item.value = value;
+      return item;
+    }));
+    if (selected !== undefined) select.value = selected;
+  }
+
+  function syncSettings() {
+    for (const [key, control] of Object.entries(controls)) {
+      if (key === 'audio') control.checked = compiled.options.audio;
+      else control.value = compiled.options[key];
+    }
+    const automaticTiering = compiled.options.profile === 'start';
+    controls.mapTier.disabled = automaticTiering;
+    const tierField = controls.mapTier.closest('label');
+    tierField.title = automaticTiering ? 'На старті видимість Waystones змінюється за рівнем зони.' : 'Потрібний тир для стабільного фарму.';
+    byId('map-tier-label').textContent = automaticTiering ? 'Тир мап · автоматично' : 'Робочий тир мап';
+    if (automaticTiering) {
+      controls.mapTier.value = '';
+      controls.mapTier.placeholder = 'За рівнем зони';
+    }
+    const description = data.builds[compiled.options.build].description;
+    const caption = byId('build-description');
+    caption.textContent = description || '';
+    caption.hidden = !description;
+  }
+
+  function updateSettings() {
+    try {
+      const mapTier = controls.mapTier.valueAsNumber;
+      const options = {
+        profile: controls.profile.value,
+        build: controls.build.value,
+        theme: controls.theme.value,
+        mapTier: Number.isInteger(mapTier) ? Math.min(15, Math.max(1, mapTier)) : compiled.options.mapTier,
+        audio: controls.audio.checked,
+      };
+      compiled = engine.compile(data, options);
+      if (editor.value === editorSnapshot) updateConfigText();
+      tell('');
+      syncSettings();
+      refreshScene();
+      renderSpotlight();
+      if (!byId('rules-panel').hidden) renderRuleTable();
+    } catch (error) {
+      syncSettings();
+      tell(error.message, 'status', true);
+    }
+  }
+
+  function adoptConfig(nextData) {
+    engine.validateData(nextData);
+    const nextCompiled = engine.compile(nextData, nextData.defaults);
+    const lastScenario = scenarioSelect.value || new URLSearchParams(window.location.search).get('scene');
+    data = nextData;
+    compiled = nextCompiled;
+    setOptions(controls.build, data.builds, compiled.options.build);
+    setOptions(controls.theme, data.themes, compiled.options.theme);
+    setOptions(scenarioSelect, data.scenarios, Object.hasOwn(data.scenarios, lastScenario) ? lastScenario : undefined);
+    const examples = Object.values(data.scenarios).flatMap((scenario) => scenario.items);
+    fillDatalist('custom-bases', examples.map((item) => item.BaseType));
+    fillDatalist('custom-classes', examples.map((item) => item.Class));
+    syncSettings();
+    configureScenario();
+    renderSpotlight();
+    if (!byId('rules-panel').hidden) renderRuleTable();
+  }
+
+  function fillDatalist(id, values) {
+    const unique = [...new Set(values.filter(Boolean))].sort();
+    byId(id).replaceChildren(...unique.map((value) => {
+      const option = node('option');
+      option.value = value;
+      return option;
+    }));
+  }
+
+  function configureScenario() {
+    const scenario = data.scenarios[scenarioSelect.value];
+    areaInput.value = scenario.areaLevel;
+    if (scenario.compareFootprints) showHidden.checked = true;
+    selectedKey = null;
+    refreshScene();
+  }
+
+  function evaluateDrop(sample, areaLevel) {
+    const item = { ...sample, AreaLevel: areaLevel, ItemLevel: sample.ItemLevel ?? areaLevel };
+    return { item, result: engine.evaluate(compiled.rules, item) };
+  }
+
+  function refreshScene() {
+    const scenario = data.scenarios[scenarioSelect.value];
+    const enteredArea = areaInput.valueAsNumber;
+    const areaLevel = Number.isInteger(enteredArea) ? Math.min(100, Math.max(1, enteredArea)) : scenario.areaLevel;
+    areaInput.value = areaLevel;
+    currencyAreaInput.value = areaLevel;
+    const prepareEntry = (key, sample, custom = false) => ({ key, custom, ...evaluateDrop(sample, areaLevel) });
+    entries = [
+      ...scenario.items.map((item, index) => prepareEntry(`scene-${index}`, item)),
+      ...customItems.map(({ key, item }) => prepareEntry(key, item, true)),
+    ];
+    if (!entries.some((entry) => entry.key === selectedKey)) {
+      selectedKey = (entries.find((entry) => entry.result.visible) || entries[0])?.key || null;
+    }
+    renderBoard();
+    renderInspector();
+    if (!byId('currency-panel').hidden) renderCurrencyFamilies();
+  }
+
+  function itemName(item) {
+    return item.name || item.BaseType || 'Предмет';
+  }
+
+  function itemMeta(item) {
+    const details = [];
+    if (item.GemLevel > 0) details.push(`ґем ${item.GemLevel}`);
+    if (item.WaystoneTier > 0) details.push(`T${item.WaystoneTier}`);
+    if (item.StackSize > 1) details.push(`×${item.StackSize}`);
+    return details.join(' · ');
+  }
+
+  function footprintText({ Width, Height }) {
+    if (!Number.isInteger(Width) || Width < 1 || !Number.isInteger(Height) || Height < 1) return '';
+    return `${Width} × ${Height} · ${Width * Height} кл.`;
+  }
+
+  function unidentifiedTier(item) {
+    return !item.Identified && item.UnidentifiedItemTier > 0 ? item.UnidentifiedItemTier : null;
+  }
+
+  function paintLabel(label, style) {
+    if (!style) return;
+    label.style.setProperty('--item-fg', style.text);
+    label.style.setProperty('--item-bg', style.background);
+    label.style.setProperty('--item-border', style.border);
+    label.style.setProperty('--item-game-font', String(style.fontSize));
+  }
+
+  function formatItemLabel(entry) {
+    const { item, result } = entry;
+    const label = node('span', 'loot-label');
+    label.append(node('span', 'loot-label-text', itemName(item)));
+    paintLabel(label, result.style);
+    return label;
+  }
+
+  function renderSpotlight() {
+    const drops = [];
+    const seen = new Set();
+    for (const [sceneId, scenario] of Object.entries(data.scenarios)) {
+      for (const [index, sample] of scenario.items.entries()) {
+        if (drops.length === 4) break;
+        if (sample.Class !== 'Stackable Currency' || seen.has(sample.BaseType)) continue;
+        const entry = evaluateDrop(sample, scenario.areaLevel);
+        if (!entry.result.visible || !['jackpot', 'valuable'].includes(entry.result.rule?.style)) continue;
+        seen.add(sample.BaseType);
+        const button = node('button', 'spotlight-item');
+        button.type = 'button';
+        button.append(formatItemLabel(entry));
+        button.addEventListener('click', () => {
+          scenarioSelect.value = sceneId;
+          areaInput.value = scenario.areaLevel;
+          selectedKey = `scene-${index}`;
+          byId('preview-search').value = '';
+          showTab(byId('preview-tab'));
+          refreshScene();
+          byId('inspector').scrollIntoView({ block: 'nearest' });
+        });
+        drops.push(button);
+      }
+      if (drops.length === 4) break;
+    }
+    byId('spotlight-drops').replaceChildren(...drops);
+    byId('currency-spotlight').hidden = drops.length === 0;
+  }
+
+  function renderCurrencyFamilies() {
+    const families = Object.values(data.currencyFamilies ?? initialData.currencyFamilies ?? {});
+    const area = Number(areaInput.value);
+    const rows = families.map((family) => {
+      const section = node('section', 'currency-family');
+      const title = node('h3', 'currency-family-title', family.label);
+      const tiers = node('ul', 'currency-tiers');
+      for (const tier of family.tiers) {
+        const entry = evaluateDrop({ name: tier.name, BaseType: tier.name, Class: 'Stackable Currency', Rarity: 'Normal' }, area);
+        const { result } = entry;
+        const cell = node('li', `currency-tier${result.visible ? '' : ' is-hidden'}`);
+        cell.append(node('span', 'currency-rank', tier.label), formatItemLabel(entry));
+        const ruleName = result.rule?.label;
+        const status = result.visible ? ruleName : ['Сховано', ruleName].filter(Boolean).join(' · ');
+        if (status) cell.append(node('span', 'currency-tier-status', status));
+        tiers.append(cell);
+      }
+      section.append(title, tiers);
+      return section;
+    });
+    const fallback = node('p', 'empty-state', 'У конфігурації немає родин орбів.');
+    byId('currency-families').replaceChildren(...(rows.length ? rows : [fallback]));
+  }
+
+  function isItemMatch(entry, query) {
+    const { item, result } = entry;
+    const tier = unidentifiedTier(item);
+    return [itemName(item), item.BaseType, item.Class, item.Rarity, itemMeta(item), tier && `Tier ${tier}`, result.rule?.id, result.rule?.label]
+      .some((value) => value && String(value).toLocaleLowerCase().includes(query));
+  }
+
+  function renderBoard() {
+    const query = byId('preview-search').value.trim().toLocaleLowerCase();
+    const { compareFootprints } = data.scenarios[scenarioSelect.value];
+    const visible = entries.filter((entry) => entry.result.visible).length;
+    const filtered = entries.filter((entry) => (showHidden.checked || entry.result.visible) && isItemMatch(entry, query));
+    const stats = [`Показано фільтром: ${visible}`, `Сховано: ${entries.length - visible}`];
+    if (query) stats.push(`За пошуком: ${filtered.length}`);
+    byId('preview-stats').textContent = stats.join(' · ');
+
+    const labels = filtered.map((entry) => {
+      const { item, key, result } = entry;
+      const button = node('button', `loot-item${result.visible ? '' : ' is-hidden'}`);
+      button.type = 'button';
+      button.dataset.key = key;
+      button.setAttribute('aria-pressed', String(key === selectedKey));
+      const label = formatItemLabel(entry);
+      if (result.visible && result.style?.beam) {
+        button.classList.add('has-beam');
+        button.style.setProperty('--beam-color', colors[result.style.beam.color] || colors.White);
+      }
+      if (result.visible && result.style?.icon) {
+        const icon = node('span', 'loot-icon');
+        icon.style.setProperty('--icon-color', colors[result.style.icon.color] || colors.White);
+        icon.dataset.shape = result.style.icon.shape.toLocaleLowerCase();
+        icon.setAttribute('aria-hidden', 'true');
+        label.prepend(icon);
+      }
+      button.append(label);
+      const footprint = compareFootprints ? footprintText(item) : '';
+      if (footprint) {
+        const details = node('span', 'loot-footprint', footprint);
+        const grid = node('span', 'loot-footprint-grid');
+        grid.setAttribute('aria-hidden', 'true');
+        grid.style.setProperty('--footprint-width', String(item.Width));
+        grid.style.setProperty('--footprint-height', String(item.Height));
+        details.prepend(grid);
+        button.append(details);
+      }
+      const meta = [itemMeta(item), !result.visible ? 'Сховано' : '', entry.custom ? 'Свій тест' : ''].filter(Boolean);
+      if (meta.length) button.append(node('span', 'loot-meta', meta.join(' · ')));
+      const tier = unidentifiedTier(item);
+      if (tier) {
+        const marker = node('span', 'loot-tier', `Tier ${tier}`);
+        marker.classList.toggle('loot-tier-high', tier >= 5);
+        marker.title = 'Тир невпізнаного предмета';
+        button.append(marker);
+      }
+      button.addEventListener('click', () => {
+        selectedKey = key;
+        for (const itemButton of board.querySelectorAll('.loot-item')) {
+          itemButton.setAttribute('aria-pressed', String(itemButton.dataset.key === key));
+        }
+        renderInspector();
+        if (window.matchMedia('(max-width: 760px)').matches) {
+          byId('inspector').scrollIntoView({ block: 'nearest' });
+        }
+      });
+      return button;
+    });
+    if (!labels.length) {
+      const message = query ? 'Предметів за цим пошуком немає.' : 'У цій сцені фільтр сховав весь дроп.';
+      labels.push(node('p', 'empty-state', message));
+    }
+    board.replaceChildren(...labels);
+  }
+
+  function valueText(value) {
+    if (Array.isArray(value)) return value.map((element) => JSON.stringify(element)).join(' ');
+    if (typeof value === 'boolean') return value ? 'True' : 'False';
+    if (typeof value === 'string') return JSON.stringify(value);
+    return String(value);
+  }
+
+  function conditionText(condition) {
+    const [field, operator, value] = condition;
+    return `${field} ${operator} ${valueText(value)}`;
+  }
+
+  function addProperty(list, label, value) {
+    const row = node('div', 'property-row');
+    row.append(node('dt', '', label), node('dd', '', value));
+    list.append(row);
+  }
+
+  function opacityPercent(hex) {
+    const alpha = hex.length === 9 ? Number.parseInt(hex.slice(7), 16) : 255;
+    return `${Math.round(100 * alpha / 255)}%`;
+  }
+
+  function renderInspector() {
+    const entry = entries.find((candidate) => candidate.key === selectedKey);
+    inspector.replaceChildren();
+    if (!entry) {
+      inspector.append(node('p', 'empty-state', 'Вибери або додай предмет.'));
+      return;
+    }
+
+    const { item, result } = entry;
+    const { rule, style } = result;
+    inspector.append(node('span', `inspection-chip ${result.visible ? 'shown' : 'concealed'}`, result.visible ? 'Показано' : 'Сховано'));
+    const title = node('h3', 'inspection-title', itemName(item));
+    inspector.append(title);
+    if (rule) {
+      inspector.append(node('p', 'inspection-rule', rule.label), node('code', 'inspection-id', rule.id));
+    }
+    if (rule?.conditions.length) {
+      const list = node('ul', 'condition-list');
+      for (const condition of rule.conditions) {
+        const row = node('li');
+        row.append(node('code', 'condition-code', conditionText(condition)));
+        list.append(row);
+      }
+      inspector.append(list);
+    }
+
+    const properties = node('dl', 'inspector-list');
+    for (const [key, label] of Object.entries(propertyNames)) {
+      const value = item[key];
+      if (value === undefined || value === null || value === false || value === 0) continue;
+      addProperty(properties, label, value === true ? 'Так' : value);
+    }
+    const footprint = footprintText(item);
+    if (footprint) addProperty(properties, 'Місце в табі', footprint);
+    if (style) {
+      addProperty(properties, 'SetFontSize', style.fontSize);
+      addProperty(properties, 'Непрозорість плашки', opacityPercent(style.background));
+      addProperty(properties, 'Непрозорість рамки', opacityPercent(style.border));
+    }
+    if (style?.icon) addProperty(properties, 'Іконка', `${style.icon.color} · ${style.icon.shape}`);
+    if (style?.beam) addProperty(properties, 'Промінь', `${style.beam.color} · ${style.beam.temporary ? 'тимчасовий' : 'постійний'}`);
+    if (style?.sound) addProperty(properties, 'Звук', `№${style.sound.id} · гучність ${style.sound.volume}`);
+    inspector.append(properties);
+
+    if (style?.sound) {
+      const play = node('button', 'button secondary compact', `▶ Почути сигнал №${style.sound.id}`);
+      play.type = 'button';
+      play.addEventListener('click', () => playSound(style.sound));
+      inspector.append(play);
+    }
+    if (entry.custom) {
+      const remove = node('button', 'button quiet compact', 'Прибрати свій тест');
+      remove.type = 'button';
+      remove.addEventListener('click', () => {
+        customItems = customItems.filter(({ key }) => key !== entry.key);
+        refreshScene();
+      });
+      inspector.append(remove);
+    }
+  }
+
+  function renderRuleTable() {
+    const query = byId('rules-search').value.trim().toLocaleLowerCase();
+    const matched = compiled.rules.map((rule, index) => ({ rule, index })).filter(({ rule }) => {
+      const text = [rule.id, rule.label, rule.action, ...rule.conditions.map(conditionText)].join(' ');
+      return text.toLocaleLowerCase().includes(query);
+    });
+    byId('rule-count').textContent = `${matched.length} із ${compiled.rules.length} правил у порядку перевірки.`;
+    const rows = matched.map(({ rule, index }) => {
+      const row = node('details', 'rule-row');
+      const summary = node('summary', 'rule-summary');
+      summary.append(node('span', 'rule-order', String(index + 1).padStart(2, '0')));
+      summary.append(node('span', `rule-action ${rule.action === 'Hide' ? 'concealed' : 'shown'}`, rule.action));
+      summary.append(node('span', 'rule-label', rule.label), node('code', 'rule-id', rule.id));
+      row.append(summary);
+      const details = node('div', 'rule-details');
+      const conditions = rule.conditions.map(conditionText).join('\n');
+      details.append(node('pre', 'code-panel', conditions || 'Будь-який предмет, що дійшов до цього правила.'));
+      if (rule.style) {
+        const styleId = typeof rule.style === 'string' ? rule.style : rule.styleId;
+        if (styleId) details.append(node('p', 'panel-caption', `Стиль: ${styleId}`));
+      }
+      row.append(details);
+      return row;
+    });
+    byId('rule-table').replaceChildren(...(rows.length ? rows : [node('p', 'empty-state', 'За цим пошуком правил немає.')]));
+  }
+
+  async function playSound(sound) {
+    try {
+      if (soundPlayer) soundPlayer.pause();
+      const player = new Audio(`https://www.filterblade.xyz/assets/sounds/AlertSound${Number(sound.id)}.mp3`);
+      soundPlayer = player;
+      player.volume = Math.max(0, Math.min(1, sound.volume / 300));
+      await player.play();
+      tell('');
+    } catch {
+      tell('Зразок FilterBlade недоступний. Для прослуховування в браузері потрібне підключення.', 'status', true);
+    }
+  }
+
+  function fileName() {
+    const { profile, build, theme } = compiled.options;
+    return `poe2-${profile}-${build}-${theme}`.replace(/[^a-z0-9_-]/gi, '-') + '.filter';
+  }
+
+  function download(filename, text, mimeType) {
+    const objectUrl = URL.createObjectURL(new Blob([text], { type: mimeType }));
+    const link = node('a');
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
+
+  function downloadFilter() {
+    download(fileName(), compiled.text, 'text/plain;charset=utf-8');
+  }
+
+  function configSnapshot() {
+    return { ...data, defaults: { ...compiled.options } };
+  }
+
+  function updateConfigText() {
+    editorSnapshot = JSON.stringify(configSnapshot(), null, 2);
+    editor.value = editorSnapshot;
+  }
+
+  function readConfig(text) {
+    try {
+      adoptConfig(JSON.parse(text));
+      updateConfigText();
+      tell('Конфігурацію застосовано.', 'config-status');
+    } catch (error) {
+      tell(`Конфігурація містить помилку. ${error.message}`, 'config-status', true);
+    }
+  }
+
+  function addCustomItem(event) {
+    event.preventDefault();
+    const values = new FormData(customForm);
+    const item = {
+      name: values.get('BaseType').trim(),
+      BaseType: values.get('BaseType').trim(),
+      Class: values.get('Class').trim(),
+      Rarity: values.get('Rarity'),
+      Identified: values.has('Identified'),
+      Corrupted: values.has('Corrupted'),
+      Mirrored: values.has('Mirrored'),
+    };
+    if (!item.BaseType || !item.Class) {
+      tell('Заповни BaseType і Class.', 'custom-status', true);
+      return;
+    }
+    for (const key of ['ItemLevel', 'GemLevel', 'WaystoneTier', 'StackSize', 'UnidentifiedItemTier', 'Width', 'Height', 'Sockets', 'Quality']) {
+      const value = values.get(key);
+      if (value !== '') item[key] = Number(value);
+    }
+    const key = `custom-${Date.now()}-${customItems.length}`;
+    customItems.push({ key, item });
+    selectedKey = key;
+    byId('preview-search').value = '';
+    const { visible } = engine.evaluate(compiled.rules, { ...item, AreaLevel: Number(areaInput.value), ItemLevel: item.ItemLevel ?? Number(areaInput.value) });
+    if (!visible) byId('show-hidden').checked = true;
+    customDialog.close();
+    refreshScene();
+  }
+
+  for (const control of Object.values(controls)) control.addEventListener('change', updateSettings);
+  for (const tab of tabs) tab.addEventListener('click', () => showTab(tab));
+  byId('preview-tab').parentElement.addEventListener('keydown', (event) => {
+    const index = tabs.indexOf(event.target);
+    if (index === -1) return;
+    const keys = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    const tab = tabs[keys[event.key]];
+    showTab(tab);
+    tab.focus();
+  });
+
+  const groundButtons = [...document.querySelectorAll('button[data-ground]')];
+  for (const button of groundButtons) button.addEventListener('click', () => {
+    board.dataset.ground = button.dataset.ground;
+    for (const option of groundButtons) option.setAttribute('aria-pressed', String(option === button));
+  });
+  scenarioSelect.addEventListener('change', configureScenario);
+  areaInput.addEventListener('change', refreshScene);
+  currencyAreaInput.addEventListener('change', () => {
+    areaInput.value = currencyAreaInput.value;
+    refreshScene();
+  });
+  byId('open-currency').addEventListener('click', () => {
+    const tab = byId('currency-tab');
+    showTab(tab);
+    tab.focus();
+  });
+  byId('preview-search').addEventListener('input', renderBoard);
+  showHidden.addEventListener('change', renderBoard);
+  byId('rules-search').addEventListener('input', renderRuleTable);
+
+  byId('download-filter').addEventListener('click', downloadFilter);
+  byId('download-output').addEventListener('click', downloadFilter);
+  byId('open-output').addEventListener('click', () => {
+    filterCode.value = compiled.text;
+    byId('output-name').textContent = fileName();
+    tell('', 'output-status');
+    outputDialog.showModal();
+  });
+  byId('copy-filter').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(compiled.text);
+      tell('Скопійовано.', 'output-status');
+    } catch {
+      filterCode.focus();
+      filterCode.select();
+      const copied = document.execCommand('copy');
+      tell(copied ? 'Скопійовано.' : 'Текст виділено. Натисни Ctrl+C або ⌘C.', 'output-status');
+    }
+  });
+
+  byId('apply-config').addEventListener('click', () => readConfig(editor.value));
+  byId('export-config').addEventListener('click', () => download('poe2-filter-config.json', JSON.stringify(configSnapshot(), null, 2) + '\n', 'application/json'));
+  byId('open-import').addEventListener('click', () => byId('import-config').click());
+  byId('import-config').addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      editor.value = await file.text();
+      readConfig(editor.value);
+    } catch (error) {
+      tell(`Не вдалося прочитати файл. ${error.message}`, 'config-status', true);
+    } finally {
+      event.target.value = '';
+    }
+  });
+  byId('reset-config').addEventListener('click', () => {
+    adoptConfig(initialData);
+    updateConfigText();
+    tell('Початкову конфігурацію відновлено.', 'config-status');
+  });
+
+  byId('open-custom').addEventListener('click', () => {
+    customForm.reset();
+    customBaseExample = undefined;
+    tell('', 'custom-status');
+    customDialog.showModal();
+  });
+  byId('close-custom').addEventListener('click', () => customDialog.close());
+  byId('cancel-custom').addEventListener('click', () => customDialog.close());
+  customForm.addEventListener('submit', addCustomItem);
+  customForm.elements.BaseType.addEventListener('change', () => {
+    const baseType = customForm.elements.BaseType.value.trim().toLowerCase();
+    const matches = Object.values(data.scenarios).flatMap((scenario) => scenario.items)
+      .filter((item) => item.BaseType.toLowerCase() === baseType);
+    const example = matches.find((item) => item.Width !== undefined && item.Height !== undefined) ?? matches[0];
+    for (const key of ['Class', 'Width', 'Height']) {
+      const input = customForm.elements[key];
+      if (!input.value || input.value === String(customBaseExample?.[key] ?? '')) input.value = example?.[key] ?? '';
+    }
+    customBaseExample = example;
+  });
+
+  try {
+    adoptConfig(initialData);
+  } catch (error) {
+    tell(`Не вдалося завантажити майстерню. ${error.message}`, 'status', true);
+  }
+})();
+
+</script>
+</body>
+</html>

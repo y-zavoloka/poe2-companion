@@ -1,0 +1,7 @@
+{
+  "profile": "start",
+  "theme": "green",
+  "build": "generic",
+  "mapTier": 15,
+  "audio": true
+}

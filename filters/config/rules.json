@@ -1,0 +1,1404 @@
+[
+  {
+    "id": "quest-items",
+    "label": "Квестові й локальні предмети",
+    "action": "Show",
+    "style": "quest",
+    "conditions": [
+      ["Class", "==", ["Quest Items", "Instance Local Items"]]
+    ]
+  },
+  {
+    "id": "currency-jackpot",
+    "label": "Найцінніша валюта",
+    "action": "Show",
+    "style": "jackpot",
+    "conditions": [
+      ["BaseType", "==", ["Hinekora's Lock", "Mirror of Kalandra"]]
+    ]
+  },
+  {
+    "id": "currency-valuable",
+    "label": "Дорога валюта за історією раннього ринку",
+    "action": "Show",
+    "style": "valuable",
+    "conditions": [
+      ["BaseType", "==", ["Divine Orb", "Perfect Jeweller's Orb", "Perfect Chaos Orb", "Perfect Exalted Orb", "Omen of Light", "Omen of Whittling"]]
+    ]
+  },
+  {
+    "id": "currency-watch",
+    "label": "Знайома валюта з мінливою ціною",
+    "action": "Show",
+    "style": "check",
+    "conditions": [
+      ["BaseType", "==", ["Fracturing Orb", "Vaal Cultivation Orb"]]
+    ]
+  },
+  {
+    "id": "league-bloodvials",
+    "label": "Bloodvials для перевірки ціни",
+    "action": "Show",
+    "style": "unknown",
+    "conditions": [
+      ["BaseType", "==", ["Bloodvial of Eldra", "Bloodvial of Komaki", "Bloodvial of Rithva"]]
+    ]
+  },
+  {
+    "id": "league-forgemarks",
+    "label": "Матеріали Conquerors для крафту кампанії",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", ["Crimson Iron", "Scarlet Hide", "Vermilion Gold"]]
+    ]
+  },
+  {
+    "id": "currency-enhanced-orbs",
+    "label": "Затребувані Greater та вибіркові Perfect Orbs",
+    "action": "Show",
+    "style": "craftEnhanced",
+    "conditions": [
+      ["BaseType", "==", [
+        "Greater Chaos Orb", "Greater Exalted Orb", "Greater Jeweller's Orb",
+        "Perfect Orb of Augmentation", "Perfect Orb of Transmutation", "Perfect Regal Orb"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-greater-regal",
+    "label": "Greater Regal Orb",
+    "action": "Show",
+    "style": "craftGreater",
+    "conditions": [
+      ["BaseType", "==", "Greater Regal Orb"]
+    ]
+  },
+  {
+    "id": "currency-greater-craft",
+    "label": "Greater Orbs для крафту",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", ["Greater Orb of Transmutation", "Greater Orb of Augmentation"]]
+    ]
+  },
+  {
+    "id": "currency-selected-craft",
+    "label": "Затребувані матеріали для крафту",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Architect's Orb", "Orb of Annulment", "Omen of Abyssal Echoes", "Orb of Extraction",
+        "Essence of Delirium", "Essence of Horror", "Essence of Hysteria"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-stacks",
+    "label": "Кампанійні матеріали великим стаком",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", ["Artificer's Shard", "Orb of Augmentation", "Orb of Transmutation", "Regal Shard"]],
+      ["AreaLevel", "<=", 64],
+      ["StackSize", ">=", 5]
+    ]
+  },
+  {
+    "id": "currency-main",
+    "label": "Ходова валюта",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", ["Artificer's Orb", "Chaos Orb", "Exalted Orb", "Gemcutter's Prism", "Orb of Alchemy", "Regal Orb", "Vaal Orb"]]
+    ]
+  },
+  {
+    "id": "gold-stack",
+    "label": "Велика купка золота",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", ["Gold"]],
+      ["StackSize", ">=", 1500]
+    ]
+  },
+  {
+    "id": "gold",
+    "label": "Золото тихою плашкою",
+    "action": "Show",
+    "style": "quiet",
+    "conditions": [
+      ["BaseType", "==", ["Gold"]]
+    ]
+  },
+  {
+    "id": "gem-level-20",
+    "label": "Uncut Skill або Spirit від рівня 20",
+    "action": "Show",
+    "style": "gemRare",
+    "conditions": [
+      ["BaseType", "=", ["Uncut Skill Gem", "Uncut Spirit Gem"]],
+      ["GemLevel", ">=", 20]
+    ]
+  },
+  {
+    "id": "gem-level-19",
+    "label": "Uncut Skill або Spirit рівня 19",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", ["Uncut Skill Gem", "Uncut Spirit Gem"]],
+      ["GemLevel", "==", 19]
+    ]
+  },
+  {
+    "id": "gem-spirit-campaign",
+    "label": "Spirit для прогресу кампанії",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", "Uncut Spirit Gem"],
+      ["AreaLevel", "<=", 64]
+    ]
+  },
+  {
+    "id": "gem-support-v-campaign",
+    "label": "Support V для прогресу кампанії",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", "Uncut Support Gem (Level 5)"],
+      ["AreaLevel", "<=", 64]
+    ]
+  },
+  {
+    "id": "gem-support-v-maps",
+    "label": "Support V після кампанії",
+    "action": "Show",
+    "style": "gem",
+    "conditions": [
+      ["BaseType", "=", "Uncut Support Gem (Level 5)"]
+    ]
+  },
+  {
+    "id": "gem-skill-early-progress",
+    "label": "Skill 4+ у ранніх зонах",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", "Uncut Skill Gem"],
+      ["AreaLevel", "<=", 16],
+      ["GemLevel", ">=", 4]
+    ]
+  },
+  {
+    "id": "gem-skill-middle-progress",
+    "label": "Skill 7+ у зонах 17–31",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", "Uncut Skill Gem"],
+      ["AreaLevel", ">=", 17],
+      ["AreaLevel", "<=", 31],
+      ["GemLevel", ">=", 7]
+    ]
+  },
+  {
+    "id": "gem-skill-late-progress",
+    "label": "Skill 10+ у зонах 32–45",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", "Uncut Skill Gem"],
+      ["AreaLevel", ">=", 32],
+      ["AreaLevel", "<=", 45],
+      ["GemLevel", ">=", 10]
+    ]
+  },
+  {
+    "id": "gem-skill-final-progress",
+    "label": "Skill 13+ наприкінці кампанії",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["BaseType", "=", "Uncut Skill Gem"],
+      ["AreaLevel", ">=", 46],
+      ["AreaLevel", "<=", 64],
+      ["GemLevel", ">=", 13]
+    ]
+  },
+  {
+    "id": "gem-campaign-basics",
+    "label": "Інші Uncut Gems у кампанії",
+    "action": "Show",
+    "style": "gem",
+    "conditions": [
+      ["BaseType", "=", ["Uncut Skill Gem", "Uncut Spirit Gem", "Uncut Support Gem"]],
+      ["AreaLevel", "<=", 64]
+    ]
+  },
+  {
+    "id": "gem-map-level-18",
+    "label": "Skill або Spirit рівня 18 на мапах",
+    "action": "Show",
+    "style": "gem",
+    "conditions": [
+      ["BaseType", "=", ["Uncut Skill Gem", "Uncut Spirit Gem"]],
+      ["GemLevel", "==", 18]
+    ]
+  },
+  {
+    "id": "gem-maps-hide-old",
+    "label": "Старі Skill і Spirit на стабільному фармі",
+    "action": "Hide",
+    "profiles": ["maps"],
+    "conditions": [
+      ["BaseType", "=", ["Uncut Skill Gem", "Uncut Spirit Gem"]],
+      ["GemLevel", "<=", 17],
+      ["AreaLevel", ">=", 74]
+    ]
+  },
+  {
+    "id": "gem-maps-hide-old-support",
+    "label": "Низькі ранги Support на стабільному фармі",
+    "action": "Hide",
+    "profiles": ["maps"],
+    "conditions": [
+      ["BaseType", "==", ["Uncut Support Gem (Level 1)", "Uncut Support Gem (Level 2)", "Uncut Support Gem (Level 3)", "Uncut Support Gem (Level 4)"]],
+      ["AreaLevel", ">=", 74]
+    ]
+  },
+  {
+    "id": "gem-uncut-remaining",
+    "label": "Решта Uncut Gems",
+    "action": "Show",
+    "style": "gem",
+    "conditions": [
+      ["BaseType", "=", ["Uncut Skill Gem", "Uncut Spirit Gem", "Uncut Support Gem"]]
+    ]
+  },
+  {
+    "id": "gem-finished",
+    "label": "Lineage й інші готові ґеми",
+    "action": "Show",
+    "style": "gemProgress",
+    "conditions": [
+      ["Class", "==", ["Skill Gems", "Support Gems"]]
+    ]
+  },
+  {
+    "id": "map-tier-16",
+    "label": "Waystone T16 і вище",
+    "action": "Show",
+    "style": "mapHigh",
+    "conditions": [
+      ["Class", "==", "Waystones"],
+      ["WaystoneTier", ">=", 16]
+    ]
+  },
+  {
+    "id": "map-tier-ahead",
+    "label": "Waystone вище за робочий тир",
+    "action": "Show",
+    "style": "mapHigh",
+    "profiles": ["maps"],
+    "conditions": [
+      ["Class", "==", "Waystones"],
+      ["WaystoneTier", ">", {"ref": "mapTier"}]
+    ]
+  },
+  {
+    "id": "map-tier-current",
+    "label": "Робочий тир Waystone",
+    "action": "Show",
+    "style": "map",
+    "profiles": ["maps"],
+    "conditions": [
+      ["Class", "==", "Waystones"],
+      ["WaystoneTier", "==", {"ref": "mapTier"}]
+    ]
+  },
+  {
+    "id": "map-tier-reserve",
+    "label": "Резервний Waystone на тир нижче",
+    "action": "Show",
+    "style": "mapReserve",
+    "profiles": ["maps"],
+    "conditions": [
+      ["Class", "==", "Waystones"],
+      ["WaystoneTier", "==", {"ref": "mapTier", "offset": -1}]
+    ]
+  },
+  {
+    "id": "map-tier-trim-maps",
+    "label": "Нижчі Waystones на стабільному фармі",
+    "action": "Hide",
+    "profiles": ["maps"],
+    "conditions": [
+      ["Class", "==", "Waystones"],
+      ["AreaLevel", ">=", 65],
+      ["WaystoneTier", "<", {"ref": "mapTier", "offset": -1}]
+    ]
+  },
+  {
+    "id": "map-start-ahead-65-66",
+    "label": "Наступна група Waystones на перших мапах",
+    "action": "Show",
+    "style": "mapHigh",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 65], ["AreaLevel", "<=", 66], ["WaystoneTier", ">=", 3]
+    ]
+  },
+  {
+    "id": "map-start-current-65-66",
+    "label": "Робочі Waystones у зонах 65–66",
+    "action": "Show",
+    "style": "map",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 65], ["AreaLevel", "<=", 66], ["WaystoneTier", ">=", 1]
+    ]
+  },
+  {
+    "id": "map-start-ahead-67-70",
+    "label": "Наступна група Waystones у зонах 67–70",
+    "action": "Show",
+    "style": "mapHigh",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 67], ["AreaLevel", "<=", 70], ["WaystoneTier", ">=", 7]
+    ]
+  },
+  {
+    "id": "map-start-current-67-70",
+    "label": "Робочі Waystones у зонах 67–70",
+    "action": "Show",
+    "style": "map",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 67], ["AreaLevel", "<=", 70], ["WaystoneTier", ">=", 3]
+    ]
+  },
+  {
+    "id": "map-start-ahead-71-75",
+    "label": "Наступна група Waystones у зонах 71–75",
+    "action": "Show",
+    "style": "mapHigh",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 71], ["AreaLevel", "<=", 75], ["WaystoneTier", ">=", 12]
+    ]
+  },
+  {
+    "id": "map-start-current-71-75",
+    "label": "Робочі Waystones у зонах 71–75",
+    "action": "Show",
+    "style": "map",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 71], ["AreaLevel", "<=", 75], ["WaystoneTier", ">=", 7]
+    ]
+  },
+  {
+    "id": "map-start-ahead-76-plus",
+    "label": "Waystone T15 у зонах 76–78",
+    "action": "Show",
+    "style": "mapHigh",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 76], ["AreaLevel", "<=", 78], ["WaystoneTier", ">=", 15]
+    ]
+  },
+  {
+    "id": "map-start-current-76-plus",
+    "label": "Робочі Waystones у зонах 76 і вище",
+    "action": "Show",
+    "style": "map",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", "Waystones"], ["AreaLevel", ">=", 76], ["WaystoneTier", ">=", 12]
+    ]
+  },
+  {
+    "id": "map-tier-any",
+    "label": "Інші Waystones під час виходу на Atlas",
+    "action": "Show",
+    "style": "mapReserve",
+    "conditions": [
+      ["Class", "==", "Waystones"]
+    ]
+  },
+  {
+    "id": "vault-keys",
+    "label": "Reliquary та інші Vault Keys",
+    "action": "Show",
+    "style": "valuable",
+    "conditions": [
+      ["Class", "==", "Vault Keys"]
+    ]
+  },
+  {
+    "id": "fragments-capstone",
+    "label": "Ключі й входи до кінцевих босів",
+    "action": "Show",
+    "style": "fragment",
+    "conditions": [
+      ["BaseType", "==", [
+        "An Audience with the King", "Ancient Crisis Fragment", "Breachlord Sac", "Breachstone",
+        "Faded Crisis Fragment", "Head of the King", "Kulemak's Invitation", "Origin Cradle",
+        "Origin Spark", "Simulacrum", "Weathered Crisis Fragment"
+      ]]
+    ]
+  },
+  {
+    "id": "fragment-splinter-stack",
+    "label": "Стак осколків механік Atlas",
+    "action": "Show",
+    "style": "fragment",
+    "conditions": [
+      ["BaseType", "==", ["Breach Splinter", "Petition Splinter", "Runic Splinter", "Simulacrum Splinter"]],
+      ["StackSize", ">=", 5]
+    ]
+  },
+  {
+    "id": "fragment-splinter",
+    "label": "Окремі осколки механік Atlas",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", ["Breach Splinter", "Petition Splinter", "Runic Splinter", "Simulacrum Splinter"]]
+    ]
+  },
+  {
+    "id": "fragment-trial-key",
+    "label": "Ключі для випробувань",
+    "action": "Show",
+    "style": "fragment",
+    "conditions": [
+      ["BaseType", "==", ["Djinn Barya", "Inscribed Ultimatum", "Test of Cunning Barya", "Test of Strength Barya", "Test of Time Barya", "Test of Will Barya"]]
+    ]
+  },
+  {
+    "id": "fragment-map",
+    "label": "Планшети, логбуки й фрагменти Atlas",
+    "action": "Show",
+    "style": "fragment",
+    "conditions": [
+      ["Class", "=", ["Map Fragments", "Tablet", "Pinnacle Keys", "Expedition Logbook"]]
+    ]
+  },
+  {
+    "id": "jewel-time-lost",
+    "label": "Time-Lost Jewels для оцінки",
+    "action": "Show",
+    "style": "check",
+    "conditions": [
+      ["Class", "==", "Jewels"],
+      ["BaseType", "=", "Time-Lost"]
+    ]
+  },
+  {
+    "id": "jewels",
+    "label": "Самоцвіти",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["Class", "==", "Jewels"]
+    ]
+  },
+  {
+    "id": "trial-relics",
+    "label": "Реліквії випробування",
+    "action": "Show",
+    "style": "fragment",
+    "conditions": [
+      ["BaseType", "==", ["Amphora Relic", "Coffer Relic", "Incense Relic", "Seal Relic", "Tapestry Relic", "Urn Relic", "Vase Relic"]]
+    ]
+  },
+  {
+    "id": "currency-shards-early",
+    "label": "Шарди та крафт на проходження кампанії",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", ["Alchemy Shard", "Artificer's Shard", "Orb of Augmentation", "Orb of Transmutation", "Regal Shard", "Transmutation Shard"]],
+      ["AreaLevel", "<=", 64]
+    ]
+  },
+  {
+    "id": "currency-wisdom-early",
+    "label": "Wisdom Scroll у перших зонах",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", ["Scroll of Wisdom"]],
+      ["AreaLevel", "<=", 31]
+    ]
+  },
+  {
+    "id": "currency-supplies-trim",
+    "label": "Витратні дрібниці після кампанії",
+    "action": "Hide",
+    "profiles": ["maps"],
+    "conditions": [
+      ["BaseType", "==", ["Alchemy Shard", "Artificer's Shard", "Orb of Augmentation", "Orb of Transmutation", "Regal Shard", "Scroll of Wisdom", "Transmutation Shard"]],
+      ["AreaLevel", ">=", 65]
+    ]
+  },
+  {
+    "id": "currency-supplies",
+    "label": "Відомі шарди й витратні дрібниці",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", ["Alchemy Shard", "Artificer's Shard", "Orb of Augmentation", "Orb of Transmutation", "Regal Shard", "Scroll of Wisdom", "Transmutation Shard"]]
+    ]
+  },
+  {
+    "id": "currency-early-essences",
+    "label": "Essence для крафту кампанії",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Lesser Essence of Abrasion", "Lesser Essence of Alacrity", "Lesser Essence of Battle", "Lesser Essence of Command",
+        "Lesser Essence of Electricity", "Lesser Essence of Enhancement", "Lesser Essence of Flames", "Lesser Essence of Grounding",
+        "Lesser Essence of Haste", "Lesser Essence of Ice", "Lesser Essence of Insulation", "Lesser Essence of Opulence",
+        "Lesser Essence of Ruin", "Lesser Essence of Seeking", "Lesser Essence of Sorcery", "Lesser Essence of Thawing",
+        "Lesser Essence of the Body", "Lesser Essence of the Infinite", "Lesser Essence of the Mind"
+      ]],
+      ["AreaLevel", "<=", 64]
+    ]
+  },
+  {
+    "id": "currency-lesser-essences",
+    "label": "Відомі Lesser Essences після кампанії",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Lesser Essence of Abrasion", "Lesser Essence of Alacrity", "Lesser Essence of Battle", "Lesser Essence of Command",
+        "Lesser Essence of Electricity", "Lesser Essence of Enhancement", "Lesser Essence of Flames", "Lesser Essence of Grounding",
+        "Lesser Essence of Haste", "Lesser Essence of Ice", "Lesser Essence of Insulation", "Lesser Essence of Opulence",
+        "Lesser Essence of Ruin", "Lesser Essence of Seeking", "Lesser Essence of Sorcery", "Lesser Essence of Thawing",
+        "Lesser Essence of the Body", "Lesser Essence of the Infinite", "Lesser Essence of the Mind"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-essences",
+    "label": "Відомі essences, решта",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Essence of Abrasion", "Essence of Alacrity", "Essence of Battle", "Essence of Command",
+        "Essence of Electricity", "Essence of Enhancement", "Essence of Flames", "Essence of Grounding",
+        "Essence of Haste", "Essence of Ice", "Essence of Insanity", "Essence of Insulation",
+        "Essence of Opulence", "Essence of Ruin", "Essence of Seeking", "Essence of Sorcery",
+        "Essence of Thawing", "Essence of the Abyss", "Essence of the Body", "Essence of the Breach",
+        "Essence of the Infinite", "Essence of the Mind", "Greater Essence of Abrasion", "Greater Essence of Alacrity",
+        "Greater Essence of Battle", "Greater Essence of Command", "Greater Essence of Electricity", "Greater Essence of Enhancement",
+        "Greater Essence of Flames", "Greater Essence of Grounding", "Greater Essence of Haste", "Greater Essence of Ice",
+        "Greater Essence of Insulation", "Greater Essence of Opulence", "Greater Essence of Ruin", "Greater Essence of Seeking",
+        "Greater Essence of Sorcery", "Greater Essence of Thawing", "Greater Essence of the Body", "Greater Essence of the Infinite",
+        "Greater Essence of the Mind", "Perfect Essence of Abrasion", "Perfect Essence of Alacrity", "Perfect Essence of Battle",
+        "Perfect Essence of Command", "Perfect Essence of Electricity", "Perfect Essence of Enhancement", "Perfect Essence of Flames",
+        "Perfect Essence of Grounding", "Perfect Essence of Haste", "Perfect Essence of Ice", "Perfect Essence of Insulation",
+        "Perfect Essence of Opulence", "Perfect Essence of Ruin", "Perfect Essence of Seeking", "Perfect Essence of Sorcery",
+        "Perfect Essence of Thawing", "Perfect Essence of the Body", "Perfect Essence of the Infinite", "Perfect Essence of the Mind"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-catalysts",
+    "label": "Відомі catalysts",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Adaptive Catalyst", "Carapace Catalyst", "Chayula's Catalyst", "Esh's Catalyst",
+        "Flesh Catalyst", "Necrotic Catalyst", "Neural Catalyst", "Reaver Catalyst",
+        "Refined Adaptive Catalyst", "Refined Carapace Catalyst", "Refined Chayula's Catalyst", "Refined Esh's Catalyst",
+        "Refined Flesh Catalyst", "Refined Necrotic Catalyst", "Refined Neural Catalyst", "Refined Reaver Catalyst",
+        "Refined Sibilant Catalyst", "Refined Skittering Catalyst", "Refined Tul's Catalyst", "Refined Uul-Netol's Catalyst",
+        "Refined Xoph's Catalyst", "Sibilant Catalyst", "Skittering Catalyst", "Tul's Catalyst",
+        "Uul-Netol's Catalyst", "Xoph's Catalyst"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-distilled",
+    "label": "Відомі Distilled Emotions",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Ancient Concentrated Liquid Fear", "Ancient Concentrated Liquid Isolation", "Ancient Concentrated Liquid Suffering", "Ancient Diluted Liquid Greed",
+        "Ancient Diluted Liquid Guilt", "Ancient Diluted Liquid Ire", "Ancient Liquid Despair", "Ancient Liquid Disgust",
+        "Ancient Liquid Envy", "Ancient Liquid Paranoia", "Ancient Potent Liquid Contempt", "Ancient Potent Liquid Ferocity",
+        "Ancient Potent Liquid Melancholy", "Concentrated Liquid Fear", "Concentrated Liquid Isolation", "Concentrated Liquid Suffering",
+        "Diluted Liquid Greed", "Diluted Liquid Guilt", "Diluted Liquid Ire", "Liquid Despair",
+        "Liquid Disgust", "Liquid Envy", "Liquid Paranoia", "Potent Liquid Contempt",
+        "Potent Liquid Ferocity", "Potent Liquid Melancholy"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-omens",
+    "label": "Відомі Omens та саги",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Aldur's Saga", "Medved's Saga", "Olroth's Saga", "Omen of Amelioration",
+        "Omen of Answered Prayers", "Omen of Bartering", "Omen of Catalysing Exaltation", "Omen of Chance",
+        "Omen of Chaotic Effectiveness", "Omen of Chaotic Monsters", "Omen of Chaotic Quantity", "Omen of Chaotic Rarity",
+        "Omen of Corruption", "Omen of Dextral Annulment", "Omen of Dextral Crystallisation", "Omen of Dextral Erasure",
+        "Omen of Dextral Exaltation", "Omen of Dextral Necromancy", "Omen of Gambling", "Omen of Greater Exaltation",
+        "Omen of Putrefaction", "Omen of Refreshment", "Omen of Reinforcements", "Omen of Resurgence",
+        "Omen of Sanctification", "Omen of Secret Compartments", "Omen of Sinistral Annulment", "Omen of Sinistral Crystallisation",
+        "Omen of Sinistral Erasure", "Omen of Sinistral Exaltation", "Omen of Sinistral Necromancy", "Omen of the Ancients",
+        "Omen of the Blackblooded", "Omen of the Blessed", "Omen of the Hunt", "Omen of the Liege",
+        "Omen of the Sovereign", "Uhtred's Saga", "Vorana's Saga"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-basic",
+    "label": "Інша відома валюта",
+    "action": "Show",
+    "style": "quietCurrency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Albino Rhoa Feather", "Altered Collarbone", "Ancient Collarbone", "Ancient Infuser",
+        "Ancient Jawbone", "Ancient Rib", "Arcanist's Etcher", "Armourer's Scrap",
+        "Blacksmith's Whetstone", "Chance Shard", "Core Destabiliser", "Crystallised Corruption",
+        "Glassblower's Bauble", "Gnawed Collarbone", "Gnawed Jawbone", "Gnawed Rib",
+        "Kamasa's Orb of Sacrifice", "Kopec's Orb of Sacrifice", "Lesser Jeweller's Orb", "Orb of Chance",
+        "Preserved Collarbone", "Preserved Cranium", "Preserved Jawbone",
+        "Preserved Rib", "Vaal Arcanist's Infuser", "Vaal Armourer's Infuser", "Vaal Blacksmith's Infuser",
+        "Vaal Catalysing Infuser", "Vaal Siphoner", "Yaomac's Orb of Sacrifice", "Yugul's Orb of Sacrifice"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-socketables",
+    "label": "Відомі руни, ідоли та Soul Cores",
+    "action": "Show",
+    "style": "currency",
+    "conditions": [
+      ["BaseType", "==", [
+        "Adept Rune", "Aldur's Legacy", "Amanamu's Gaze", "Ancient Rune of Animosity",
+        "Ancient Rune of Control", "Ancient Rune of Decay", "Ancient Rune of Detonation", "Ancient Rune of Discovery",
+        "Ancient Rune of Dueling", "Ancient Rune of Prowess", "Ancient Rune of Retaliation", "Ancient Rune of Shattering",
+        "Ancient Rune of Splinters", "Ancient Rune of the Horde", "Ancient Rune of the Titan", "Ancient Rune of Witchcraft",
+        "Astrid's Creativity", "Atmohua's Soul Core of Retreat", "Atziri's Soul Core of Alacrity", "Atziri's Soul Core of Devotion",
+        "Atziri's Soul Core of Inoculation", "Atziri's Soul Core of Vitality", "Bear Idol", "Betrayal of Aldur",
+        "Boar Idol", "Body Rune", "Breath of Aldur", "Cadigan's Epiphany",
+        "Cat Idol", "Charging Rune", "Cholotl's Soul Core of War", "Citaqualotl's Soul Core of Foulness",
+        "Citaqualotl's Thesis", "Countess Seske's Rune of Archery", "Courtesan Mannan's Rune of Cruelty", "Craiceann's Rune of Recovery",
+        "Craiceann's Rune of Warding", "Desert Rune", "Estazunti's Soul Core of Convalescence", "Farrul's Rune of Grace",
+        "Farrul's Rune of the Chase", "Farrul's Rune of the Hunt", "Fenumus' Rune of Agony", "Fenumus' Rune of Draining",
+        "Fenumus' Rune of Spinning", "Fox Idol", "Glacial Rune", "Greater Adept Rune",
+        "Greater Body Rune", "Greater Charging Rune", "Greater Desert Rune", "Greater Glacial Rune",
+        "Greater Inspiration Rune", "Greater Iron Rune", "Greater Mind Rune", "Greater Rebirth Rune",
+        "Greater Resolve Rune", "Greater Robust Rune", "Greater Rune of Alacrity", "Greater Rune of Leadership",
+        "Greater Rune of Nobility", "Greater Rune of Tithing", "Greater Stone Rune", "Greater Storm Rune",
+        "Greater Vision Rune", "Greater Ward Rune", "Guatelitzi's Soul Core of Endurance", "Guatelitzi's Thesis",
+        "Hawk Idol", "Hayoxi's Soul Core of Heatproofing", "Hedgewitch Assandra's Rune of Wisdom", "Idol of Alira",
+        "Idol of Eeshta", "Idol of Egrin", "Idol of Eramir", "Idol of Greust",
+        "Idol of Grold", "Idol of Kraityn", "Idol of Maxarius", "Idol of Oak",
+        "Idol of Ralakesh", "Idol of Silk", "Idol of Sirrius", "Idol of the Martyr",
+        "Idol of the Pharisee", "Idol of the Sycophant", "Idol of Thruldana", "Idol of Yeena",
+        "Inspiration Rune", "Ire of Aldur", "Iron Rune", "Jiquani's Soul Core of Abundance",
+        "Jiquani's Soul Core of Automation", "Jiquani's Soul Core of Malediction", "Jiquani's Soul Core of Munitions", "Jiquani's Soul Core of Quaking",
+        "Jiquani's Soul Core of Radiance", "Jiquani's Soul Core of Rallying", "Jiquani's Soul Core of Rippling", "Jiquani's Soul Core of Severing",
+        "Jiquani's Soul Core of Snares", "Jiquani's Soul Core of Squalls", "Jiquani's Soul Core of Targeting", "Jiquani's Soul Core of Thundering",
+        "Jiquani's Thesis", "Katla's Gloom", "Kolr's Hunt", "Kurgal's Gaze",
+        "Lady Hestra's Rune of Winter", "Lesser Adept Rune", "Lesser Body Rune", "Lesser Charging Rune",
+        "Lesser Desert Rune", "Lesser Glacial Rune", "Lesser Inspiration Rune", "Lesser Iron Rune",
+        "Lesser Mind Rune", "Lesser Rebirth Rune", "Lesser Resolve Rune", "Lesser Robust Rune",
+        "Lesser Stone Rune", "Lesser Storm Rune", "Lesser Vision Rune", "Lesser Ward Rune",
+        "Masterwork Rune", "Medved's Tending", "Mind Rune", "Opiloti's Soul Core of Assault",
+        "Owl Idol", "Ox Idol", "Panther Idol", "Passion of Aldur",
+        "Primate Idol", "Quipolatl's Soul Core of Flow", "Quipolatl's Thesis", "Rabbit Idol",
+        "Raven-Touched Shard", "Rebirth Rune", "Resolve Rune", "Robust Rune",
+        "Rune of Accumulation", "Rune of Acrobatics", "Rune of Confrontation", "Rune of Consistency",
+        "Rune of Culmination", "Rune of Foundations", "Rune of Reach", "Rune of Renown",
+        "Rune of the Blossom", "Rune of the Hunt", "Rune of the Prism", "Rune of Vital Flame",
+        "Rune of Vitality", "Saqawal's Rune of Erosion", "Saqawal's Rune of Memory", "Saqawal's Rune of the Sky",
+        "Serle's Triumph", "Snake Idol", "Soul Core of Atmohua", "Soul Core of Azcapa",
+        "Soul Core of Cholotl", "Soul Core of Citaqualotl", "Soul Core of Jiquani", "Soul Core of Opiloti",
+        "Soul Core of Puhuarte", "Soul Core of Quipolatl", "Soul Core of Tacati", "Soul Core of Ticaba",
+        "Soul Core of Topotante", "Soul Core of Tzamoto", "Soul Core of Xopec", "Soul Core of Zalatl",
+        "Soul Core of Zantipi", "Stag Idol", "Stoat Idol", "Stone Rune",
+        "Storm Rune", "Tacati's Soul Core of Affliction", "Tecrod's Gaze", "Thane Girt's Rune of Wildness",
+        "Thane Grannell's Rune of Mastery", "Thane Leld's Rune of Spring", "Thane Myrk's Rune of Summer", "The Greatwolf's Rune of Claws",
+        "The Greatwolf's Rune of Willpower", "Thrud's Might", "Topotante's Soul Core of Dampening", "Tzamoto's Soul Core of Ferocity",
+        "Uhtred's Sidereus", "Ulaman's Gaze", "Uromoti's Soul Core of Attenuation", "Vision Rune",
+        "Vorana's Carnage", "Ward Rune", "Warding Rune of Annihilation", "Warding Rune of Armature",
+        "Warding Rune of Bodyguards", "Warding Rune of Courage", "Warding Rune of Desperation", "Warding Rune of Disintegration",
+        "Warding Rune of Equinox", "Warding Rune of Glancing", "Warding Rune of Heart", "Warding Rune of Hollowing",
+        "Warding Rune of Nourishment", "Warding Rune of Obsession", "Warding Rune of Protection", "Warding Rune of Reinforcement",
+        "Warding Rune of Salvaging", "Warding Rune of Stability", "Warding Rune of Symbiosis", "Wolf Idol",
+        "Xipocado's Soul Core of Dominion", "Xopec's Soul Core of Power", "Zalatl's Soul Core of Insulation"
+      ]]
+    ]
+  },
+  {
+    "id": "currency-unknown",
+    "label": "Нова або непокрита валюта",
+    "action": "Show",
+    "style": "unknown",
+    "conditions": [
+      ["Class", "==", ["Stackable Currency", "Omen", "Augment", "Incubators"]]
+    ]
+  },
+  {
+    "id": "trade-shared-unique",
+    "label": "Унікальна база для перевірки",
+    "action": "Show",
+    "style": "check",
+    "conditions": [
+      ["BaseType", "==", ["Heavy Belt", "Silk Robe", "Stellar Amulet", "Sapphire Ring"]],
+      ["Rarity", "==", "Unique"]
+    ]
+  },
+  {
+    "id": "trade-uniques",
+    "label": "Усі інші унікальні предмети",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["Rarity", "==", "Unique"]
+    ]
+  },
+  {
+    "id": "own-unidentified-tier-five-bases",
+    "label": "Невпізнаний rare Tier 5+ на базі білда",
+    "action": "Show",
+    "style": "ownPrime",
+    "conditions": [
+      ["BaseType", "==", {"ref": "build.focusBases"}],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", ">=", 5]
+    ]
+  },
+  {
+    "id": "own-unidentified-tier-five-weapon",
+    "label": "Невпізнана rare зброя білда Tier 5+",
+    "action": "Show",
+    "style": "ownPrime",
+    "conditions": [
+      ["Class", "==", {"ref": "build.weaponClasses"}],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", ">=", 5]
+    ]
+  },
+  {
+    "id": "own-unidentified-tier-five-gear",
+    "label": "Невпізнана rare екіпа білда Tier 5+",
+    "action": "Show",
+    "style": "ownPrime",
+    "conditions": [
+      ["Class", "==", {"ref": "build.gearClasses"}],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", ">=", 5]
+    ]
+  },
+  {
+    "id": "trade-unidentified-tier-five",
+    "label": "Невпізнаний rare Tier 5+ на перевірку",
+    "action": "Show",
+    "style": "tradePrime",
+    "conditions": [
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", ">=", 5]
+    ]
+  },
+  {
+    "id": "own-focused-map-base",
+    "label": "Відібрані бази білда для мап",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["BaseType", "==", {"ref": "build.focusBases"}],
+      ["AreaLevel", ">=", 65],
+      ["ItemLevel", ">=", 75],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "own-rare-weapon-map",
+    "label": "Rare зброя білда з високим tier",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", {"ref": "build.weaponClasses"}],
+      ["AreaLevel", ">=", 65],
+      ["ItemLevel", ">=", 72],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", ">=", 3]
+    ]
+  },
+  {
+    "id": "own-rare-gear-map",
+    "label": "Невпізнане спорядження білда Tier 3+ на мапах",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", {"ref": "build.gearClasses"}],
+      ["AreaLevel", ">=", 65],
+      ["ItemLevel", ">=", 72],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", ">=", 3]
+    ]
+  },
+  {
+    "id": "own-rare-weapon",
+    "label": "Rare зброя білда в кампанії",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", {"ref": "build.weaponClasses"}],
+      ["AreaLevel", "<=", 64],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "own-rare-gear",
+    "label": "Rare спорядження білда в кампанії",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", {"ref": "build.gearClasses"}],
+      ["AreaLevel", "<=", 64],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "own-early-weapon",
+    "label": "Рання зброя білда",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", {"ref": "build.weaponClasses"}],
+      ["AreaLevel", "<=", 12],
+      ["Rarity", "<=", "Magic"]
+    ]
+  },
+  {
+    "id": "own-magic-weapon",
+    "label": "Magic зброя білда в кампанії",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", {"ref": "build.weaponClasses"}],
+      ["AreaLevel", "<=", 45],
+      ["Rarity", "==", "Magic"]
+    ]
+  },
+  {
+    "id": "own-early-boots",
+    "label": "Чоботи для прокачки",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", "Boots"],
+      ["AreaLevel", "<=", 21],
+      ["Rarity", ">=", "Magic"],
+      ["Rarity", "<=", "Rare"]
+    ]
+  },
+  {
+    "id": "own-rare-boots",
+    "label": "Rare чоботи в кампанії",
+    "action": "Show",
+    "style": "own",
+    "conditions": [
+      ["Class", "==", "Boots"],
+      ["AreaLevel", "<=", 64],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "craft-exceptional-quality",
+    "label": "Exceptional база з якістю понад 20%",
+    "action": "Show",
+    "style": "check",
+    "conditions": [
+      ["ItemLevel", ">=", 78],
+      ["Rarity", "<=", "Rare"],
+      ["Corrupted", "==", false],
+      ["Mirrored", "==", false],
+      ["Quality", ">", 20]
+    ]
+  },
+  {
+    "id": "craft-exceptional-three-sockets",
+    "label": "Високорівнева база з трьома сокетами",
+    "action": "Show",
+    "style": "check",
+    "conditions": [
+      ["Class", "==", ["Body Armours", "Bows", "Crossbows", "Quarterstaves", "Staves", "Talismans", "Two Hand Maces"]],
+      ["ItemLevel", ">=", 78],
+      ["Rarity", "<=", "Rare"],
+      ["Corrupted", "==", false],
+      ["Mirrored", "==", false],
+      ["Sockets", ">=", 3]
+    ]
+  },
+  {
+    "id": "craft-exceptional-two-sockets",
+    "label": "Високорівнева база з додатковим другим сокетом",
+    "action": "Show",
+    "style": "check",
+    "conditions": [
+      ["Class", "==", ["Boots", "Bucklers", "Foci", "Gloves", "Helmets", "One Hand Maces", "Sceptres", "Shields", "Spears", "Wands"]],
+      ["ItemLevel", ">=", 78],
+      ["Rarity", "<=", "Rare"],
+      ["Corrupted", "==", false],
+      ["Mirrored", "==", false],
+      ["Sockets", ">=", 2]
+    ]
+  },
+  {
+    "id": "trade-unidentified-tier-four",
+    "label": "Невпізнаний rare Tier 4 на перевірку",
+    "action": "Show",
+    "style": "tradeTierFour",
+    "conditions": [
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 4]
+    ]
+  },
+  {
+    "id": "trade-high-tier-rare",
+    "label": "Невпізнаний rare Tier 3 у кампанії та перших мапах",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["AreaLevel", "<=", 71],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-tier-three-single-cell",
+    "label": "Невпізнаний rare Tier 3 · 1 клітинка",
+    "action": "Show",
+    "style": "tradeCompact",
+    "conditions": [
+      ["AreaLevel", ">=", 72],
+      ["Width", "==", 1],
+      ["Height", "==", 1],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-tier-three-two-cells-vertical",
+    "label": "Невпізнаний rare Tier 3 · 2 клітинки",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["AreaLevel", ">=", 72],
+      ["Width", "==", 1],
+      ["Height", "==", 2],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-tier-three-two-cells-horizontal",
+    "label": "Невпізнаний rare Tier 3 · 2 клітинки",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["AreaLevel", ">=", 72],
+      ["Width", "==", 2],
+      ["Height", "==", 1],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-tier-three-medium-vertical",
+    "label": "Невпізнаний rare Tier 3 · 3–4 клітинки",
+    "action": "Show",
+    "style": "tradeMedium",
+    "conditions": [
+      ["AreaLevel", ">=", 72],
+      ["Width", "==", 1],
+      ["Height", "<=", 4],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-tier-three-medium-square",
+    "label": "Невпізнаний rare Tier 3 · 3–4 клітинки",
+    "action": "Show",
+    "style": "tradeMedium",
+    "conditions": [
+      ["AreaLevel", ">=", 72],
+      ["Width", "==", 2],
+      ["Height", "==", 2],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-tier-three-medium-horizontal",
+    "label": "Невпізнаний rare Tier 3 · 3–4 клітинки",
+    "action": "Show",
+    "style": "tradeMedium",
+    "conditions": [
+      ["AreaLevel", ">=", 72],
+      ["Width", "<=", 4],
+      ["Height", "==", 1],
+      ["Rarity", "==", "Rare"],
+      ["Identified", "==", false],
+      ["UnidentifiedItemTier", "==", 3]
+    ]
+  },
+  {
+    "id": "trade-jewellery-bases",
+    "label": "Відібрані бази jewellery для оцінки",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["BaseType", "==", [
+        "Bloodstone Amulet", "Breach Ring", "Gold Amulet", "Gold Ring",
+        "Heavy Belt", "Lunar Amulet", "Pearl Ring", "Solar Amulet",
+        "Stellar Amulet", "Unset Ring", "Utility Belt"
+      ]],
+      ["Rarity", "==", "Rare"],
+      ["ItemLevel", ">=", 36]
+    ]
+  },
+  {
+    "id": "trade-high-ilvl-jewellery",
+    "label": "Високорівневі rare jewellery",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["Class", "==", ["Amulets", "Belts", "Rings"]],
+      ["Rarity", "==", "Rare"],
+      ["ItemLevel", ">=", 78]
+    ]
+  },
+  {
+    "id": "trade-endgame-bases",
+    "label": "Відібрані високорівневі бази",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["BaseType", "==", [
+        "Acrid Wand", "Ancestral Tiara", "Blacksteel Crest Shield", "Death Mail",
+        "Desolate Crossbow", "Dueling Wand", "Gemini Bow", "Omen Sceptre",
+        "Primed Quiver", "Vile Robe", "Withered Wand"
+      ]],
+      ["Rarity", "==", "Rare"],
+      ["ItemLevel", ">=", 78]
+    ]
+  },
+  {
+    "id": "trade-chancing-belts",
+    "label": "Heavy Belt і Utility Belt для Orb of Chance",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["BaseType", "==", ["Heavy Belt", "Utility Belt"]],
+      ["AreaLevel", ">=", 65],
+      ["Rarity", "==", "Normal"],
+      ["Corrupted", "==", false],
+      ["Mirrored", "==", false]
+    ]
+  },
+  {
+    "id": "trade-crafting-bases",
+    "label": "Чисті відібрані бази для крафту",
+    "action": "Show",
+    "style": "trade",
+    "conditions": [
+      ["BaseType", "==", [
+        "Acrid Wand", "Ancestral Tiara", "Blacksteel Crest Shield", "Breach Ring",
+        "Dueling Wand", "Gemini Bow", "Omen Sceptre", "Primed Quiver",
+        "Stellar Amulet", "Utility Belt", "Vile Robe"
+      ]],
+      ["Rarity", "<=", "Magic"],
+      ["ItemLevel", ">=", 82],
+      ["Corrupted", "==", false],
+      ["Mirrored", "==", false]
+    ]
+  },
+  {
+    "id": "salvage-socket-campaign",
+    "label": "Предмет із сокетом для Salvage Bench",
+    "action": "Show",
+    "style": "salvage",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", "<=", 64],
+      ["Sockets", ">=", 1],
+      ["Corrupted", "==", false]
+    ]
+  },
+  {
+    "id": "salvage-quality-campaign",
+    "label": "Вища якість для Salvage Bench",
+    "action": "Show",
+    "style": "salvage",
+    "conditions": [
+      ["Class", "==", [
+        "Body Armours", "Boots", "Bows", "Bucklers", "Charms",
+        "Crossbows", "Daggers", "Foci", "Gloves", "Helmets",
+        "Life Flasks", "Mana Flasks", "One Hand Maces", "One Hand Swords", "Quarterstaves",
+        "Sceptres", "Shields", "Spears", "Staves", "Talismans",
+        "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", "<=", 64],
+      ["Quality", ">=", 10],
+      ["Corrupted", "==", false]
+    ]
+  },
+  {
+    "id": "salvage-quality-early",
+    "label": "Будь-яка якість у перших зонах",
+    "action": "Show",
+    "style": "salvage",
+    "conditions": [
+      ["Class", "==", [
+        "Body Armours", "Boots", "Bows", "Bucklers", "Charms",
+        "Crossbows", "Daggers", "Foci", "Gloves", "Helmets",
+        "Life Flasks", "Mana Flasks", "One Hand Maces", "One Hand Swords", "Quarterstaves",
+        "Sceptres", "Shields", "Spears", "Staves", "Talismans",
+        "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", "<=", 31],
+      ["Quality", ">=", 1],
+      ["Corrupted", "==", false]
+    ]
+  },
+  {
+    "id": "utility-rare-acts-1-2",
+    "label": "Rare для Regal Shards у перших актах",
+    "action": "Show",
+    "style": "utility",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", "<=", 31],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "utility-rare-compact-tall",
+    "label": "Вертикальний компактний rare для Regal Shards",
+    "action": "Show",
+    "style": "utility",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", ">=", 32],
+      ["AreaLevel", "<=", 62],
+      ["Width", "==", 1],
+      ["Height", "<=", 2],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "utility-rare-compact-wide",
+    "label": "Горизонтальний компактний rare для Regal Shards",
+    "action": "Show",
+    "style": "utility",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", ">=", 32],
+      ["AreaLevel", "<=", 62],
+      ["Width", "==", 2],
+      ["Height", "==", 1],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "utility-magic-early",
+    "label": "Компактні magic для Transmutation Shards на початку",
+    "action": "Show",
+    "style": "utility",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", "<=", 16],
+      ["Width", "==", 1],
+      ["Height", "<=", 2],
+      ["Rarity", "==", "Magic"]
+    ]
+  },
+  {
+    "id": "gear-flasks-campaign",
+    "label": "Flasks і charms у кампанії",
+    "action": "Show",
+    "style": "quiet",
+    "conditions": [
+      ["Class", "==", ["Charms", "Life Flasks", "Mana Flasks"]],
+      ["AreaLevel", "<=", 64]
+    ]
+  },
+  {
+    "id": "gear-flasks-endgame",
+    "label": "Кращі бази flasks і charms",
+    "action": "Show",
+    "style": "quiet",
+    "conditions": [
+      ["BaseType", "==", ["Golden Charm", "Silver Charm", "Ultimate Life Flask", "Ultimate Mana Flask"]],
+      ["AreaLevel", ">=", 65]
+    ]
+  },
+  {
+    "id": "gear-jewellery-campaign",
+    "label": "Аксесуари для проходження кампанії",
+    "action": "Show",
+    "style": "quiet",
+    "conditions": [
+      ["Class", "==", ["Amulets", "Belts", "Rings"]],
+      ["AreaLevel", "<=", 42]
+    ]
+  },
+  {
+    "id": "gear-opening",
+    "label": "Бази у стартових зонах",
+    "action": "Show",
+    "style": "quiet",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", "<=", 9]
+    ]
+  },
+  {
+    "id": "gear-maps-first",
+    "label": "Rare у перших мапах",
+    "action": "Show",
+    "style": "quiet",
+    "profiles": ["start"],
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Crossbows", "Daggers", "Foci", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers",
+        "Rings", "Sceptres", "Shields", "Spears", "Staves",
+        "Talismans", "Traps", "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["AreaLevel", ">=", 65],
+      ["AreaLevel", "<=", 71],
+      ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "gear-generic-rare-middle-campaign",
+    "label": "Rare броня і зброя для універсального старту в зонах 32–45",
+    "action": "Show",
+    "style": "quiet",
+    "builds": ["generic"],
+    "conditions": [
+      ["Class", "==", [
+        "Body Armours", "Bows", "Crossbows", "Daggers", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Shields",
+        "Spears", "Staves", "Traps", "Two Hand Maces", "Two Hand Swords",
+        "Wands"
+      ]],
+      ["AreaLevel", ">=", 32], ["AreaLevel", "<=", 45], ["ItemLevel", ">=", 37], ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "gear-generic-rare-late-campaign",
+    "label": "Rare броня і зброя для універсального старту в зонах 46–64",
+    "action": "Show",
+    "style": "quiet",
+    "builds": ["generic"],
+    "conditions": [
+      ["Class", "==", [
+        "Body Armours", "Bows", "Crossbows", "Daggers", "Gloves",
+        "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Shields",
+        "Spears", "Staves", "Traps", "Two Hand Maces", "Two Hand Swords",
+        "Wands"
+      ]],
+      ["AreaLevel", ">=", 46], ["AreaLevel", "<=", 64], ["ItemLevel", ">=", 51], ["Rarity", "==", "Rare"]
+    ]
+  },
+  {
+    "id": "gear-hide-known",
+    "label": "Решта відомих класів спорядження",
+    "action": "Hide",
+    "conditions": [
+      ["Class", "==", [
+        "Amulets", "Belts", "Body Armours", "Boots", "Bows",
+        "Bucklers", "Charms", "Crossbows", "Daggers", "Foci",
+        "Gloves", "Helmets", "Life Flasks", "Mana Flasks", "One Hand Maces",
+        "One Hand Swords", "Quarterstaves", "Quivers", "Rings", "Sceptres",
+        "Shields", "Spears", "Staves", "Talismans", "Traps",
+        "Two Hand Maces", "Two Hand Swords", "Wands"
+      ]],
+      ["Rarity", "<=", "Rare"]
+    ]
+  },
+  {
+    "id": "unclassified",
+    "label": "Непокритий клас предмета",
+    "action": "Show",
+    "style": "unknown",
+    "conditions": []
+  }
+]

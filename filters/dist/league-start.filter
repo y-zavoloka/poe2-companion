@@ -1,0 +1,952 @@
+# PoE 2 Companion | Conquerors of Wraeclast | Review build
+# Profile: start | Theme: green | Build: generic | Waystones: area-based progression
+# Generated from config/. The game uses the first matching rule.
+
+# quest-items | Квестові й локальні предмети
+Show
+    Class == "Quest Items" "Instance Local Items"
+    SetFontSize 41
+    SetTextColor 166 227 161 255
+    SetBackgroundColor 49 50 68 255
+    SetBorderColor 166 227 161 255
+    MinimapIcon 1 Green Cross
+
+# currency-jackpot | Найцінніша валюта
+Show
+    BaseType == "Hinekora's Lock" "Mirror of Kalandra"
+    SetFontSize 45
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 249 226 175 255
+    SetBorderColor 69 71 90 255
+    PlayAlertSound 6 220
+    MinimapIcon 0 Yellow Star
+    PlayEffect Yellow
+
+# currency-valuable | Дорога валюта за історією раннього ринку
+Show
+    BaseType == "Divine Orb" "Perfect Jeweller's Orb" "Perfect Chaos Orb" "Perfect Exalted Orb" "Omen of Light" "Omen of Whittling"
+    SetFontSize 43
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 250 179 135 255
+    SetBorderColor 69 71 90 255
+    PlayAlertSound 3 125
+    MinimapIcon 1 Orange Diamond
+    PlayEffect Orange Temp
+
+# currency-watch | Знайома валюта з мінливою ціною
+Show
+    BaseType == "Fracturing Orb" "Vaal Cultivation Orb"
+    SetFontSize 39
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# league-bloodvials | Bloodvials для перевірки ціни
+Show
+    BaseType == "Bloodvial of Eldra" "Bloodvial of Komaki" "Bloodvial of Rithva"
+    SetFontSize 40
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# league-forgemarks | Матеріали Conquerors для крафту кампанії
+Show
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-enhanced-orbs | Затребувані Greater та вибіркові Perfect Orbs
+Show
+    BaseType == "Greater Chaos Orb" "Greater Exalted Orb" "Greater Jeweller's Orb" "Perfect Orb of Augmentation" "Perfect Orb of Transmutation" "Perfect Regal Orb"
+    SetFontSize 38
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 49 50 68 247
+    SetBorderColor 242 205 205 255
+
+# currency-greater-regal | Greater Regal Orb
+Show
+    BaseType == "Greater Regal Orb"
+    SetFontSize 35
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 24 24 37 235
+    SetBorderColor 242 205 205 255
+
+# currency-greater-craft | Greater Orbs для крафту
+Show
+    BaseType == "Greater Orb of Transmutation" "Greater Orb of Augmentation"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-selected-craft | Затребувані матеріали для крафту
+Show
+    BaseType == "Architect's Orb" "Orb of Annulment" "Omen of Abyssal Echoes" "Orb of Extraction" "Essence of Delirium" "Essence of Horror" "Essence of Hysteria"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-stacks | Кампанійні матеріали великим стаком
+Show
+    BaseType == "Artificer's Shard" "Orb of Augmentation" "Orb of Transmutation" "Regal Shard"
+    AreaLevel <= 64
+    StackSize >= 5
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-main | Ходова валюта
+Show
+    BaseType == "Artificer's Orb" "Chaos Orb" "Exalted Orb" "Gemcutter's Prism" "Orb of Alchemy" "Regal Orb" "Vaal Orb"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# gold-stack | Велика купка золота
+Show
+    BaseType == "Gold"
+    StackSize >= 1500
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gold | Золото тихою плашкою
+Show
+    BaseType == "Gold"
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gem-level-20 | Uncut Skill або Spirit від рівня 20
+Show
+    BaseType = "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel >= 20
+    SetFontSize 43
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 137 220 235 255
+    SetBorderColor 69 71 90 255
+    PlayAlertSound 3 115
+    MinimapIcon 1 Cyan Triangle
+    PlayEffect Cyan Temp
+
+# gem-level-19 | Uncut Skill або Spirit рівня 19
+Show
+    BaseType = "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 19
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-spirit-campaign | Spirit для прогресу кампанії
+Show
+    BaseType = "Uncut Spirit Gem"
+    AreaLevel <= 64
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-support-v-campaign | Support V для прогресу кампанії
+Show
+    BaseType = "Uncut Support Gem (Level 5)"
+    AreaLevel <= 64
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-support-v-maps | Support V після кампанії
+Show
+    BaseType = "Uncut Support Gem (Level 5)"
+    SetFontSize 29
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# gem-skill-early-progress | Skill 4+ у ранніх зонах
+Show
+    BaseType = "Uncut Skill Gem"
+    AreaLevel <= 16
+    GemLevel >= 4
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-skill-middle-progress | Skill 7+ у зонах 17–31
+Show
+    BaseType = "Uncut Skill Gem"
+    AreaLevel >= 17
+    AreaLevel <= 31
+    GemLevel >= 7
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-skill-late-progress | Skill 10+ у зонах 32–45
+Show
+    BaseType = "Uncut Skill Gem"
+    AreaLevel >= 32
+    AreaLevel <= 45
+    GemLevel >= 10
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-skill-final-progress | Skill 13+ наприкінці кампанії
+Show
+    BaseType = "Uncut Skill Gem"
+    AreaLevel >= 46
+    AreaLevel <= 64
+    GemLevel >= 13
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# gem-campaign-basics | Інші Uncut Gems у кампанії
+Show
+    BaseType = "Uncut Skill Gem" "Uncut Spirit Gem" "Uncut Support Gem"
+    AreaLevel <= 64
+    SetFontSize 29
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# gem-map-level-18 | Skill або Spirit рівня 18 на мапах
+Show
+    BaseType = "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 18
+    SetFontSize 29
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# gem-uncut-remaining | Решта Uncut Gems
+Show
+    BaseType = "Uncut Skill Gem" "Uncut Spirit Gem" "Uncut Support Gem"
+    SetFontSize 29
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# gem-finished | Lineage й інші готові ґеми
+Show
+    Class == "Skill Gems" "Support Gems"
+    SetFontSize 36
+    SetTextColor 148 226 213 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 148 226 213 255
+
+# map-tier-16 | Waystone T16 і вище
+Show
+    Class == "Waystones"
+    WaystoneTier >= 16
+    SetFontSize 41
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 180 190 254 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Blue Square
+
+# map-start-ahead-65-66 | Наступна група Waystones на перших мапах
+Show
+    Class == "Waystones"
+    AreaLevel >= 65
+    AreaLevel <= 66
+    WaystoneTier >= 3
+    SetFontSize 41
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 180 190 254 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Blue Square
+
+# map-start-current-65-66 | Робочі Waystones у зонах 65–66
+Show
+    Class == "Waystones"
+    AreaLevel >= 65
+    AreaLevel <= 66
+    WaystoneTier >= 1
+    SetFontSize 36
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 137 180 250 255
+
+# map-start-ahead-67-70 | Наступна група Waystones у зонах 67–70
+Show
+    Class == "Waystones"
+    AreaLevel >= 67
+    AreaLevel <= 70
+    WaystoneTier >= 7
+    SetFontSize 41
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 180 190 254 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Blue Square
+
+# map-start-current-67-70 | Робочі Waystones у зонах 67–70
+Show
+    Class == "Waystones"
+    AreaLevel >= 67
+    AreaLevel <= 70
+    WaystoneTier >= 3
+    SetFontSize 36
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 137 180 250 255
+
+# map-start-ahead-71-75 | Наступна група Waystones у зонах 71–75
+Show
+    Class == "Waystones"
+    AreaLevel >= 71
+    AreaLevel <= 75
+    WaystoneTier >= 12
+    SetFontSize 41
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 180 190 254 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Blue Square
+
+# map-start-current-71-75 | Робочі Waystones у зонах 71–75
+Show
+    Class == "Waystones"
+    AreaLevel >= 71
+    AreaLevel <= 75
+    WaystoneTier >= 7
+    SetFontSize 36
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 137 180 250 255
+
+# map-start-ahead-76-plus | Waystone T15 у зонах 76–78
+Show
+    Class == "Waystones"
+    AreaLevel >= 76
+    AreaLevel <= 78
+    WaystoneTier >= 15
+    SetFontSize 41
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 180 190 254 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Blue Square
+
+# map-start-current-76-plus | Робочі Waystones у зонах 76 і вище
+Show
+    Class == "Waystones"
+    AreaLevel >= 76
+    WaystoneTier >= 12
+    SetFontSize 36
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 137 180 250 255
+
+# map-tier-any | Інші Waystones під час виходу на Atlas
+Show
+    Class == "Waystones"
+    SetFontSize 26
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 214
+    SetBorderColor 108 112 134 255
+
+# vault-keys | Reliquary та інші Vault Keys
+Show
+    Class == "Vault Keys"
+    SetFontSize 43
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 250 179 135 255
+    SetBorderColor 69 71 90 255
+    PlayAlertSound 3 125
+    MinimapIcon 1 Orange Diamond
+    PlayEffect Orange Temp
+
+# fragments-capstone | Ключі й входи до кінцевих босів
+Show
+    BaseType == "An Audience with the King" "Ancient Crisis Fragment" "Breachlord Sac" "Breachstone" "Faded Crisis Fragment" "Head of the King" "Kulemak's Invitation" "Origin Cradle" "Origin Spark" "Simulacrum" "Weathered Crisis Fragment"
+    SetFontSize 36
+    SetTextColor 250 179 135 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+    MinimapIcon 2 Orange Hexagon
+
+# fragment-splinter-stack | Стак осколків механік Atlas
+Show
+    BaseType == "Breach Splinter" "Petition Splinter" "Runic Splinter" "Simulacrum Splinter"
+    StackSize >= 5
+    SetFontSize 36
+    SetTextColor 250 179 135 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+    MinimapIcon 2 Orange Hexagon
+
+# fragment-splinter | Окремі осколки механік Atlas
+Show
+    BaseType == "Breach Splinter" "Petition Splinter" "Runic Splinter" "Simulacrum Splinter"
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# fragment-trial-key | Ключі для випробувань
+Show
+    BaseType == "Djinn Barya" "Inscribed Ultimatum" "Test of Cunning Barya" "Test of Strength Barya" "Test of Time Barya" "Test of Will Barya"
+    SetFontSize 36
+    SetTextColor 250 179 135 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+    MinimapIcon 2 Orange Hexagon
+
+# fragment-map | Планшети, логбуки й фрагменти Atlas
+Show
+    Class = "Map Fragments" "Tablet" "Pinnacle Keys" "Expedition Logbook"
+    SetFontSize 36
+    SetTextColor 250 179 135 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+    MinimapIcon 2 Orange Hexagon
+
+# jewel-time-lost | Time-Lost Jewels для оцінки
+Show
+    Class == "Jewels"
+    BaseType = "Time-Lost"
+    SetFontSize 39
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# jewels | Самоцвіти
+Show
+    Class == "Jewels"
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trial-relics | Реліквії випробування
+Show
+    BaseType == "Amphora Relic" "Coffer Relic" "Incense Relic" "Seal Relic" "Tapestry Relic" "Urn Relic" "Vase Relic"
+    SetFontSize 36
+    SetTextColor 250 179 135 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+    MinimapIcon 2 Orange Hexagon
+
+# currency-shards-early | Шарди та крафт на проходження кампанії
+Show
+    BaseType == "Alchemy Shard" "Artificer's Shard" "Orb of Augmentation" "Orb of Transmutation" "Regal Shard" "Transmutation Shard"
+    AreaLevel <= 64
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-wisdom-early | Wisdom Scroll у перших зонах
+Show
+    BaseType == "Scroll of Wisdom"
+    AreaLevel <= 31
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-supplies | Відомі шарди й витратні дрібниці
+Show
+    BaseType == "Alchemy Shard" "Artificer's Shard" "Orb of Augmentation" "Orb of Transmutation" "Regal Shard" "Scroll of Wisdom" "Transmutation Shard"
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-early-essences | Essence для крафту кампанії
+Show
+    BaseType == "Lesser Essence of Abrasion" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Opulence" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Essence of the Mind"
+    AreaLevel <= 64
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-lesser-essences | Відомі Lesser Essences після кампанії
+Show
+    BaseType == "Lesser Essence of Abrasion" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Opulence" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Essence of the Mind"
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-essences | Відомі essences, решта
+Show
+    BaseType == "Essence of Abrasion" "Essence of Alacrity" "Essence of Battle" "Essence of Command" "Essence of Electricity" "Essence of Enhancement" "Essence of Flames" "Essence of Grounding" "Essence of Haste" "Essence of Ice" "Essence of Insanity" "Essence of Insulation" "Essence of Opulence" "Essence of Ruin" "Essence of Seeking" "Essence of Sorcery" "Essence of Thawing" "Essence of the Abyss" "Essence of the Body" "Essence of the Breach" "Essence of the Infinite" "Essence of the Mind" "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Opulence" "Greater Essence of Ruin" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Battle" "Perfect Essence of Command" "Perfect Essence of Electricity" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Haste" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Sorcery" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-catalysts | Відомі catalysts
+Show
+    BaseType == "Adaptive Catalyst" "Carapace Catalyst" "Chayula's Catalyst" "Esh's Catalyst" "Flesh Catalyst" "Necrotic Catalyst" "Neural Catalyst" "Reaver Catalyst" "Refined Adaptive Catalyst" "Refined Carapace Catalyst" "Refined Chayula's Catalyst" "Refined Esh's Catalyst" "Refined Flesh Catalyst" "Refined Necrotic Catalyst" "Refined Neural Catalyst" "Refined Reaver Catalyst" "Refined Sibilant Catalyst" "Refined Skittering Catalyst" "Refined Tul's Catalyst" "Refined Uul-Netol's Catalyst" "Refined Xoph's Catalyst" "Sibilant Catalyst" "Skittering Catalyst" "Tul's Catalyst" "Uul-Netol's Catalyst" "Xoph's Catalyst"
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-distilled | Відомі Distilled Emotions
+Show
+    BaseType == "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Isolation" "Ancient Concentrated Liquid Suffering" "Ancient Diluted Liquid Greed" "Ancient Diluted Liquid Guilt" "Ancient Diluted Liquid Ire" "Ancient Liquid Despair" "Ancient Liquid Disgust" "Ancient Liquid Envy" "Ancient Liquid Paranoia" "Ancient Potent Liquid Contempt" "Ancient Potent Liquid Ferocity" "Ancient Potent Liquid Melancholy" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Diluted Liquid Greed" "Diluted Liquid Guilt" "Diluted Liquid Ire" "Liquid Despair" "Liquid Disgust" "Liquid Envy" "Liquid Paranoia" "Potent Liquid Contempt" "Potent Liquid Ferocity" "Potent Liquid Melancholy"
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-omens | Відомі Omens та саги
+Show
+    BaseType == "Aldur's Saga" "Medved's Saga" "Olroth's Saga" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Bartering" "Omen of Catalysing Exaltation" "Omen of Chance" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity" "Omen of Corruption" "Omen of Dextral Annulment" "Omen of Dextral Crystallisation" "Omen of Dextral Erasure" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Gambling" "Omen of Greater Exaltation" "Omen of Putrefaction" "Omen of Refreshment" "Omen of Reinforcements" "Omen of Resurgence" "Omen of Sanctification" "Omen of Secret Compartments" "Omen of Sinistral Annulment" "Omen of Sinistral Crystallisation" "Omen of Sinistral Erasure" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of the Ancients" "Omen of the Blackblooded" "Omen of the Blessed" "Omen of the Hunt" "Omen of the Liege" "Omen of the Sovereign" "Uhtred's Saga" "Vorana's Saga"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-basic | Інша відома валюта
+Show
+    BaseType == "Albino Rhoa Feather" "Altered Collarbone" "Ancient Collarbone" "Ancient Infuser" "Ancient Jawbone" "Ancient Rib" "Arcanist's Etcher" "Armourer's Scrap" "Blacksmith's Whetstone" "Chance Shard" "Core Destabiliser" "Crystallised Corruption" "Glassblower's Bauble" "Gnawed Collarbone" "Gnawed Jawbone" "Gnawed Rib" "Kamasa's Orb of Sacrifice" "Kopec's Orb of Sacrifice" "Lesser Jeweller's Orb" "Orb of Chance" "Preserved Collarbone" "Preserved Cranium" "Preserved Jawbone" "Preserved Rib" "Vaal Arcanist's Infuser" "Vaal Armourer's Infuser" "Vaal Blacksmith's Infuser" "Vaal Catalysing Infuser" "Vaal Siphoner" "Yaomac's Orb of Sacrifice" "Yugul's Orb of Sacrifice"
+    SetFontSize 25
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# currency-socketables | Відомі руни, ідоли та Soul Cores
+Show
+    BaseType == "Adept Rune" "Aldur's Legacy" "Amanamu's Gaze" "Ancient Rune of Animosity" "Ancient Rune of Control" "Ancient Rune of Decay" "Ancient Rune of Detonation" "Ancient Rune of Discovery" "Ancient Rune of Dueling" "Ancient Rune of Prowess" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Ancient Rune of Splinters" "Ancient Rune of the Horde" "Ancient Rune of the Titan" "Ancient Rune of Witchcraft" "Astrid's Creativity" "Atmohua's Soul Core of Retreat" "Atziri's Soul Core of Alacrity" "Atziri's Soul Core of Devotion" "Atziri's Soul Core of Inoculation" "Atziri's Soul Core of Vitality" "Bear Idol" "Betrayal of Aldur" "Boar Idol" "Body Rune" "Breath of Aldur" "Cadigan's Epiphany" "Cat Idol" "Charging Rune" "Cholotl's Soul Core of War" "Citaqualotl's Soul Core of Foulness" "Citaqualotl's Thesis" "Countess Seske's Rune of Archery" "Courtesan Mannan's Rune of Cruelty" "Craiceann's Rune of Recovery" "Craiceann's Rune of Warding" "Desert Rune" "Estazunti's Soul Core of Convalescence" "Farrul's Rune of Grace" "Farrul's Rune of the Chase" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Fenumus' Rune of Draining" "Fenumus' Rune of Spinning" "Fox Idol" "Glacial Rune" "Greater Adept Rune" "Greater Body Rune" "Greater Charging Rune" "Greater Desert Rune" "Greater Glacial Rune" "Greater Inspiration Rune" "Greater Iron Rune" "Greater Mind Rune" "Greater Rebirth Rune" "Greater Resolve Rune" "Greater Robust Rune" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Greater Rune of Nobility" "Greater Rune of Tithing" "Greater Stone Rune" "Greater Storm Rune" "Greater Vision Rune" "Greater Ward Rune" "Guatelitzi's Soul Core of Endurance" "Guatelitzi's Thesis" "Hawk Idol" "Hayoxi's Soul Core of Heatproofing" "Hedgewitch Assandra's Rune of Wisdom" "Idol of Alira" "Idol of Eeshta" "Idol of Egrin" "Idol of Eramir" "Idol of Greust" "Idol of Grold" "Idol of Kraityn" "Idol of Maxarius" "Idol of Oak" "Idol of Ralakesh" "Idol of Silk" "Idol of Sirrius" "Idol of the Martyr" "Idol of the Pharisee" "Idol of the Sycophant" "Idol of Thruldana" "Idol of Yeena" "Inspiration Rune" "Ire of Aldur" "Iron Rune" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Automation" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Munitions" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Rallying" "Jiquani's Soul Core of Rippling" "Jiquani's Soul Core of Severing" "Jiquani's Soul Core of Snares" "Jiquani's Soul Core of Squalls" "Jiquani's Soul Core of Targeting" "Jiquani's Soul Core of Thundering" "Jiquani's Thesis" "Katla's Gloom" "Kolr's Hunt" "Kurgal's Gaze" "Lady Hestra's Rune of Winter" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Charging Rune" "Lesser Desert Rune" "Lesser Glacial Rune" "Lesser Inspiration Rune" "Lesser Iron Rune" "Lesser Mind Rune" "Lesser Rebirth Rune" "Lesser Resolve Rune" "Lesser Robust Rune" "Lesser Stone Rune" "Lesser Storm Rune" "Lesser Vision Rune" "Lesser Ward Rune" "Masterwork Rune" "Medved's Tending" "Mind Rune" "Opiloti's Soul Core of Assault" "Owl Idol" "Ox Idol" "Panther Idol" "Passion of Aldur" "Primate Idol" "Quipolatl's Soul Core of Flow" "Quipolatl's Thesis" "Rabbit Idol" "Raven-Touched Shard" "Rebirth Rune" "Resolve Rune" "Robust Rune" "Rune of Accumulation" "Rune of Acrobatics" "Rune of Confrontation" "Rune of Consistency" "Rune of Culmination" "Rune of Foundations" "Rune of Reach" "Rune of Renown" "Rune of the Blossom" "Rune of the Hunt" "Rune of the Prism" "Rune of Vital Flame" "Rune of Vitality" "Saqawal's Rune of Erosion" "Saqawal's Rune of Memory" "Saqawal's Rune of the Sky" "Serle's Triumph" "Snake Idol" "Soul Core of Atmohua" "Soul Core of Azcapa" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Jiquani" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Quipolatl" "Soul Core of Tacati" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "Stag Idol" "Stoat Idol" "Stone Rune" "Storm Rune" "Tacati's Soul Core of Affliction" "Tecrod's Gaze" "Thane Girt's Rune of Wildness" "Thane Grannell's Rune of Mastery" "Thane Leld's Rune of Spring" "Thane Myrk's Rune of Summer" "The Greatwolf's Rune of Claws" "The Greatwolf's Rune of Willpower" "Thrud's Might" "Topotante's Soul Core of Dampening" "Tzamoto's Soul Core of Ferocity" "Uhtred's Sidereus" "Ulaman's Gaze" "Uromoti's Soul Core of Attenuation" "Vision Rune" "Vorana's Carnage" "Ward Rune" "Warding Rune of Annihilation" "Warding Rune of Armature" "Warding Rune of Bodyguards" "Warding Rune of Courage" "Warding Rune of Desperation" "Warding Rune of Disintegration" "Warding Rune of Equinox" "Warding Rune of Glancing" "Warding Rune of Heart" "Warding Rune of Hollowing" "Warding Rune of Nourishment" "Warding Rune of Obsession" "Warding Rune of Protection" "Warding Rune of Reinforcement" "Warding Rune of Salvaging" "Warding Rune of Stability" "Warding Rune of Symbiosis" "Wolf Idol" "Xipocado's Soul Core of Dominion" "Xopec's Soul Core of Power" "Zalatl's Soul Core of Insulation"
+    SetFontSize 33
+    SetTextColor 242 205 205 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 242 205 205 255
+
+# currency-unknown | Нова або непокрита валюта
+Show
+    Class == "Stackable Currency" "Omen" "Augment" "Incubators"
+    SetFontSize 40
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# trade-shared-unique | Унікальна база для перевірки
+Show
+    BaseType == "Heavy Belt" "Silk Robe" "Stellar Amulet" "Sapphire Ring"
+    Rarity == Unique
+    SetFontSize 39
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# trade-uniques | Усі інші унікальні предмети
+Show
+    Rarity == Unique
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-unidentified-tier-five | Невпізнаний rare Tier 5+ на перевірку
+Show
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier >= 5
+    SetFontSize 40
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 137 180 250 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 2 Blue Circle
+
+# own-early-boots | Чоботи для прокачки
+Show
+    Class == "Boots"
+    AreaLevel <= 21
+    Rarity >= Magic
+    Rarity <= Rare
+    SetFontSize 37
+    SetTextColor 166 227 161 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 166 227 161 255
+
+# own-rare-boots | Rare чоботи в кампанії
+Show
+    Class == "Boots"
+    AreaLevel <= 64
+    Rarity == Rare
+    SetFontSize 37
+    SetTextColor 166 227 161 255
+    SetBackgroundColor 49 50 68 242
+    SetBorderColor 166 227 161 255
+
+# craft-exceptional-quality | Exceptional база з якістю понад 20%
+Show
+    ItemLevel >= 78
+    Rarity <= Rare
+    Corrupted False
+    Mirrored False
+    Quality > 20
+    SetFontSize 39
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# craft-exceptional-three-sockets | Високорівнева база з трьома сокетами
+Show
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Two Hand Maces"
+    ItemLevel >= 78
+    Rarity <= Rare
+    Corrupted False
+    Mirrored False
+    Sockets >= 3
+    SetFontSize 39
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# craft-exceptional-two-sockets | Високорівнева база з додатковим другим сокетом
+Show
+    Class == "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "One Hand Maces" "Sceptres" "Shields" "Spears" "Wands"
+    ItemLevel >= 78
+    Rarity <= Rare
+    Corrupted False
+    Mirrored False
+    Sockets >= 2
+    SetFontSize 39
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon
+
+# trade-unidentified-tier-four | Невпізнаний rare Tier 4 на перевірку
+Show
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 4
+    SetFontSize 36
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 235
+    SetBorderColor 137 180 250 255
+
+# trade-high-tier-rare | Невпізнаний rare Tier 3 у кампанії та перших мапах
+Show
+    AreaLevel <= 71
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-tier-three-single-cell | Невпізнаний rare Tier 3 · 1 клітинка
+Show
+    AreaLevel >= 72
+    Width == 1
+    Height == 1
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 35
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 49 50 68 255
+    SetBorderColor 137 180 250 255
+
+# trade-tier-three-two-cells-vertical | Невпізнаний rare Tier 3 · 2 клітинки
+Show
+    AreaLevel >= 72
+    Width == 1
+    Height == 2
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-tier-three-two-cells-horizontal | Невпізнаний rare Tier 3 · 2 клітинки
+Show
+    AreaLevel >= 72
+    Width == 2
+    Height == 1
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-tier-three-medium-vertical | Невпізнаний rare Tier 3 · 3–4 клітинки
+Show
+    AreaLevel >= 72
+    Width == 1
+    Height <= 4
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 27
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# trade-tier-three-medium-square | Невпізнаний rare Tier 3 · 3–4 клітинки
+Show
+    AreaLevel >= 72
+    Width == 2
+    Height == 2
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 27
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# trade-tier-three-medium-horizontal | Невпізнаний rare Tier 3 · 3–4 клітинки
+Show
+    AreaLevel >= 72
+    Width <= 4
+    Height == 1
+    Rarity == Rare
+    Identified False
+    UnidentifiedItemTier == 3
+    SetFontSize 27
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# trade-jewellery-bases | Відібрані бази jewellery для оцінки
+Show
+    BaseType == "Bloodstone Amulet" "Breach Ring" "Gold Amulet" "Gold Ring" "Heavy Belt" "Lunar Amulet" "Pearl Ring" "Solar Amulet" "Stellar Amulet" "Unset Ring" "Utility Belt"
+    Rarity == Rare
+    ItemLevel >= 36
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-high-ilvl-jewellery | Високорівневі rare jewellery
+Show
+    Class == "Amulets" "Belts" "Rings"
+    Rarity == Rare
+    ItemLevel >= 78
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-endgame-bases | Відібрані високорівневі бази
+Show
+    BaseType == "Acrid Wand" "Ancestral Tiara" "Blacksteel Crest Shield" "Death Mail" "Desolate Crossbow" "Dueling Wand" "Gemini Bow" "Omen Sceptre" "Primed Quiver" "Vile Robe" "Withered Wand"
+    Rarity == Rare
+    ItemLevel >= 78
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-chancing-belts | Heavy Belt і Utility Belt для Orb of Chance
+Show
+    BaseType == "Heavy Belt" "Utility Belt"
+    AreaLevel >= 65
+    Rarity == Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# trade-crafting-bases | Чисті відібрані бази для крафту
+Show
+    BaseType == "Acrid Wand" "Ancestral Tiara" "Blacksteel Crest Shield" "Breach Ring" "Dueling Wand" "Gemini Bow" "Omen Sceptre" "Primed Quiver" "Stellar Amulet" "Utility Belt" "Vile Robe"
+    Rarity <= Magic
+    ItemLevel >= 82
+    Corrupted False
+    Mirrored False
+    SetFontSize 32
+    SetTextColor 137 180 250 255
+    SetBackgroundColor 30 30 46 230
+    SetBorderColor 108 112 134 255
+
+# salvage-socket-campaign | Предмет із сокетом для Salvage Bench
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel <= 64
+    Sockets >= 1
+    Corrupted False
+    SetFontSize 27
+    SetTextColor 137 220 235 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# salvage-quality-campaign | Вища якість для Salvage Bench
+Show
+    Class == "Body Armours" "Boots" "Bows" "Bucklers" "Charms" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "Life Flasks" "Mana Flasks" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel <= 64
+    Quality >= 10
+    Corrupted False
+    SetFontSize 27
+    SetTextColor 137 220 235 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# salvage-quality-early | Будь-яка якість у перших зонах
+Show
+    Class == "Body Armours" "Boots" "Bows" "Bucklers" "Charms" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "Life Flasks" "Mana Flasks" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel <= 31
+    Quality >= 1
+    Corrupted False
+    SetFontSize 27
+    SetTextColor 137 220 235 255
+    SetBackgroundColor 30 30 46 217
+    SetBorderColor 108 112 134 255
+
+# utility-rare-acts-1-2 | Rare для Regal Shards у перших актах
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel <= 31
+    Rarity == Rare
+    SetFontSize 22
+    SetTextColor 186 194 222 255
+    SetBackgroundColor 17 17 27 192
+    SetBorderColor 0 0 0 0
+
+# utility-rare-compact-tall | Вертикальний компактний rare для Regal Shards
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel >= 32
+    AreaLevel <= 62
+    Width == 1
+    Height <= 2
+    Rarity == Rare
+    SetFontSize 22
+    SetTextColor 186 194 222 255
+    SetBackgroundColor 17 17 27 192
+    SetBorderColor 0 0 0 0
+
+# utility-rare-compact-wide | Горизонтальний компактний rare для Regal Shards
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel >= 32
+    AreaLevel <= 62
+    Width == 2
+    Height == 1
+    Rarity == Rare
+    SetFontSize 22
+    SetTextColor 186 194 222 255
+    SetBackgroundColor 17 17 27 192
+    SetBorderColor 0 0 0 0
+
+# utility-magic-early | Компактні magic для Transmutation Shards на початку
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel <= 16
+    Width == 1
+    Height <= 2
+    Rarity == Magic
+    SetFontSize 22
+    SetTextColor 186 194 222 255
+    SetBackgroundColor 17 17 27 192
+    SetBorderColor 0 0 0 0
+
+# gear-flasks-campaign | Flasks і charms у кампанії
+Show
+    Class == "Charms" "Life Flasks" "Mana Flasks"
+    AreaLevel <= 64
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-flasks-endgame | Кращі бази flasks і charms
+Show
+    BaseType == "Golden Charm" "Silver Charm" "Ultimate Life Flask" "Ultimate Mana Flask"
+    AreaLevel >= 65
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-jewellery-campaign | Аксесуари для проходження кампанії
+Show
+    Class == "Amulets" "Belts" "Rings"
+    AreaLevel <= 42
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-opening | Бази у стартових зонах
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel <= 9
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-maps-first | Rare у перших мапах
+Show
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel >= 65
+    AreaLevel <= 71
+    Rarity == Rare
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-generic-rare-middle-campaign | Rare броня і зброя для універсального старту в зонах 32–45
+Show
+    Class == "Body Armours" "Bows" "Crossbows" "Daggers" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Shields" "Spears" "Staves" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel >= 32
+    AreaLevel <= 45
+    ItemLevel >= 37
+    Rarity == Rare
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-generic-rare-late-campaign | Rare броня і зброя для універсального старту в зонах 46–64
+Show
+    Class == "Body Armours" "Bows" "Crossbows" "Daggers" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Shields" "Spears" "Staves" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    AreaLevel >= 46
+    AreaLevel <= 64
+    ItemLevel >= 51
+    Rarity == Rare
+    SetFontSize 24
+    SetTextColor 166 173 200 255
+    SetBackgroundColor 17 17 27 208
+    SetBorderColor 0 0 0 0
+
+# gear-hide-known | Решта відомих класів спорядження
+Hide
+    Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Charms" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "Life Flasks" "Mana Flasks" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+    Rarity <= Rare
+
+# unclassified | Непокритий клас предмета
+Show
+    SetFontSize 40
+    SetTextColor 30 30 46 255
+    SetBackgroundColor 203 166 247 255
+    SetBorderColor 69 71 90 255
+    MinimapIcon 1 Purple Pentagon

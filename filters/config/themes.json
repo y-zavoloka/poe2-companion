@@ -1,0 +1,1177 @@
+{
+  "green": {
+    "label": "Mocha · Зелень і бурштин",
+    "styles": {
+      "jackpot": {
+        "fontSize": 45,
+        "text": "#1E1E2E",
+        "background": "#F9E2AFFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 6,
+          "volume": 220
+        },
+        "icon": {
+          "size": 0,
+          "color": "Yellow",
+          "shape": "Star"
+        },
+        "beam": {
+          "color": "Yellow",
+          "temporary": false
+        }
+      },
+      "valuable": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#FAB387FF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 125
+        },
+        "icon": {
+          "size": 1,
+          "color": "Orange",
+          "shape": "Diamond"
+        },
+        "beam": {
+          "color": "Orange",
+          "temporary": true
+        }
+      },
+      "check": {
+        "fontSize": 39,
+        "text": "#1E1E2E",
+        "background": "#CBA6F7FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "currency": {
+        "fontSize": 33,
+        "text": "#F2CDCD",
+        "background": "#1E1E2EE6",
+        "border": "#F2CDCD"
+      },
+      "quietCurrency": {
+        "fontSize": 25,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "own": {
+        "fontSize": 37,
+        "text": "#A6E3A1",
+        "background": "#313244F2",
+        "border": "#A6E3A1"
+      },
+      "trade": {
+        "fontSize": 32,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086"
+      },
+      "tradeCompact": {
+        "fontSize": 35,
+        "text": "#89B4FA",
+        "background": "#313244",
+        "border": "#89B4FA"
+      },
+      "tradeMedium": {
+        "fontSize": 27,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "craftGreater": {
+        "fontSize": 35,
+        "text": "#F2CDCD",
+        "background": "#181825EB",
+        "border": "#F2CDCD"
+      },
+      "craftEnhanced": {
+        "fontSize": 38,
+        "text": "#F2CDCD",
+        "background": "#313244F7",
+        "border": "#F2CDCD"
+      },
+      "ownPrime": {
+        "fontSize": 42,
+        "text": "#1E1E2E",
+        "background": "#A6E3A1FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Green",
+          "shape": "Diamond"
+        }
+      },
+      "tradePrime": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#89B4FAFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 2,
+          "color": "Blue",
+          "shape": "Circle"
+        }
+      },
+      "tradeTierFour": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EEB",
+        "border": "#89B4FA"
+      },
+      "salvage": {
+        "fontSize": 27,
+        "text": "#89DCEB",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "utility": {
+        "fontSize": 22,
+        "text": "#BAC2DE",
+        "background": "#11111BC0",
+        "border": "#00000000"
+      },
+      "gem": {
+        "fontSize": 29,
+        "text": "#94E2D5",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "gemProgress": {
+        "fontSize": 36,
+        "text": "#94E2D5",
+        "background": "#313244F2",
+        "border": "#94E2D5"
+      },
+      "gemRare": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 115
+        },
+        "icon": {
+          "size": 1,
+          "color": "Cyan",
+          "shape": "Triangle"
+        },
+        "beam": {
+          "color": "Cyan",
+          "temporary": true
+        }
+      },
+      "map": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#89B4FA"
+      },
+      "mapReserve": {
+        "fontSize": 26,
+        "text": "#A6ADC8",
+        "background": "#11111BD6",
+        "border": "#6C7086"
+      },
+      "mapHigh": {
+        "fontSize": 41,
+        "text": "#1E1E2E",
+        "background": "#B4BEFEFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Blue",
+          "shape": "Square"
+        }
+      },
+      "fragment": {
+        "fontSize": 36,
+        "text": "#FAB387",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086",
+        "icon": {
+          "size": 2,
+          "color": "Orange",
+          "shape": "Hexagon"
+        }
+      },
+      "quiet": {
+        "fontSize": 24,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "unknown": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#CBA6F7FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "quest": {
+        "fontSize": 41,
+        "text": "#A6E3A1",
+        "background": "#313244FF",
+        "border": "#A6E3A1",
+        "icon": {
+          "size": 1,
+          "color": "Green",
+          "shape": "Cross"
+        }
+      }
+    }
+  },
+  "ice": {
+    "label": "Mocha · Крижана",
+    "styles": {
+      "jackpot": {
+        "fontSize": 45,
+        "text": "#1E1E2E",
+        "background": "#F9E2AFFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 6,
+          "volume": 220
+        },
+        "icon": {
+          "size": 0,
+          "color": "Yellow",
+          "shape": "Star"
+        },
+        "beam": {
+          "color": "Yellow",
+          "temporary": false
+        }
+      },
+      "valuable": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#FAB387FF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 125
+        },
+        "icon": {
+          "size": 1,
+          "color": "Orange",
+          "shape": "Diamond"
+        },
+        "beam": {
+          "color": "Orange",
+          "temporary": true
+        }
+      },
+      "check": {
+        "fontSize": 39,
+        "text": "#1E1E2E",
+        "background": "#F38BA8FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "currency": {
+        "fontSize": 33,
+        "text": "#74C7EC",
+        "background": "#1E1E2EE6",
+        "border": "#74C7EC"
+      },
+      "quietCurrency": {
+        "fontSize": 25,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "own": {
+        "fontSize": 37,
+        "text": "#89DCEB",
+        "background": "#313244F2",
+        "border": "#89DCEB"
+      },
+      "trade": {
+        "fontSize": 32,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086"
+      },
+      "tradeCompact": {
+        "fontSize": 35,
+        "text": "#89B4FA",
+        "background": "#313244",
+        "border": "#89B4FA"
+      },
+      "tradeMedium": {
+        "fontSize": 27,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "craftGreater": {
+        "fontSize": 35,
+        "text": "#74C7EC",
+        "background": "#181825EB",
+        "border": "#74C7EC"
+      },
+      "craftEnhanced": {
+        "fontSize": 38,
+        "text": "#74C7EC",
+        "background": "#313244F7",
+        "border": "#74C7EC"
+      },
+      "ownPrime": {
+        "fontSize": 42,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Cyan",
+          "shape": "Diamond"
+        }
+      },
+      "tradePrime": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#89B4FAFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 2,
+          "color": "Blue",
+          "shape": "Circle"
+        }
+      },
+      "tradeTierFour": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EEB",
+        "border": "#89B4FA"
+      },
+      "salvage": {
+        "fontSize": 27,
+        "text": "#89DCEB",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "utility": {
+        "fontSize": 22,
+        "text": "#BAC2DE",
+        "background": "#11111BC0",
+        "border": "#00000000"
+      },
+      "gem": {
+        "fontSize": 29,
+        "text": "#94E2D5",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "gemProgress": {
+        "fontSize": 36,
+        "text": "#94E2D5",
+        "background": "#313244F2",
+        "border": "#94E2D5"
+      },
+      "gemRare": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 115
+        },
+        "icon": {
+          "size": 1,
+          "color": "Cyan",
+          "shape": "Triangle"
+        },
+        "beam": {
+          "color": "Cyan",
+          "temporary": true
+        }
+      },
+      "map": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#89B4FA"
+      },
+      "mapReserve": {
+        "fontSize": 26,
+        "text": "#A6ADC8",
+        "background": "#11111BD6",
+        "border": "#6C7086"
+      },
+      "mapHigh": {
+        "fontSize": 41,
+        "text": "#1E1E2E",
+        "background": "#B4BEFEFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Blue",
+          "shape": "Square"
+        }
+      },
+      "fragment": {
+        "fontSize": 36,
+        "text": "#FAB387",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086",
+        "icon": {
+          "size": 2,
+          "color": "Orange",
+          "shape": "Hexagon"
+        }
+      },
+      "quiet": {
+        "fontSize": 24,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "unknown": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#F38BA8FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "quest": {
+        "fontSize": 41,
+        "text": "#A6E3A1",
+        "background": "#313244FF",
+        "border": "#A6E3A1",
+        "icon": {
+          "size": 1,
+          "color": "Green",
+          "shape": "Cross"
+        }
+      }
+    }
+  },
+  "peach": {
+    "label": "Mocha · Персик і бірюза",
+    "styles": {
+      "jackpot": {
+        "fontSize": 45,
+        "text": "#1E1E2E",
+        "background": "#F9E2AFFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 6,
+          "volume": 220
+        },
+        "icon": {
+          "size": 0,
+          "color": "Yellow",
+          "shape": "Star"
+        },
+        "beam": {
+          "color": "Yellow",
+          "temporary": false
+        }
+      },
+      "valuable": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#F5E0DCFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 125
+        },
+        "icon": {
+          "size": 1,
+          "color": "Orange",
+          "shape": "Diamond"
+        },
+        "beam": {
+          "color": "Orange",
+          "temporary": true
+        }
+      },
+      "check": {
+        "fontSize": 39,
+        "text": "#1E1E2E",
+        "background": "#CBA6F7FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "currency": {
+        "fontSize": 33,
+        "text": "#94E2D5",
+        "background": "#1E1E2EE6",
+        "border": "#94E2D5"
+      },
+      "quietCurrency": {
+        "fontSize": 25,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "own": {
+        "fontSize": 37,
+        "text": "#FAB387",
+        "background": "#313244F2",
+        "border": "#FAB387"
+      },
+      "trade": {
+        "fontSize": 32,
+        "text": "#F38BA8",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086"
+      },
+      "tradeCompact": {
+        "fontSize": 35,
+        "text": "#F38BA8",
+        "background": "#313244",
+        "border": "#F38BA8"
+      },
+      "tradeMedium": {
+        "fontSize": 27,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "craftGreater": {
+        "fontSize": 35,
+        "text": "#94E2D5",
+        "background": "#181825EB",
+        "border": "#94E2D5"
+      },
+      "craftEnhanced": {
+        "fontSize": 38,
+        "text": "#94E2D5",
+        "background": "#313244F7",
+        "border": "#94E2D5"
+      },
+      "ownPrime": {
+        "fontSize": 42,
+        "text": "#1E1E2E",
+        "background": "#FAB387FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Orange",
+          "shape": "Diamond"
+        }
+      },
+      "tradePrime": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#F38BA8FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 2,
+          "color": "Pink",
+          "shape": "Circle"
+        }
+      },
+      "tradeTierFour": {
+        "fontSize": 36,
+        "text": "#F38BA8",
+        "background": "#1E1E2EEB",
+        "border": "#F38BA8"
+      },
+      "salvage": {
+        "fontSize": 27,
+        "text": "#89DCEB",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "utility": {
+        "fontSize": 22,
+        "text": "#BAC2DE",
+        "background": "#11111BC0",
+        "border": "#00000000"
+      },
+      "gem": {
+        "fontSize": 29,
+        "text": "#94E2D5",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "gemProgress": {
+        "fontSize": 36,
+        "text": "#94E2D5",
+        "background": "#313244F2",
+        "border": "#94E2D5"
+      },
+      "gemRare": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 115
+        },
+        "icon": {
+          "size": 1,
+          "color": "Cyan",
+          "shape": "Triangle"
+        },
+        "beam": {
+          "color": "Cyan",
+          "temporary": true
+        }
+      },
+      "map": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#89B4FA"
+      },
+      "mapReserve": {
+        "fontSize": 26,
+        "text": "#A6ADC8",
+        "background": "#11111BD6",
+        "border": "#6C7086"
+      },
+      "mapHigh": {
+        "fontSize": 41,
+        "text": "#1E1E2E",
+        "background": "#B4BEFEFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Blue",
+          "shape": "Square"
+        }
+      },
+      "fragment": {
+        "fontSize": 36,
+        "text": "#FAB387",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086",
+        "icon": {
+          "size": 2,
+          "color": "Orange",
+          "shape": "Hexagon"
+        }
+      },
+      "quiet": {
+        "fontSize": 24,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "unknown": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#CBA6F7FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "quest": {
+        "fontSize": 41,
+        "text": "#A6E3A1",
+        "background": "#313244FF",
+        "border": "#A6E3A1",
+        "icon": {
+          "size": 1,
+          "color": "Green",
+          "shape": "Cross"
+        }
+      }
+    }
+  },
+  "plum": {
+    "label": "Mocha · Слива й нефрит",
+    "styles": {
+      "jackpot": {
+        "fontSize": 45,
+        "text": "#1E1E2E",
+        "background": "#F9E2AFFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 6,
+          "volume": 220
+        },
+        "icon": {
+          "size": 0,
+          "color": "Yellow",
+          "shape": "Star"
+        },
+        "beam": {
+          "color": "Yellow",
+          "temporary": false
+        }
+      },
+      "valuable": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 125
+        },
+        "icon": {
+          "size": 1,
+          "color": "Orange",
+          "shape": "Diamond"
+        },
+        "beam": {
+          "color": "Orange",
+          "temporary": true
+        }
+      },
+      "check": {
+        "fontSize": 39,
+        "text": "#1E1E2E",
+        "background": "#FAB387FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "currency": {
+        "fontSize": 33,
+        "text": "#A6E3A1",
+        "background": "#1E1E2EE6",
+        "border": "#A6E3A1"
+      },
+      "quietCurrency": {
+        "fontSize": 25,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "own": {
+        "fontSize": 37,
+        "text": "#CBA6F7",
+        "background": "#11111BF2",
+        "border": "#CBA6F7"
+      },
+      "trade": {
+        "fontSize": 32,
+        "text": "#74C7EC",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086"
+      },
+      "tradeCompact": {
+        "fontSize": 35,
+        "text": "#74C7EC",
+        "background": "#313244",
+        "border": "#74C7EC"
+      },
+      "tradeMedium": {
+        "fontSize": 27,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "craftGreater": {
+        "fontSize": 35,
+        "text": "#A6E3A1",
+        "background": "#181825EB",
+        "border": "#A6E3A1"
+      },
+      "craftEnhanced": {
+        "fontSize": 38,
+        "text": "#A6E3A1",
+        "background": "#313244F7",
+        "border": "#A6E3A1"
+      },
+      "ownPrime": {
+        "fontSize": 42,
+        "text": "#1E1E2E",
+        "background": "#CBA6F7FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Diamond"
+        }
+      },
+      "tradePrime": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#74C7ECFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 2,
+          "color": "Cyan",
+          "shape": "Circle"
+        }
+      },
+      "tradeTierFour": {
+        "fontSize": 36,
+        "text": "#74C7EC",
+        "background": "#1E1E2EEB",
+        "border": "#74C7EC"
+      },
+      "salvage": {
+        "fontSize": 27,
+        "text": "#89DCEB",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "utility": {
+        "fontSize": 22,
+        "text": "#BAC2DE",
+        "background": "#11111BC0",
+        "border": "#00000000"
+      },
+      "gem": {
+        "fontSize": 29,
+        "text": "#94E2D5",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "gemProgress": {
+        "fontSize": 36,
+        "text": "#94E2D5",
+        "background": "#313244F2",
+        "border": "#94E2D5"
+      },
+      "gemRare": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 115
+        },
+        "icon": {
+          "size": 1,
+          "color": "Cyan",
+          "shape": "Triangle"
+        },
+        "beam": {
+          "color": "Cyan",
+          "temporary": true
+        }
+      },
+      "map": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#89B4FA"
+      },
+      "mapReserve": {
+        "fontSize": 26,
+        "text": "#A6ADC8",
+        "background": "#11111BD6",
+        "border": "#6C7086"
+      },
+      "mapHigh": {
+        "fontSize": 41,
+        "text": "#1E1E2E",
+        "background": "#B4BEFEFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Blue",
+          "shape": "Square"
+        }
+      },
+      "fragment": {
+        "fontSize": 36,
+        "text": "#FAB387",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086",
+        "icon": {
+          "size": 2,
+          "color": "Orange",
+          "shape": "Hexagon"
+        }
+      },
+      "quiet": {
+        "fontSize": 24,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "unknown": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#FAB387FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "quest": {
+        "fontSize": 41,
+        "text": "#A6E3A1",
+        "background": "#313244FF",
+        "border": "#A6E3A1",
+        "icon": {
+          "size": 1,
+          "color": "Green",
+          "shape": "Cross"
+        }
+      }
+    }
+  },
+  "mono": {
+    "label": "Mocha · Майже монохром",
+    "styles": {
+      "jackpot": {
+        "fontSize": 45,
+        "text": "#1E1E2E",
+        "background": "#F9E2AFFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 6,
+          "volume": 220
+        },
+        "icon": {
+          "size": 0,
+          "color": "Yellow",
+          "shape": "Star"
+        },
+        "beam": {
+          "color": "Yellow",
+          "temporary": false
+        }
+      },
+      "valuable": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#F5E0DCFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 125
+        },
+        "icon": {
+          "size": 1,
+          "color": "Orange",
+          "shape": "Diamond"
+        },
+        "beam": {
+          "color": "Orange",
+          "temporary": true
+        }
+      },
+      "check": {
+        "fontSize": 39,
+        "text": "#1E1E2E",
+        "background": "#F38BA8FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "currency": {
+        "fontSize": 33,
+        "text": "#94E2D5",
+        "background": "#1E1E2EE6",
+        "border": "#94E2D5"
+      },
+      "quietCurrency": {
+        "fontSize": 25,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "own": {
+        "fontSize": 37,
+        "text": "#CDD6F4",
+        "background": "#313244F2",
+        "border": "#CDD6F4"
+      },
+      "trade": {
+        "fontSize": 32,
+        "text": "#A6ADC8",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086"
+      },
+      "tradeCompact": {
+        "fontSize": 35,
+        "text": "#A6ADC8",
+        "background": "#313244",
+        "border": "#A6ADC8"
+      },
+      "tradeMedium": {
+        "fontSize": 27,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "craftGreater": {
+        "fontSize": 35,
+        "text": "#94E2D5",
+        "background": "#181825EB",
+        "border": "#94E2D5"
+      },
+      "craftEnhanced": {
+        "fontSize": 38,
+        "text": "#94E2D5",
+        "background": "#313244F7",
+        "border": "#94E2D5"
+      },
+      "ownPrime": {
+        "fontSize": 42,
+        "text": "#1E1E2E",
+        "background": "#CDD6F4FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "White",
+          "shape": "Diamond"
+        }
+      },
+      "tradePrime": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#A6ADC8FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 2,
+          "color": "Grey",
+          "shape": "Circle"
+        }
+      },
+      "tradeTierFour": {
+        "fontSize": 36,
+        "text": "#A6ADC8",
+        "background": "#1E1E2EEB",
+        "border": "#A6ADC8"
+      },
+      "salvage": {
+        "fontSize": 27,
+        "text": "#89DCEB",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "utility": {
+        "fontSize": 22,
+        "text": "#BAC2DE",
+        "background": "#11111BC0",
+        "border": "#00000000"
+      },
+      "gem": {
+        "fontSize": 29,
+        "text": "#94E2D5",
+        "background": "#1E1E2ED9",
+        "border": "#6C7086"
+      },
+      "gemProgress": {
+        "fontSize": 36,
+        "text": "#94E2D5",
+        "background": "#313244F2",
+        "border": "#94E2D5"
+      },
+      "gemRare": {
+        "fontSize": 43,
+        "text": "#1E1E2E",
+        "background": "#89DCEBFF",
+        "border": "#45475A",
+        "sound": {
+          "id": 3,
+          "volume": 115
+        },
+        "icon": {
+          "size": 1,
+          "color": "Cyan",
+          "shape": "Triangle"
+        },
+        "beam": {
+          "color": "Cyan",
+          "temporary": true
+        }
+      },
+      "map": {
+        "fontSize": 36,
+        "text": "#89B4FA",
+        "background": "#1E1E2EE6",
+        "border": "#89B4FA"
+      },
+      "mapReserve": {
+        "fontSize": 26,
+        "text": "#A6ADC8",
+        "background": "#11111BD6",
+        "border": "#6C7086"
+      },
+      "mapHigh": {
+        "fontSize": 41,
+        "text": "#1E1E2E",
+        "background": "#B4BEFEFF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Blue",
+          "shape": "Square"
+        }
+      },
+      "fragment": {
+        "fontSize": 36,
+        "text": "#FAB387",
+        "background": "#1E1E2EE6",
+        "border": "#6C7086",
+        "icon": {
+          "size": 2,
+          "color": "Orange",
+          "shape": "Hexagon"
+        }
+      },
+      "quiet": {
+        "fontSize": 24,
+        "text": "#A6ADC8",
+        "background": "#11111BD0",
+        "border": "#00000000"
+      },
+      "unknown": {
+        "fontSize": 40,
+        "text": "#1E1E2E",
+        "background": "#F38BA8FF",
+        "border": "#45475A",
+        "icon": {
+          "size": 1,
+          "color": "Purple",
+          "shape": "Pentagon"
+        }
+      },
+      "quest": {
+        "fontSize": 41,
+        "text": "#A6E3A1",
+        "background": "#313244FF",
+        "border": "#A6E3A1",
+        "icon": {
+          "size": 1,
+          "color": "Green",
+          "shape": "Cross"
+        }
+      }
+    }
+  }
+}
