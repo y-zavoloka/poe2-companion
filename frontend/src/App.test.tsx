@@ -86,10 +86,12 @@ function fakePreview(request: PreviewRequest): PreviewResponse {
 }
 
 function mount({
+  catalogResponse,
   previewResponse,
   initialPresets = [],
   presetStorageUnavailable = false,
 }: {
+  catalogResponse?: () => Response | undefined
   previewResponse?: (
     request: PreviewRequest,
     signal?: AbortSignal | null,
@@ -101,7 +103,7 @@ function mount({
   let presets = initialPresets
   const transport = vi.fn(async (url: string, init?: RequestInit) => {
     const method = init?.method ?? 'GET'
-    if (url === '/api/v1/catalog') return Response.json(catalog)
+    if (url === '/api/v1/catalog') return catalogResponse?.() ?? Response.json(catalog)
     if (url === '/api/v1/filters/preview' && method === 'POST') {
       const request = JSON.parse(String(init?.body)) as PreviewRequest
       previews.push(request)
@@ -143,6 +145,50 @@ function mount({
 }
 
 describe('filter workshop', () => {
+  it('recovers the catalog and preview without exposing a stale download', async () => {
+    const { user, previews } = mount({
+      catalogResponse: vi
+        .fn<() => Response | undefined>()
+        .mockReturnValueOnce(Response.json({ detail: 'Catalog unavailable.' }, { status: 503 })),
+      previewResponse: vi
+        .fn<() => Promise<Response> | undefined>()
+        .mockResolvedValueOnce(Response.json({ detail: 'Preview unavailable.' }, { status: 503 })),
+    })
+    const download = screen.getByRole('button', { name: 'Download .filter' })
+    expect(await screen.findByRole('alert')).toHaveTextContent('Catalog unavailable.')
+    expect(download).toBeDisabled()
+    expect(previews).toHaveLength(0)
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Preview unavailable.')
+    expect(screen.getByRole('button', { name: 'Download .filter' })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: 'Retry preview' }))
+    await screen.findByRole('button', { name: /Divine Orb/ })
+    expect(screen.getByRole('button', { name: 'Download .filter' })).toBeEnabled()
+    expect(previews).toHaveLength(2)
+  })
+
+  it('supports keyboard navigation with wraparound between workspace tabs', async () => {
+    const { user } = mount()
+    const preview = await screen.findByRole('tab', { name: 'Preview' })
+    await user.click(preview)
+    await user.keyboard('{ArrowLeft}')
+
+    const configuration = screen.getByRole('tab', { name: 'Configuration' })
+    expect(configuration).toHaveFocus()
+    expect(configuration).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tabpanel', { name: 'Configuration' })).toBeVisible()
+
+    await user.keyboard('{ArrowRight}')
+    expect(preview).toHaveFocus()
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Currency' })).toHaveFocus()
+    await user.keyboard('{End}')
+    expect(configuration).toHaveFocus()
+    await user.keyboard('{Home}')
+    expect(preview).toHaveFocus()
+  })
   it('uses API decisions, changes profiles, and shows the generated filter', async () => {
     const { user, previews } = mount()
     await screen.findByRole('button', { name: /Divine Orb/ })
@@ -271,6 +317,36 @@ describe('filter workshop', () => {
       '/api/v1/presets?limit=25&offset=25',
       expect.objectContaining({ method: 'GET' }),
     )
+  })
+
+  it('loads a saved preset with its portable catalog and selects an available scene', async () => {
+    const savedCatalog: Catalog = {
+      ...catalog,
+      scenarios: { maps: { label: 'Atlas test', areaLevel: 80, items: [item] } },
+    }
+    const options = { ...catalog.defaults, profile: 'maps', mapTier: 12, audio: false } as const
+    const { user, previews } = mount({
+      initialPresets: [
+        {
+          id: 'atlas',
+          name: 'Atlas setup',
+          options,
+          catalog: savedCatalog,
+          createdAt: '2026-12-12T01:00:00Z',
+        },
+      ],
+    })
+    await user.click(await screen.findByRole('tab', { name: 'Configuration' }))
+    await user.click(await screen.findByRole('button', { name: 'Load Atlas setup' }))
+
+    expect(screen.getByRole('combobox', { name: 'Profile' })).toHaveValue('maps')
+    expect(screen.getByRole('spinbutton', { name: 'Working map tier' })).toHaveValue(12)
+    expect(screen.getByRole('checkbox', { name: 'Filter sounds' })).not.toBeChecked()
+    await waitFor(() =>
+      expect(previews.at(-1)).toMatchObject({ catalog: savedCatalog, scenarioId: 'maps', options }),
+    )
+    await user.click(screen.getByRole('tab', { name: 'Preview' }))
+    expect(screen.getByRole('combobox', { name: 'Scene' })).toHaveValue('maps')
   })
 
   it('keeps portable configuration available when preset storage is unavailable', async () => {

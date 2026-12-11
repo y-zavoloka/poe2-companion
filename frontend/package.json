@@ -11,7 +11,7 @@
     "format:check": "oxfmt --check .",
     "test": "vitest run",
     "test:unit": "vitest run src/domain src/api",
-    "test:integration": "vitest run src/App.test.tsx",
+    "test:integration": "vitest run src/App.test.tsx src/components",
     "test:coverage": "vitest run --coverage",
     "codegen": "orval --config orval.config.ts",
     "codegen:check": "orval --config orval.config.ts --outdated"
