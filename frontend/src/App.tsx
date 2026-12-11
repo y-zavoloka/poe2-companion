@@ -1,12 +1,13 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
 import { api } from './api/client'
 import type { Catalog, FilterOptions, LootItem, PreviewRequest, SavedPreset } from './api/client'
 import { Configuration } from './components/Configuration'
 import { CustomItemDialog, OutputDialog } from './components/Dialogs'
+import { Economy } from './components/Economy'
 import { Currency, Rules, Scene } from './components/Scene'
 import { Settings } from './components/Settings'
+import { WorkspaceTabs } from './components/WorkspaceTabs'
 import { downloadFile, filterFileName, initialScenario } from './domain/filter'
 
 const tabs = [
@@ -17,6 +18,7 @@ const tabs = [
 ] as const
 
 type Tab = (typeof tabs)[number]['id']
+type Workspace = 'filter' | 'economy'
 const PRESET_PAGE_SIZE = 25
 const PRESETS_KEY = ['presets'] as const
 
@@ -24,7 +26,7 @@ function previewKey(request: PreviewRequest) {
   return ['preview', request] as const
 }
 
-function Header({ onOutput, onDownload }: { onOutput?: () => void; onDownload?: () => void }) {
+function Header({ workspace }: { workspace: Workspace }) {
   return (
     <header className="site-header">
       <div className="header-layout">
@@ -34,63 +36,36 @@ function Header({ onOutput, onDownload }: { onOutput?: () => void; onDownload?: 
           </span>
           <span className="brand-title">PoE 2 Companion</span>
         </div>
-        <div className="header-actions">
-          <button
-            type="button"
-            className="button secondary"
-            disabled={!onOutput}
-            onClick={onOutput}
-          >
-            Filter source
-          </button>
-          <button
-            type="button"
-            className="button primary"
-            disabled={!onDownload}
-            onClick={onDownload}
-          >
-            Download .filter
-          </button>
-        </div>
+        <nav className="workspace-nav" aria-label="Workspaces">
+          <a href="#filter" aria-current={workspace === 'filter' ? 'page' : undefined}>
+            Filter
+          </a>
+          <a href="#economy" aria-current={workspace === 'economy' ? 'page' : undefined}>
+            Economy
+          </a>
+        </nav>
       </div>
     </header>
   )
 }
 
-function TabList({ tab, onTab }: { tab: Tab; onTab: (tab: Tab) => void }) {
-  function keyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const active = tabs.findIndex((item) => item.id === tab)
-    const directions: Record<string, number> = {
-      ArrowLeft: (active + tabs.length - 1) % tabs.length,
-      ArrowRight: (active + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    }
-    const index = directions[event.key]
-    const next = index === undefined ? undefined : tabs[index]
-    if (!next) return
-    event.preventDefault()
-    onTab(next.id)
-    event.currentTarget.querySelector<HTMLButtonElement>(`#tab-${next.id}`)?.focus()
-  }
-
+function FilterIntro({ onOutput, onDownload }: { onOutput?: () => void; onDownload?: () => void }) {
   return (
-    <div className="tab-strip" role="tablist" aria-label="Filter workspace" onKeyDown={keyDown}>
-      {tabs.map((item) => (
+    <div className="page-intro filter-intro">
+      <h1 className="intro-title">Loot filter</h1>
+      <div className="header-actions">
+        <button type="button" className="button secondary" disabled={!onOutput} onClick={onOutput}>
+          Filter source
+        </button>
         <button
           type="button"
-          className="tab"
-          id={`tab-${item.id}`}
-          key={item.id}
-          role="tab"
-          aria-controls={`panel-${item.id}`}
-          aria-selected={tab === item.id}
-          tabIndex={tab === item.id ? 0 : -1}
-          onClick={() => onTab(item.id)}
+          className="button primary"
+          disabled={!onDownload}
+          onClick={onDownload}
         >
-          {item.label}
+          Download .filter
         </button>
-      ))}
+      </div>
     </div>
   )
 }
@@ -230,13 +205,13 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
 
   return (
     <>
-      <Header onOutput={available ? () => setDialog('output') : undefined} onDownload={download} />
       <main className="page-shell">
-        <div className="page-intro">
-          <h1 className="intro-title">Loot filter</h1>
-        </div>
+        <FilterIntro
+          onOutput={available ? () => setDialog('output') : undefined}
+          onDownload={download}
+        />
         <Settings catalog={catalog} options={options} onOptions={changeOptions} />
-        <TabList tab={tab} onTab={setTab} />
+        <WorkspaceTabs label="Filter workspace" tabs={tabs} tab={tab} onTab={setTab} />
         {preview.isPending && (
           <p className="status-line" role="status">
             Evaluating filter…
@@ -339,7 +314,7 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
   )
 }
 
-export function App() {
+function FilterWorkspace() {
   const catalog = useQuery({
     queryKey: ['catalog'],
     queryFn: ({ signal }) => api.catalog(signal),
@@ -349,27 +324,59 @@ export function App() {
   if (catalog.data) return <Workshop builtIn={catalog.data} />
 
   return (
+    <main className="page-shell">
+      <FilterIntro />
+      {catalog.error ? (
+        <div className="status-line error" role="alert">
+          {catalog.error.message}
+          <button
+            type="button"
+            className="button quiet compact"
+            onClick={() => void catalog.refetch()}
+          >
+            Retry
+          </button>
+        </div>
+      ) : (
+        <p className="status-line" role="status">
+          Loading filter catalog…
+        </p>
+      )}
+    </main>
+  )
+}
+
+function workspaceFromLocation(): Workspace {
+  return location.hash === '#economy' ? 'economy' : 'filter'
+}
+
+export function App() {
+  const [workspace, setWorkspace] = useState(workspaceFromLocation)
+  const [visited, setVisited] = useState(() => new Set([workspace]))
+
+  useEffect(() => {
+    function syncWorkspace() {
+      const next = workspaceFromLocation()
+      setWorkspace(next)
+      setVisited((previous) => new Set([...previous, next]))
+    }
+    window.addEventListener('hashchange', syncWorkspace)
+    return () => window.removeEventListener('hashchange', syncWorkspace)
+  }, [])
+
+  return (
     <>
-      <Header />
-      <main className="page-shell">
-        <h1 className="intro-title">Loot filter</h1>
-        {catalog.error ? (
-          <div className="status-line error" role="alert">
-            {catalog.error.message}
-            <button
-              type="button"
-              className="button quiet compact"
-              onClick={() => void catalog.refetch()}
-            >
-              Retry
-            </button>
-          </div>
-        ) : (
-          <p className="status-line" role="status">
-            Loading filter catalog…
-          </p>
-        )}
-      </main>
+      <Header workspace={workspace} />
+      {visited.has('filter') && (
+        <div hidden={workspace !== 'filter'}>
+          <FilterWorkspace />
+        </div>
+      )}
+      {visited.has('economy') && (
+        <div hidden={workspace !== 'economy'}>
+          <Economy />
+        </div>
+      )}
     </>
   )
 }

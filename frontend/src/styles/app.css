@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './economy.css';
 
 @source not '../**/*.test.{ts,tsx}';
 
@@ -110,6 +111,28 @@ svg {
   padding-block: 13px;
 }
 
+.workspace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--poe-sys-space-xs);
+}
+.workspace-nav a {
+  min-height: var(--poe-sys-size-control-compact);
+  padding: var(--poe-sys-space-sm) var(--poe-sys-space-md);
+  border-radius: var(--poe-sys-shape-md);
+  color: var(--poe-sys-color-on-surface-variant);
+  font-size: var(--poe-sys-type-size-label);
+  font-weight: var(--poe-sys-type-weight-label);
+  text-decoration: none;
+}
+.workspace-nav a:hover {
+  background: var(--poe-sys-color-state-hover);
+}
+.workspace-nav a[aria-current='page'] {
+  color: var(--poe-sys-color-primary-hover);
+  background: var(--poe-sys-color-state-selected);
+}
+
 .brand,
 .header-actions,
 .button,
@@ -198,6 +221,13 @@ svg {
 }
 .page-intro {
   margin-bottom: 22px;
+}
+.filter-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--poe-sys-space-md);
 }
 .intro-title {
   color: var(--poe-sys-color-on-surface-strong);

@@ -4,7 +4,7 @@
 [![API coverage](https://raw.githubusercontent.com/y-zavoloka/poe2-companion/coverage-badges/api.svg)](https://github.com/y-zavoloka/poe2-companion/actions/workflows/ci.yml)
 [![Web coverage](https://raw.githubusercontent.com/y-zavoloka/poe2-companion/coverage-badges/web.svg)](https://github.com/y-zavoloka/poe2-companion/actions/workflows/ci.yml)
 
-PoE 2 Companion is a loot-filter workbench for Path of Exile 2. Pick a progression profile, inspect why each sample drop is shown or hidden, and download a `.filter` file for the game. The [loot evaluation guide](docs/loot/quick-check.md) covers the next decision after picking up an item.
+PoE 2 Companion is a loot-filter and item evaluation workbench for Path of Exile 2. Build a `.filter` file to decide which drops to pick up, then use the Economy workspace to decide which identified rares are worth comparing on Trade.
 
 ![Loot filter preview with a selected drop and its matching rule](docs/preview.webp)
 
@@ -13,20 +13,28 @@ PoE 2 Companion is a loot-filter workbench for Path of Exile 2. Pick a progressi
 - Preview campaign and endgame profiles against representative drops, including waystones, currencies, and unidentified rares.
 - Inspect the matching rule and its visual treatment, or try a custom item against the same engine that produces the game file.
 - Import and export filter configurations and save named presets in PostgreSQL.
+- Browse the modifier guide by item slot and progression stage. Check an identified rare against the same rules and see the rolls that match a potential buyer's needs.
+- Tune item checks by disabling rules or setting a minimum physical DPS. The browser remembers these settings and the selected stage across visits.
+
+## Check a drop
+
+Hover over an identified item in the game and press `Ctrl+C`, then paste the English item text into **Economy → Check item**. Select **Campaign**, **Early maps**, or **Endgame** and run the check. The [manual loot evaluation guide](docs/loot/quick-check.md) explains how to compare the suggested item with trade listings or decide whether to craft it.
+
+The checker evaluates a curated set of modifier combinations and uses displayed weapon damage and attack speed for physical DPS. A match gives you a reason to compare listings. Prices and exact modifier tiers require a separate check.
 
 ## Run locally
 
-Install [mise](https://mise.jdx.dev/getting-started.html) and Docker Compose. From the repository root, run:
+Install [mise](https://mise.jdx.dev/getting-started.html). From the repository root, run:
 
 ```sh
 mise trust
 mise install --locked
 mise run setup
-docker compose up -d --wait db
-mise run db:migrate
 ```
 
 Run `mise run dev:api` and `mise run dev:web` in separate terminals. Open [the web app](http://localhost:5173), [Swagger UI](http://localhost:8000/docs), or [the raw OpenAPI document](http://localhost:8000/openapi.json). Swagger UI and its assets are served by the API on the same origin.
+
+For saved filter presets and PostgreSQL integration tests, install Docker Compose, then run `docker compose up -d --wait db` and `mise run db:migrate`.
 
 On Windows, copy the downloaded `.filter` into `Documents\My Games\Path of Exile 2` and select it under **Item Filter** in the game settings.
 
@@ -43,7 +51,8 @@ Use `--config` to compile an exported preview configuration and `--help` to see 
 | Area | Implementation |
 | --- | --- |
 | Filter engine | The Python engine evaluates ordered rules and compiles the game format. The CLI, API preview, and download share it. |
-| API and storage | FastAPI and Pydantic expose the [OpenAPI contract](backend/openapi.json). PostgreSQL 19, SQLAlchemy, and Alembic handle server presets. Filter preview and compilation can run without a database. |
+| Economy | The modifier guide and checker share a [versioned rule catalog](backend/src/companion/data/economyRules.json). Each rule defines eligible item classes, stages, and required stat groups. Checker preferences are stored in the browser. |
+| API and storage | FastAPI and Pydantic expose the [OpenAPI contract](backend/openapi.json). PostgreSQL 19, SQLAlchemy, and Alembic handle server presets. Economy and filter preview can run without a database. |
 | Web client | React, TypeScript 7, Vite, Tailwind CSS, and TanStack Query. Orval generates the API client from OpenAPI. The theme uses reference, system, and component tokens. |
 | Tooling | Node.js LTS and pnpm for the frontend, uv for Python, and mise for shared local and CI tasks. Ruff, Oxlint, and Oxfmt check source quality. |
 

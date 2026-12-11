@@ -69,7 +69,7 @@ def test_openapi_contract_and_documented_examples(client):
                     assert set(content) == {"application/problem+json"}
                 for media in content.values():
                     check_example(media)
-    assert len(operation_ids) == len(set(operation_ids)) == 7
+    assert len(operation_ids) == len(set(operation_ids)) == 9
 
 
 def test_portable_preview_matches_documented_response(client):

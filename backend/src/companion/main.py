@@ -12,6 +12,7 @@ from starlette.responses import HTMLResponse
 from starlette.staticfiles import StaticFiles
 
 from .db import connect
+from .economy import router as economy_router
 from .examples import PREVIEW_SAMPLE
 from .filters import router as filter_router
 from .models import Health, ProblemDetails
@@ -27,6 +28,7 @@ TAGS = [
     {"name": "Catalog", "description": "Versioned filter data and portable configuration."},
     {"name": "Filters", "description": "Rule evaluation and downloadable PoE 2 filters."},
     {"name": "Presets", "description": "Named filter configurations stored in PostgreSQL."},
+    {"name": "Economy", "description": "Modifier guidance and rule-based item checks."},
     {"name": "Infrastructure", "description": "Service liveness."},
 ]
 
@@ -48,7 +50,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         version="0.1.0",
         description=(
             "Compile and inspect item filters for Path of Exile 2. Start with the catalog, "
-            "preview rules against a scenario, then download a .filter file or save a preset."
+            "preview rules against a scenario, then download a .filter file or save a preset. "
+            "Use the modifier guide to review copied items for trade."
         ),
         openapi_tags=TAGS,
         docs_url=None,
@@ -63,6 +66,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
     )
     app.include_router(filter_router)
     app.include_router(preset_router)
+    app.include_router(economy_router)
     app.add_exception_handler(ApiProblem, api_problem_handler)
     app.add_exception_handler(RequestValidationError, validation_problem_handler)
     app.add_exception_handler(StarletteHTTPException, http_problem_handler)

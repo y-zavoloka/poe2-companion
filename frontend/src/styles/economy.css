@@ -1,0 +1,131 @@
+.economy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--poe-sys-space-md);
+  margin-bottom: var(--poe-sys-space-lg);
+}
+
+.economy-controls .field {
+  min-width: min(11rem, 100%);
+}
+
+.economy-check-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: var(--poe-sys-space-lg);
+}
+
+.economy-item-form,
+.economy-result {
+  display: grid;
+  gap: var(--poe-sys-space-lg);
+  padding: var(--poe-sys-space-xl);
+}
+
+.economy-item-text {
+  resize: vertical;
+  min-height: 9rem;
+  font-family: var(--poe-sys-type-family-code);
+}
+
+.economy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--poe-sys-space-sm);
+}
+
+.economy-settings {
+  padding-top: var(--poe-sys-space-md);
+  border-top: 1px solid var(--poe-sys-color-divider);
+}
+
+.economy-settings > summary {
+  width: fit-content;
+  color: var(--poe-sys-color-on-surface);
+  cursor: pointer;
+  font-size: var(--poe-sys-type-size-label);
+  font-weight: var(--poe-sys-type-weight-label);
+}
+
+.economy-settings > .field,
+.economy-rule-settings,
+.economy-settings > .button {
+  margin-top: var(--poe-sys-space-md);
+}
+
+.economy-rule-settings {
+  padding: 0;
+  border: 0;
+}
+
+.economy-rule-settings legend {
+  font-size: var(--poe-sys-type-size-label);
+  font-weight: var(--poe-sys-type-weight-label);
+}
+
+.economy-verdict {
+  display: inline-block;
+  padding: var(--poe-sys-space-xs) var(--poe-sys-space-md);
+  border: 1px solid var(--poe-comp-status-muted-outline);
+  border-radius: var(--poe-sys-shape-pill);
+  color: var(--poe-comp-status-muted-label);
+  background: var(--poe-comp-status-muted-container);
+  font-size: var(--poe-sys-type-size-caption);
+  font-weight: var(--poe-sys-type-weight-label);
+}
+
+.economy-verdict[data-verdict='checkMarket'] {
+  border-color: var(--poe-comp-status-positive-outline);
+  color: var(--poe-comp-status-positive-label);
+  background: var(--poe-comp-status-positive-container);
+}
+
+.economy-item-name {
+  margin-top: var(--poe-sys-space-md);
+  overflow-wrap: anywhere;
+}
+
+.economy-verdict-note,
+.economy-trade {
+  margin-top: var(--poe-sys-space-sm);
+}
+
+.economy-result-section {
+  min-width: 0;
+  padding-top: var(--poe-sys-space-md);
+  border-top: 1px solid var(--poe-sys-color-divider);
+  overflow-wrap: anywhere;
+}
+
+.economy-result-section h3 {
+  font-weight: var(--poe-sys-type-weight-label);
+}
+
+.economy-rolls {
+  display: grid;
+  gap: var(--poe-sys-space-xs);
+  margin-top: var(--poe-sys-space-sm);
+  padding-inline-start: var(--poe-sys-space-lg);
+  list-style: disc;
+}
+
+.economy-guide-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--poe-sys-space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.economy-guide-card {
+  display: grid;
+  align-content: start;
+  gap: var(--poe-sys-space-xs);
+}
+
+@media (max-width: 720px) {
+  .economy-check-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
