@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import type {
   Catalog,
@@ -17,6 +17,8 @@ const hidden = {
   Class: 'Stackable Currency',
   BaseType: 'Scroll of Wisdom',
 }
+
+afterEach(() => history.replaceState(null, '', '/'))
 const catalog: Catalog = {
   defaults: { profile: 'start', theme: 'green', build: 'generic', mapTier: 15, audio: true },
   themes: { green: { label: 'Green', styles: {} } },
@@ -145,6 +147,20 @@ function mount({
 }
 
 describe('filter workshop', () => {
+  it('keeps the active filter tab and its options when visiting Economy', async () => {
+    const { user } = mount()
+    await screen.findByRole('button', { name: /Divine Orb/ })
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Profile' }), 'maps')
+    await user.click(screen.getByRole('tab', { name: 'Rules' }))
+    await user.click(screen.getByRole('link', { name: 'Economy' }))
+    expect(await screen.findByRole('heading', { name: 'Economy' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Download .filter' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('link', { name: 'Filter' }))
+    expect(await screen.findByRole('tabpanel', { name: 'Rules' })).toBeVisible()
+    expect(screen.getByRole('combobox', { name: 'Profile' })).toHaveValue('maps')
+  })
+
   it('recovers the catalog and preview without exposing a stale download', async () => {
     const { user, previews } = mount({
       catalogResponse: vi

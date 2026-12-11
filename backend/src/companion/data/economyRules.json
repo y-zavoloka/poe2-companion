@@ -1,0 +1,66 @@
+{
+  "version": "1",
+  "rules": [
+    {
+      "id": "boots-campaign",
+      "title": "Movement and a useful defense",
+      "slot": "Boots",
+      "buyer": "A leveling character looking for faster movement and an immediate defensive upgrade.",
+      "summary": "Look for Movement Speed plus Life, Energy Shield, or a Resistance. Compare the required level with boots the buyer can already equip.",
+      "stages": ["campaign"],
+      "itemClasses": ["Boots"],
+      "required": [["movementSpeed"], ["life", "energyShield", "resistance"]]
+    },
+    {
+      "id": "boots-maps",
+      "title": "Movement, a defensive pool, and Resistance",
+      "slot": "Boots",
+      "buyer": "A mapping build looking for movement and defenses in one slot.",
+      "summary": "Look for Movement Speed with Life or Energy Shield and Resistances. Compare the actual rolls on similar bases, especially in endgame.",
+      "stages": ["earlyMaps", "endgame"],
+      "itemClasses": ["Boots"],
+      "required": [["movementSpeed"], ["life", "energyShield"], ["resistance"]]
+    },
+    {
+      "id": "rings-defense",
+      "title": "Life or Energy Shield with Resistance",
+      "slot": "Rings",
+      "buyer": "A build filling a defensive gap through its ring slot.",
+      "summary": "Pair Life or Energy Shield with Resistances that fit the same build. Check required level for leveling gear and compare higher rolls on the same base for endgame.",
+      "stages": ["campaign", "earlyMaps", "endgame"],
+      "itemClasses": ["Rings"],
+      "required": [["life", "energyShield"], ["resistance"]]
+    },
+    {
+      "id": "rings-attack",
+      "title": "Added damage to attacks with defenses",
+      "slot": "Rings",
+      "buyer": "An attack build that can scale the added damage type and use the defensive roll.",
+      "summary": "Look for added damage to attacks plus Life, Energy Shield, or a Resistance. Compare rings with the damage type the buyer scales.",
+      "stages": ["earlyMaps", "endgame"],
+      "itemClasses": ["Rings"],
+      "required": [["attackDamage"], ["life", "energyShield", "resistance"]]
+    },
+    {
+      "id": "armour-defense",
+      "title": "Life or Energy Shield with Resistance",
+      "slot": "Armour",
+      "buyer": "A mapping build looking for a defensive upgrade in its armour slot.",
+      "summary": "Look for Life or Energy Shield paired with useful Resistances. Compare the final Armour, Evasion, or Energy Shield on the base the buyer uses.",
+      "stages": ["earlyMaps", "endgame"],
+      "itemClasses": ["Body Armours", "Helmets", "Gloves"],
+      "required": [["life", "energyShield"], ["resistance"]]
+    },
+    {
+      "id": "weapons-physical",
+      "title": "Physical damage and weapon speed",
+      "slot": "Attack weapons",
+      "buyer": "A physical attack build that can use this weapon class.",
+      "summary": "Compare displayed physical DPS at a similar required level. Look for local Physical Damage or Attack Speed and compare within the same weapon class.",
+      "stages": ["campaign", "earlyMaps", "endgame"],
+      "itemClasses": ["Bows", "Crossbows", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Spears", "Two Hand Maces", "Two Hand Swords"],
+      "required": [["localPhysical", "attackSpeed"]],
+      "usesPhysicalDps": true
+    }
+  ]
+}

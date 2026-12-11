@@ -495,6 +495,40 @@
         "title": "CurrencyTierPreview",
         "type": "object"
       },
+      "EconomyGuide": {
+        "additionalProperties": false,
+        "properties": {
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/ModifierRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "version": {
+            "description": "Revision of the built-in modifier rules.",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "rules"
+        ],
+        "title": "EconomyGuide",
+        "type": "object"
+      },
+      "EconomyStage": {
+        "enum": [
+          "campaign",
+          "earlyMaps",
+          "endgame"
+        ],
+        "title": "EconomyStage",
+        "type": "string"
+      },
       "FilterOptions": {
         "additionalProperties": false,
         "description": "Complete settings used by the filter compiler.",
@@ -729,6 +763,134 @@
           "status"
         ],
         "title": "Health",
+        "type": "object"
+      },
+      "ItemCheckRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "disabledRules": {
+            "description": "Guide rule IDs to exclude. IDs absent from the current guide are ignored.",
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Disabledrules",
+            "type": "array"
+          },
+          "itemText": {
+            "description": "English Path of Exile 2 clipboard text for one item.",
+            "maxLength": 12000,
+            "minLength": 1,
+            "title": "Itemtext",
+            "type": "string"
+          },
+          "minimumPhysicalDps": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional user-defined floor for physical attack weapon matches.",
+            "title": "Minimumphysicaldps"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/EconomyStage"
+          }
+        },
+        "required": [
+          "itemText",
+          "stage"
+        ],
+        "title": "ItemCheckRequest",
+        "type": "object"
+      },
+      "ItemCheckResult": {
+        "additionalProperties": false,
+        "properties": {
+          "baseType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basetype"
+          },
+          "itemClass": {
+            "title": "Itemclass",
+            "type": "string"
+          },
+          "itemLevel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Itemlevel"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/RuleMatch"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "physicalDps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Displayed average Physical Damage multiplied by displayed Attacks per Second.",
+            "title": "Physicaldps"
+          },
+          "requiredLevel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requiredlevel"
+          },
+          "verdict": {
+            "description": "checkMarket: a combination is worth comparing with listings. reviewRolls: no active combination matched. unsupported: outside the starter guide.",
+            "enum": [
+              "checkMarket",
+              "reviewRolls",
+              "unsupported"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "itemClass",
+          "verdict",
+          "matches"
+        ],
+        "title": "ItemCheckResult",
         "type": "object"
       },
       "ItemPreview": {
@@ -1062,6 +1224,59 @@
         "title": "MinimapIcon",
         "type": "object"
       },
+      "ModifierRule": {
+        "additionalProperties": false,
+        "properties": {
+          "buyer": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Buyer",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "slot": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Slot",
+            "type": "string"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/EconomyStage"
+            },
+            "minItems": 1,
+            "title": "Stages",
+            "type": "array"
+          },
+          "summary": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "slot",
+          "buyer",
+          "summary",
+          "stages"
+        ],
+        "title": "ModifierRule",
+        "type": "object"
+      },
       "PresetCreate": {
         "additionalProperties": false,
         "properties": {
@@ -1316,6 +1531,45 @@
           }
         ],
         "type": "array"
+      },
+      "RuleMatch": {
+        "additionalProperties": false,
+        "properties": {
+          "buyer": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Buyer",
+            "type": "string"
+          },
+          "evidence": {
+            "description": "Recognized modifier lines and calculated values.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "ruleId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Ruleid",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ruleId",
+          "title",
+          "buyer",
+          "evidence"
+        ],
+        "title": "RuleMatch",
+        "type": "object"
       },
       "RuleTemplate": {
         "additionalProperties": true,
@@ -1586,7 +1840,7 @@
     }
   },
   "info": {
-    "description": "Compile and inspect item filters for Path of Exile 2. Start with the catalog, preview rules against a scenario, then download a .filter file or save a preset.",
+    "description": "Compile and inspect item filters for Path of Exile 2. Start with the catalog, preview rules against a scenario, then download a .filter file or save a preset. Use the modifier guide to review copied items for trade.",
     "title": "PoE 2 Companion API",
     "version": "0.1.0"
   },
@@ -1684,6 +1938,178 @@
         "summary": "Get the built-in filter catalog",
         "tags": [
           "Catalog"
+        ]
+      }
+    },
+    "/api/v1/economy/check": {
+      "post": {
+        "description": "Evaluates identified rare gear supported by the modifier guide. Returns recognized evidence and a recommendation to compare listings or review the rolls. Physical DPS uses the displayed damage range and attacks per second. No market prices are fetched or estimated.",
+        "operationId": "checkEconomyItem",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "boots": {
+                  "summary": "Check rare boots for early maps",
+                  "value": {
+                    "itemText": "Item Class: Boots\nRarity: Rare\nAsh Trail\nIron Greaves\n--------\nArmour: 76\n--------\nRequires: Level 52, 48 Str\n--------\nItem Level: 68\n--------\n25% increased Movement Speed\n+84 to maximum Life\n+31% to Fire Resistance\n+28% to Cold Resistance",
+                    "stage": "earlyMaps"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/ItemCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "baseType": "Iron Greaves",
+                  "itemClass": "Boots",
+                  "itemLevel": 68,
+                  "matches": [
+                    {
+                      "buyer": "A mapping build looking for movement and defenses in one slot.",
+                      "evidence": [
+                        "25% increased Movement Speed",
+                        "+84 to maximum Life",
+                        "+31% to Fire Resistance",
+                        "+28% to Cold Resistance"
+                      ],
+                      "ruleId": "boots-maps",
+                      "title": "Movement, a defensive pool, and Resistance"
+                    }
+                  ],
+                  "name": "Ash Trail",
+                  "requiredLevel": 52,
+                  "verdict": "checkMarket"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ItemCheckResult"
+                }
+              }
+            },
+            "description": "Item identity, recognized combinations, and next action"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "detail": "Paste one item at a time.",
+                  "status": 422,
+                  "title": "Unprocessable Content",
+                  "type": "about:blank"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Invalid request or malformed clipboard text."
+          }
+        },
+        "summary": "Check a copied item against modifier combinations",
+        "tags": [
+          "Economy"
+        ]
+      }
+    },
+    "/api/v1/economy/guide": {
+      "get": {
+        "description": "Lists combinations the item checker recognizes, with an intended buyer, slot, and applicable progression stages. Rule IDs can be disabled in an item check.",
+        "operationId": "getEconomyGuide",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "rules": [
+                    {
+                      "buyer": "A leveling character looking for faster movement and an immediate defensive upgrade.",
+                      "id": "boots-campaign",
+                      "slot": "Boots",
+                      "stages": [
+                        "campaign"
+                      ],
+                      "summary": "Look for Movement Speed plus Life, Energy Shield, or a Resistance. Compare the required level with boots the buyer can already equip.",
+                      "title": "Movement and a useful defense"
+                    },
+                    {
+                      "buyer": "A mapping build looking for movement and defenses in one slot.",
+                      "id": "boots-maps",
+                      "slot": "Boots",
+                      "stages": [
+                        "earlyMaps",
+                        "endgame"
+                      ],
+                      "summary": "Look for Movement Speed with Life or Energy Shield and Resistances. Compare the actual rolls on similar bases, especially in endgame.",
+                      "title": "Movement, a defensive pool, and Resistance"
+                    },
+                    {
+                      "buyer": "A build filling a defensive gap through its ring slot.",
+                      "id": "rings-defense",
+                      "slot": "Rings",
+                      "stages": [
+                        "campaign",
+                        "earlyMaps",
+                        "endgame"
+                      ],
+                      "summary": "Pair Life or Energy Shield with Resistances that fit the same build. Check required level for leveling gear and compare higher rolls on the same base for endgame.",
+                      "title": "Life or Energy Shield with Resistance"
+                    },
+                    {
+                      "buyer": "An attack build that can scale the added damage type and use the defensive roll.",
+                      "id": "rings-attack",
+                      "slot": "Rings",
+                      "stages": [
+                        "earlyMaps",
+                        "endgame"
+                      ],
+                      "summary": "Look for added damage to attacks plus Life, Energy Shield, or a Resistance. Compare rings with the damage type the buyer scales.",
+                      "title": "Added damage to attacks with defenses"
+                    },
+                    {
+                      "buyer": "A mapping build looking for a defensive upgrade in its armour slot.",
+                      "id": "armour-defense",
+                      "slot": "Armour",
+                      "stages": [
+                        "earlyMaps",
+                        "endgame"
+                      ],
+                      "summary": "Look for Life or Energy Shield paired with useful Resistances. Compare the final Armour, Evasion, or Energy Shield on the base the buyer uses.",
+                      "title": "Life or Energy Shield with Resistance"
+                    },
+                    {
+                      "buyer": "A physical attack build that can use this weapon class.",
+                      "id": "weapons-physical",
+                      "slot": "Attack weapons",
+                      "stages": [
+                        "campaign",
+                        "earlyMaps",
+                        "endgame"
+                      ],
+                      "summary": "Compare displayed physical DPS at a similar required level. Look for local Physical Damage or Attack Speed and compare within the same weapon class.",
+                      "title": "Physical damage and weapon speed"
+                    }
+                  ],
+                  "version": "1"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/EconomyGuide"
+                }
+              }
+            },
+            "description": "Versioned combinations and progression context"
+          }
+        },
+        "summary": "Get the modifier guide",
+        "tags": [
+          "Economy"
         ]
       }
     },
@@ -2286,6 +2712,10 @@
     {
       "description": "Named filter configurations stored in PostgreSQL.",
       "name": "Presets"
+    },
+    {
+      "description": "Modifier guidance and rule-based item checks.",
+      "name": "Economy"
     },
     {
       "description": "Service liveness.",
