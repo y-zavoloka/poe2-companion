@@ -1,0 +1,74 @@
+{
+  "generic": {
+    "label": "General-purpose start",
+    "description": "For a first character with no chosen archetype. Valuable bases, campaign gear, and materials remain visible.",
+    "weaponClasses": [],
+    "gearClasses": [],
+    "focusBases": []
+  },
+  "chaos-lich": {
+    "label": "Lich · ED / Contagion",
+    "description": "Chaos caster bases with an emphasis on wands, staves, and foci.",
+    "weaponClasses": [
+      "Wands",
+      "Staves"
+    ],
+    "gearClasses": [
+      "Foci"
+    ],
+    "focusBases": [
+      "Twisted Wand",
+      "Withered Wand",
+      "Perching Staff",
+      "Sacred Focus",
+      "Vile Robe"
+    ]
+  },
+  "lightning-arrow": {
+    "label": "Deadeye · Lightning Arrow",
+    "description": "Bow and quiver bases for leveling, followed by select bases for maps.",
+    "weaponClasses": [
+      "Bows"
+    ],
+    "gearClasses": [
+      "Quivers"
+    ],
+    "focusBases": [
+      "Heartwood Shortbow",
+      "Gemini Bow",
+      "Warmonger Bow",
+      "Primed Quiver",
+      "Visceral Quiver"
+    ]
+  },
+  "shield-wall": {
+    "label": "Warbringer · Shield Wall",
+    "description": "One-handed maces for early progression and shields for the transition to Shield Wall.",
+    "weaponClasses": [
+      "One Hand Maces"
+    ],
+    "gearClasses": [
+      "Shields"
+    ],
+    "focusBases": [
+      "Tawhoan Tower Shield",
+      "Intricate Crest Shield",
+      "Glacial Fortress",
+      "Aberrant Sledge"
+    ]
+  },
+  "whirling-titan": {
+    "label": "Titan · Whirling Assault",
+    "description": "Quarterstaves for Whirling Assault, with select bases for maps.",
+    "weaponClasses": [
+      "Quarterstaves"
+    ],
+    "gearClasses": [],
+    "focusBases": [
+      "Skullcrusher Quarterstaff",
+      "Razor Quarterstaff",
+      "Striking Quarterstaff",
+      "Warding Quarterstaff"
+    ]
+  }
+}

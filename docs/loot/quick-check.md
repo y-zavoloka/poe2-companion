@@ -1,33 +1,33 @@
-# Швидка оцінка луту
+# Quick loot evaluation
 
-Підбирай кандидати по дорозі. Визначай ціну й сортуй їх партією між зонами або мапами.
+Pick up promising items as you go. Sort and price them in batches between zones or maps.
 
-## 1. Знайди застосування
+## Find a use for the item
 
-Спочатку порівняй річ зі своїм спорядженням. Потім подумай, якому білду стануть у пригоді сильні властивості разом. Наприклад, boots із Movement Speed, Life та потрібними Resistances одразу вирішують кілька задач leveling-білду.
+Compare the item with your own equipment first. For a sale, identify a build that benefits from the combination of modifiers. Boots with Movement Speed, Life, and relevant Resistances can solve several leveling needs at once.
 
-| Що випало | Що перевірити |
+| Drop | What to check |
 | --- | --- |
-| Boots | Movement Speed і сумісний захист для одного покупця |
-| Armour, rings, amulets, belts | Life або Energy Shield, Resistances, потрібні Attributes |
-| Attack weapon | Тип зброї, displayed damage потрібного типу та Attacks per Second |
-| Caster або minion gear | Релевантні +levels, Cast Speed, Spirit чи інші властивості для конкретного скіла |
-| Crafting base | Base type, Item Level, стан предмета і попит саме на цю основу |
+| Boots | Movement Speed and defenses that suit the same build |
+| Armour, rings, amulets, and belts | Life or Energy Shield, Resistances, and required Attributes |
+| Attack weapon | Weapon type, displayed damage of the relevant type, and Attacks per Second |
+| Caster or minion gear | Relevant skill levels, Cast Speed, Spirit, or other stats that support a specific skill |
+| Crafting base | Base type, Item Level, item state, and demand for that base |
 
-Для leveling спорядження звіряй **Requires Level**. Для крафту на основі звіряй **Item Level**.
+Check **Requires Level** for leveling gear and **Item Level** for crafting bases.
 
-## 2. Звір ціну
+## Compare listings
 
-1. Вибери свою лігу й режим у PoE 2 Trade. Почни з правильного типу предмета та двох-трьох властивостей, за які покупець платить. Поле **Max Price** залиш порожнім.
-2. Для leveling-речі порівнюй пропозиції зі схожою вимогою до рівня. Для крафтової основи звіряй base та Item Level. Порівняй кілька свіжих доступних лістингів зі схожою силою модів.
-3. Знайшов лише пару старих дорогих лістингів? Послаб одну умову і перевір найближчі заміни. Ціна в лістингу показує, скільки продавець просить. Якщо свіжих аналогів замало, вважай оцінку приблизною й постав пробну ціну, якщо готовий переглянути її пізніше.
+1. Select the correct league and mode on PoE 2 Trade. Start with the item type and two or three modifiers a buyer would pay for. Leave **Max Price** blank unless you have a budget to apply.
+2. Compare several fresh, available listings with similar rolls. Match the level requirement for leveling gear and the exact base and Item Level for crafting bases.
+3. If you find only a few old, expensive listings, relax one search condition and look for the closest substitutes. A listing shows the seller's asking price. Treat thin comparisons as an estimate and revisit the price if the item sits unsold.
 
-## 3. Вибери наступну дію
+## Decide what to do
 
-| Дія | Коли |
+| Action | When to choose it |
 | --- | --- |
-| **Вдягнути** | Річ покращує шкоду, виживання чи ресурс. Після заміни вистачає Attributes і Resistances. |
-| **Залишити собі** | Ти знаєш, на якому етапі білду її вдягнеш. |
-| **Виставити** | Є зрозумілий покупець, а очікувана виручка виправдовує час оцінки й продажу. |
-| **Доробити** | Ти перевірив дію валюти й можливі результати. Приріст від доробки має покривати витрати та ризик втратити поточну цінність. |
-| **Пропустити або віддати NPC** | Річ не дає апгрейду, а підбір ціни й зберігання навряд чи окупляться. |
+| Equip | The item improves damage, defenses, or resource sustain while meeting Attribute and Resistance needs. |
+| Keep | You can name the build and progression stage where you will use it. |
+| List | The likely return justifies the time spent pricing, storing, and selling. |
+| Craft | You have checked the currency effect and likely outcomes. The expected gain covers the cost and risk to the item's current value. |
+| Skip or vendor | The item offers little value as an upgrade or as a sale. |

@@ -1,0 +1,56 @@
+min_version = "2026.12.6"
+
+[tools]
+python = "3.14.11"
+uv = "0.13.13"
+node = "26.15.0"
+pnpm = "12.29.0"
+
+[tasks.setup]
+description = "Install the locked Python and JavaScript dependencies"
+run = [
+  'uv --directory backend sync --locked --python "$(command -v python)"',
+  "pnpm --dir frontend install --frozen-lockfile",
+]
+
+[tasks."db:migrate"]
+description = "Apply database migrations"
+run = 'DATABASE_URL="${DATABASE_URL:-postgresql+psycopg://companion:companion@127.0.0.1:5432/companion}" uv --directory backend run --no-sync alembic upgrade head'
+
+[tasks."dev:api"]
+description = "Run the API and Swagger UI on port 8000"
+run = 'DATABASE_URL="${DATABASE_URL:-postgresql+psycopg://companion:companion@127.0.0.1:5432/companion}" uv --directory backend run --no-sync uvicorn companion.main:app --reload'
+
+[tasks."dev:web"]
+description = "Run the React app on port 5173"
+run = "pnpm --dir frontend dev"
+
+[tasks."contract:generate"]
+description = "Export OpenAPI and regenerate frontend types"
+run = ["uv --directory backend run --no-sync python -m companion.openapi", "pnpm --dir frontend codegen"]
+
+[tasks."check:api"]
+description = "Check Python style and OpenAPI contract drift"
+run = [
+  "uv --directory backend run --no-sync ruff check .",
+  "uv --directory backend run --no-sync ruff format --check .",
+  "uv --directory backend run --no-sync python -m companion.openapi --check",
+]
+
+[tasks."test:api"]
+description = "Run Python unit and PostgreSQL integration tests"
+run = 'TEST_DATABASE_URL="${TEST_DATABASE_URL:-postgresql+psycopg://companion:companion@127.0.0.1:5432/companion_test}" uv --directory backend run --no-sync pytest'
+
+[tasks."check:web"]
+description = "Check generated types, style, tests, and the production build"
+run = [
+  "pnpm --dir frontend codegen:check",
+  "pnpm --dir frontend lint",
+  "pnpm --dir frontend format:check",
+  "pnpm --dir frontend test",
+  "pnpm --dir frontend build",
+]
+
+[tasks.ci]
+description = "Run all checks against an available PostgreSQL instance"
+depends = ["check:api", "test:api", "check:web"]
