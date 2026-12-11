@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+@source not '../**/*.test.{ts,tsx}';
+
 @theme inline {
   --color-panel: var(--poe-sys-color-surface-container);
   --color-ink: var(--poe-sys-color-on-surface);
