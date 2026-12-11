@@ -15,7 +15,7 @@ const portableConfig = z.object({
   themes: mapping,
   scenarios: mapping,
   rules: z.array(z.unknown()),
-  currencyFamilies: mapping.optional(),
+  currencyFamilies: mapping.nullish(),
 })
 
 export function parseConfig(input: string) {

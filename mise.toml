@@ -32,14 +32,14 @@ run = ["uv --directory backend run --no-sync python -m companion.openapi", "pnpm
 [tasks."check:api"]
 description = "Check Python style and OpenAPI contract drift"
 run = [
-  "uv --directory backend run --no-sync ruff check .",
-  "uv --directory backend run --no-sync ruff format --check .",
+  "uv --directory backend run --no-sync ruff check --config pyproject.toml . ../.github/scripts",
+  "uv --directory backend run --no-sync ruff format --check --config pyproject.toml . ../.github/scripts",
   "uv --directory backend run --no-sync python -m companion.openapi --check",
 ]
 
 [tasks."test:api"]
-description = "Run Python unit and PostgreSQL integration tests"
-run = 'TEST_DATABASE_URL="${TEST_DATABASE_URL:-postgresql+psycopg://companion:companion@127.0.0.1:5432/companion_test}" uv --directory backend run --no-sync pytest'
+description = "Run Python unit and PostgreSQL integration tests with coverage"
+run = 'TEST_DATABASE_URL="${TEST_DATABASE_URL:-postgresql+psycopg://companion:companion@127.0.0.1:5432/companion_test}" uv --directory backend run --no-sync pytest --cov --cov-report=term-missing --cov-report=json:coverage.json --cov-report=html'
 
 [tasks."check:web"]
 description = "Check generated types, style, tests, and the production build"
@@ -47,10 +47,17 @@ run = [
   "pnpm --dir frontend codegen:check",
   "pnpm --dir frontend lint",
   "pnpm --dir frontend format:check",
-  "pnpm --dir frontend test",
+  "pnpm --dir frontend test:coverage",
   "pnpm --dir frontend build",
 ]
 
 [tasks.ci]
 description = "Run all checks against an available PostgreSQL instance"
 depends = ["check:api", "test:api", "check:web"]
+
+[tasks.audit]
+description = "Audit the locked Python and JavaScript dependency graphs"
+run = [
+  "uv --directory backend audit --locked --python-version 3.14.11 --preview-features audit-command",
+  "pnpm --dir frontend audit",
+]

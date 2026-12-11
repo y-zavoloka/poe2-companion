@@ -97,7 +97,7 @@ const numericFields = [
   { name: 'ItemLevel', label: 'Item level', min: 0, max: 100 },
   { name: 'GemLevel', label: 'Gem level', min: 0, max: 30 },
   { name: 'WaystoneTier', label: 'Waystone tier', min: 0, max: 16 },
-  { name: 'StackSize', label: 'Stack size', min: 1 },
+  { name: 'StackSize', label: 'Stack size', min: 1, max: 9999 },
   { name: 'UnidentifiedItemTier', label: 'Unidentified tier', min: 0, max: 10 },
   { name: 'Width', label: 'Width in cells', min: 1, max: 6 },
   { name: 'Height', label: 'Height in cells', min: 1, max: 5 },

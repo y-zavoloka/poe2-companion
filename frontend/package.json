@@ -10,10 +10,11 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "test": "vitest run",
-    "test:unit": "vitest run src/domain",
+    "test:unit": "vitest run src/domain src/api",
     "test:integration": "vitest run src/App.test.tsx",
+    "test:coverage": "vitest run --coverage",
     "codegen": "orval --config orval.config.ts",
-    "codegen:check": "node scripts/check-codegen.mjs"
+    "codegen:check": "orval --config orval.config.ts --outdated"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.7",
@@ -32,6 +33,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "@vitest/coverage-v8": "5.1.2",
     "happy-dom": "21.0.4",
     "orval": "8.52.0",
     "oxfmt": "0.82.0",

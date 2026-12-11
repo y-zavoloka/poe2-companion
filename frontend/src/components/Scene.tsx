@@ -337,7 +337,6 @@ export function Scene({
     const id = event.currentTarget.value
     setQuery('')
     onScenario(id)
-    if (catalog.scenarios[id]?.compareFootprints) onShowHidden(true)
   }
 
   function selectItem(index: number) {

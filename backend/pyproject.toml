@@ -16,10 +16,11 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx2",
+    "httpx2>=2.18,<3",
     "jsonschema>=4.26,<5",
     "openapi-spec-validator>=0.7.2,<1",
     "pytest>=8.4,<10",
+    "pytest-cov>=7.1,<8",
     "ruff>=0.14,<1",
 ]
 
@@ -34,6 +35,16 @@ packages = ["src/companion"]
 testpaths = ["tests"]
 addopts = "--strict-markers"
 markers = ["postgres: requires TEST_DATABASE_URL pointing to a PostgreSQL test database"]
+
+[tool.coverage.run]
+branch = true
+source = ["companion"]
+patch = ["subprocess"]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+fail_under = 90
 
 [tool.ruff]
 line-length = 100

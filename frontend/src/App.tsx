@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { api } from './api/client'
 import type { Catalog, FilterOptions, LootItem, PreviewRequest, SavedPreset } from './api/client'
@@ -17,7 +17,12 @@ const tabs = [
 ] as const
 
 type Tab = (typeof tabs)[number]['id']
-type Action = ReturnType<typeof api.savePreset>
+const PRESET_PAGE_SIZE = 25
+const PRESETS_KEY = ['presets'] as const
+
+function previewKey(request: PreviewRequest) {
+  return ['preview', request] as const
+}
 
 function Header({ onOutput, onDownload }: { onOutput?: () => void; onDownload?: () => void }) {
   return (
@@ -106,6 +111,9 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
   const [tab, setTab] = useState<Tab>('preview')
   const [dialog, setDialog] = useState<'output' | 'custom'>()
   const cache = useQueryClient()
+  const activeImport = useRef<AbortController | null>(null)
+
+  useEffect(() => () => activeImport.current?.abort(), [])
 
   const request: PreviewRequest = {
     options,
@@ -115,26 +123,46 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
     customItems: items,
   }
   const preview = useQuery({
-    queryKey: ['preview', request],
+    queryKey: previewKey(request),
     queryFn: ({ signal }) => api.preview(request, signal),
     staleTime: 60_000,
     gcTime: 60_000,
   })
-  const presets = useQuery({
-    queryKey: ['presets'],
-    queryFn: ({ signal }) => api.presets(signal),
+  const presets = useInfiniteQuery({
+    queryKey: PRESETS_KEY,
+    initialPageParam: 0,
+    queryFn: ({ pageParam, signal }) =>
+      api.presets({ limit: PRESET_PAGE_SIZE, offset: pageParam }, signal),
+    getNextPageParam: (lastPage, _pages, offset) =>
+      lastPage.length === PRESET_PAGE_SIZE ? offset + PRESET_PAGE_SIZE : undefined,
     enabled: tab === 'configuration',
   })
   const save = useMutation({
-    mutationFn: (name: string): Action => api.savePreset({ name, options, catalog: imported }),
-    onSuccess: async () => cache.invalidateQueries({ queryKey: ['presets'] }),
+    mutationFn: api.savePreset,
+    onSuccess: async () => cache.invalidateQueries({ queryKey: PRESETS_KEY }),
   })
   const remove = useMutation({
-    mutationFn: (id: string) => api.deletePreset(id),
-    onSuccess: async () => cache.invalidateQueries({ queryKey: ['presets'] }),
+    mutationFn: api.deletePreset,
+    onSuccess: async () => cache.invalidateQueries({ queryKey: PRESETS_KEY }),
   })
 
+  function cancelImport() {
+    activeImport.current?.abort()
+    activeImport.current = null
+  }
+
+  function changeOptions(next: FilterOptions) {
+    cancelImport()
+    setOptions(next)
+  }
+
+  function changeAreaLevel(level: number | undefined) {
+    cancelImport()
+    setAreaLevel(level)
+  }
+
   function selectScenario(id: string) {
+    cancelImport()
     setScenarioId(id)
     setAreaLevel(undefined)
     setSelectedIndex(null)
@@ -142,6 +170,7 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
   }
 
   function adopt(next: Catalog | undefined, settings: FilterOptions) {
+    cancelImport()
     const nextCatalog = next ?? builtIn
     const chosen = initialScenario(nextCatalog, scenarioId) ?? ''
     setImported(next)
@@ -152,18 +181,31 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
     setShowHidden(nextCatalog.scenarios[chosen]?.compareFootprints ?? false)
   }
 
-  async function importConfig(next: Catalog) {
-    const nextScenario = initialScenario(next, scenarioId)
-    const candidate: PreviewRequest = {
-      catalog: next,
-      options: next.defaults,
-      scenarioId: nextScenario,
-      areaLevel: undefined,
-      customItems: items,
+  async function importConfig(readCatalog: () => Promise<Catalog>) {
+    cancelImport()
+    const controller = new AbortController()
+    activeImport.current = controller
+    try {
+      const next = await readCatalog()
+      if (controller.signal.aborted) return false
+      const candidate: PreviewRequest = {
+        catalog: next,
+        options: next.defaults,
+        scenarioId: initialScenario(next, scenarioId),
+        customItems: items,
+      }
+      const accepted = await api.preview(candidate, controller.signal)
+      if (controller.signal.aborted) return false
+      activeImport.current = null
+      cache.setQueryData(previewKey({ ...candidate, options: accepted.options }), accepted)
+      adopt(next, accepted.options)
+      return true
+    } catch (error) {
+      if (controller.signal.aborted) return false
+      throw error
+    } finally {
+      if (activeImport.current === controller) activeImport.current = null
     }
-    const accepted = await api.preview(candidate)
-    cache.setQueryData(['preview', candidate], accepted)
-    adopt(next, accepted.options)
   }
 
   function loadPreset(preset: SavedPreset) {
@@ -172,6 +214,7 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
 
   function addItem(item: LootItem) {
     if (items.length >= 100) return
+    cancelImport()
     setItems([...items, item])
     setSelectedIndex((catalog.scenarios[scenarioId]?.items.length ?? 0) + items.length)
     setShowHidden(true)
@@ -192,7 +235,7 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
         <div className="page-intro">
           <h1 className="intro-title">Loot filter</h1>
         </div>
-        <Settings catalog={catalog} options={options} onOptions={setOptions} />
+        <Settings catalog={catalog} options={options} onOptions={changeOptions} />
         <TabList tab={tab} onTab={setTab} />
         {preview.isPending && (
           <p className="status-line" role="status">
@@ -226,11 +269,12 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
               showHidden={showHidden}
               selectedIndex={selectedIndex}
               onScenario={selectScenario}
-              onAreaLevel={setAreaLevel}
+              onAreaLevel={changeAreaLevel}
               onShowHidden={setShowHidden}
               onSelected={setSelectedIndex}
               onCustomItem={() => setDialog('custom')}
               onRemoveCustomItem={(index) => {
+                cancelImport()
                 setItems(items.filter((_, position) => position !== index))
                 setSelectedIndex(null)
               }}
@@ -244,7 +288,7 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
           hidden={tab !== 'currency'}
         >
           {tab === 'currency' && (
-            <Currency preview={available} areaLevel={areaLevel} onAreaLevel={setAreaLevel} />
+            <Currency preview={available} areaLevel={areaLevel} onAreaLevel={changeAreaLevel} />
           )}
         </section>
         <section
@@ -261,23 +305,24 @@ function Workshop({ builtIn }: { builtIn: Catalog }) {
           aria-labelledby="tab-configuration"
           hidden={tab !== 'configuration'}
         >
-          {tab === 'configuration' && (
-            <Configuration
-              catalog={catalog}
-              options={options}
-              presets={presets.data}
-              presetError={presets.error}
-              onApply={importConfig}
-              onReset={() => adopt(undefined, builtIn.defaults)}
-              onSave={async (name) => {
-                await save.mutateAsync(name)
-              }}
-              onLoad={loadPreset}
-              onDelete={async (preset) => {
-                await remove.mutateAsync(preset.id)
-              }}
-            />
-          )}
+          <Configuration
+            catalog={catalog}
+            options={options}
+            presets={presets.data?.pages.flat()}
+            presetError={presets.error}
+            loadingMorePresets={presets.isFetchingNextPage}
+            onMorePresets={presets.hasNextPage ? () => void presets.fetchNextPage() : undefined}
+            onRetryPresets={() => void presets.refetch()}
+            onApply={importConfig}
+            onReset={() => adopt(undefined, builtIn.defaults)}
+            onSave={async (name) => {
+              await save.mutateAsync({ name, options, catalog: imported })
+            }}
+            onLoad={loadPreset}
+            onDelete={async (preset) => {
+              await remove.mutateAsync(preset.id)
+            }}
+          />
         </section>
       </main>
       {dialog === 'custom' && (

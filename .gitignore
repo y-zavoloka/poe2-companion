@@ -6,6 +6,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .coverage
+.coverage.*
+/backend/coverage.json
 htmlcov/
 *.egg-info/
 node_modules/
