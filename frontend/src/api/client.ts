@@ -1,0 +1,22 @@
+import { createPreset, deletePreset, getCatalog, listPresets, previewFilter } from './generated'
+import type { PresetCreate, PreviewRequest } from './generated'
+
+export type {
+  Catalog,
+  FilterOptions,
+  FilterStyle,
+  ItemPreview,
+  LootItem,
+  PresetCreate,
+  PreviewRequest,
+  PreviewResponse,
+  SavedPreset,
+} from './generated'
+
+export const api = {
+  catalog: (signal?: AbortSignal) => getCatalog({ signal }),
+  preview: (body: PreviewRequest, signal?: AbortSignal) => previewFilter(body, { signal }),
+  presets: (signal?: AbortSignal) => listPresets(undefined, { signal }),
+  savePreset: (body: PresetCreate) => createPreset(body),
+  deletePreset: (presetId: string) => deletePreset(presetId),
+}

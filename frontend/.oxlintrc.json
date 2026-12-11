@@ -1,0 +1,7 @@
+{
+  "plugins": ["react", "typescript", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": ["src/api/generated.ts"]
+}

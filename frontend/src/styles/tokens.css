@@ -1,0 +1,295 @@
+/* Mocha values. Keep palette values here so components can use color roles. */
+:root {
+  --poe-ref-color-neutral-0: #0a0811;
+  --poe-ref-color-neutral-5: #11111b;
+  --poe-ref-color-neutral-10: #161621;
+  --poe-ref-color-neutral-12: #181825;
+  --poe-ref-color-neutral-17: #1e1e2e;
+  --poe-ref-color-neutral-22: #252536;
+  --poe-ref-color-neutral-28: #2f3044;
+  --poe-ref-color-neutral-30: #35364a;
+  --poe-ref-color-neutral-42: #51536d;
+  --poe-ref-color-neutral-55: #70738e;
+  --poe-ref-color-neutral-70: #9399b2;
+  --poe-ref-color-neutral-77: #a6adc8;
+  --poe-ref-color-neutral-85: #cdd6f4;
+  --poe-ref-color-neutral-90: #e5e8fa;
+  --poe-ref-color-neutral-96: #f3f1fe;
+  --poe-ref-color-peach-40: #705447;
+  --poe-ref-color-peach-80: #fab387;
+  --poe-ref-color-peach-90: #ffc49f;
+  --poe-ref-color-plum-18: #221b20;
+  --poe-ref-color-plum-22: #262034;
+  --poe-ref-color-plum-25: #302738;
+  --poe-ref-color-plum-40: #443044;
+  --poe-ref-color-mauve-80: #cba6f7;
+  --poe-ref-color-mint-25: #222d2d;
+  --poe-ref-color-mint-44: #5a6656;
+  --poe-ref-color-mint-85: #a6e3a1;
+  --poe-ref-color-pink-75: #f38ba8;
+  --poe-ref-color-pink-90: #f5c2e7;
+  --poe-ref-color-brown-60: #a67f69;
+  --poe-ref-color-blue-75: #89b4fa;
+  --poe-ref-color-cream-95: #f5e0dc;
+  --poe-ref-color-yellow-90: #f9e2af;
+  --poe-ref-color-cyan-85: #94e2d5;
+  --poe-ref-color-black: #000;
+
+  --poe-ref-type-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --poe-ref-type-mono:
+    ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --poe-ref-type-item: 'Fontin Small Caps', Georgia, serif;
+  --poe-ref-type-scale-xs: 0.75rem;
+  --poe-ref-type-scale-sm: 0.8125rem;
+  --poe-ref-type-scale-md: 0.875rem;
+  --poe-ref-type-scale-lg: 1rem;
+  --poe-ref-type-scale-xl: 1.0625rem;
+  --poe-ref-type-scale-2xl: 1.15rem;
+  --poe-ref-type-display: clamp(2rem, 3vw, 2.8rem);
+  --poe-ref-weight-regular: 400;
+  --poe-ref-weight-medium: 500;
+  --poe-ref-weight-semibold: 650;
+  --poe-ref-weight-bold: 700;
+  --poe-ref-line-tight: 1.1;
+  --poe-ref-line-normal: 1.5;
+
+  --poe-ref-unit-1: 0.25rem;
+  --poe-ref-unit-2: 0.5rem;
+  --poe-ref-unit-3: 0.75rem;
+  --poe-ref-unit-4: 1rem;
+  --poe-ref-unit-5: 1.25rem;
+  --poe-ref-unit-6: 1.5rem;
+  --poe-ref-unit-8: 2rem;
+  --poe-ref-curve-xs: 0.25rem;
+  --poe-ref-curve-sm: 0.375rem;
+  --poe-ref-curve-md: 0.5rem;
+  --poe-ref-curve-lg: 0.75rem;
+  --poe-ref-curve-pill: 100vmax;
+}
+
+/* System roles are shared by panels, inputs, tabs, dialogs and status content. */
+:root {
+  color-scheme: dark;
+  --poe-sys-color-surface: var(--poe-ref-color-neutral-5);
+  --poe-sys-color-surface-low: var(--poe-ref-color-neutral-10);
+  --poe-sys-color-surface-container: var(--poe-ref-color-neutral-12);
+  --poe-sys-color-surface-high: var(--poe-ref-color-neutral-17);
+  --poe-sys-color-surface-highest: var(--poe-ref-color-neutral-22);
+  --poe-sys-color-on-surface: var(--poe-ref-color-neutral-90);
+  --poe-sys-color-on-surface-strong: var(--poe-ref-color-neutral-96);
+  --poe-sys-color-on-surface-variant: var(--poe-ref-color-neutral-77);
+  --poe-sys-color-on-surface-quiet: var(--poe-ref-color-neutral-70);
+  --poe-sys-color-divider: var(--poe-ref-color-neutral-28);
+  --poe-sys-color-outline-variant: var(--poe-ref-color-neutral-30);
+  --poe-sys-color-outline: var(--poe-ref-color-neutral-42);
+  --poe-sys-color-outline-hover: var(--poe-ref-color-neutral-55);
+  --poe-sys-color-primary: var(--poe-ref-color-peach-80);
+  --poe-sys-color-primary-hover: var(--poe-ref-color-peach-90);
+  --poe-sys-color-on-primary: var(--poe-ref-color-plum-18);
+  --poe-sys-color-secondary: var(--poe-ref-color-mauve-80);
+  --poe-sys-color-success: var(--poe-ref-color-mint-85);
+  --poe-sys-color-success-container: var(--poe-ref-color-mint-25);
+  --poe-sys-color-success-outline: var(--poe-ref-color-mint-44);
+  --poe-sys-color-error: var(--poe-ref-color-pink-75);
+  --poe-sys-color-focus: var(--poe-sys-color-primary-hover);
+  --poe-sys-color-scrim: color-mix(in srgb, var(--poe-ref-color-neutral-0) 72%, transparent);
+  --poe-sys-color-shadow: var(--poe-ref-color-black);
+  --poe-sys-color-state-hover: color-mix(in srgb, var(--poe-sys-color-on-surface) 8%, transparent);
+  --poe-sys-color-state-selected: color-mix(
+    in srgb,
+    var(--poe-sys-color-on-surface) 12%,
+    transparent
+  );
+  --poe-sys-effect-spotlight: linear-gradient(
+    105deg,
+    var(--poe-ref-color-plum-22),
+    var(--poe-sys-color-surface-container) 75%
+  );
+  --poe-sys-effect-page: radial-gradient(
+    ellipse at 26% -40%,
+    var(--poe-ref-color-plum-22),
+    transparent 66%
+  );
+  --poe-sys-drop-effect-brown: var(--poe-ref-color-brown-60);
+  --poe-sys-drop-effect-red: var(--poe-ref-color-pink-75);
+  --poe-sys-drop-effect-green: var(--poe-ref-color-mint-85);
+  --poe-sys-drop-effect-blue: var(--poe-ref-color-blue-75);
+  --poe-sys-drop-effect-white: var(--poe-ref-color-cream-95);
+  --poe-sys-drop-effect-yellow: var(--poe-ref-color-yellow-90);
+  --poe-sys-drop-effect-cyan: var(--poe-ref-color-cyan-85);
+  --poe-sys-drop-effect-grey: var(--poe-ref-color-neutral-77);
+  --poe-sys-drop-effect-orange: var(--poe-ref-color-peach-80);
+  --poe-sys-drop-effect-pink: var(--poe-ref-color-pink-90);
+  --poe-sys-drop-effect-purple: var(--poe-ref-color-mauve-80);
+
+  --poe-sys-type-family-ui: var(--poe-ref-type-sans);
+  --poe-sys-type-family-code: var(--poe-ref-type-mono);
+  --poe-sys-type-family-game: var(--poe-ref-type-item);
+  --poe-sys-type-size-caption: var(--poe-ref-type-scale-xs);
+  --poe-sys-type-size-detail: var(--poe-ref-type-scale-sm);
+  --poe-sys-type-size-label: var(--poe-ref-type-scale-md);
+  --poe-sys-type-size-body: var(--poe-ref-type-scale-lg);
+  --poe-sys-type-size-title: var(--poe-ref-type-scale-xl);
+  --poe-sys-type-size-title-large: var(--poe-ref-type-scale-2xl);
+  --poe-sys-type-size-display: var(--poe-ref-type-display);
+  --poe-sys-type-weight-body: var(--poe-ref-weight-regular);
+  --poe-sys-type-weight-input: var(--poe-ref-weight-medium);
+  --poe-sys-type-weight-label: var(--poe-ref-weight-semibold);
+  --poe-sys-type-weight-title: var(--poe-ref-weight-bold);
+  --poe-sys-type-line-body: var(--poe-ref-line-normal);
+  --poe-sys-type-line-title: var(--poe-ref-line-tight);
+
+  --poe-sys-space-xs: var(--poe-ref-unit-1);
+  --poe-sys-space-sm: var(--poe-ref-unit-2);
+  --poe-sys-space-md: var(--poe-ref-unit-3);
+  --poe-sys-space-lg: var(--poe-ref-unit-4);
+  --poe-sys-space-xl: var(--poe-ref-unit-5);
+  --poe-sys-space-2xl: var(--poe-ref-unit-6);
+  --poe-sys-space-3xl: var(--poe-ref-unit-8);
+  --poe-sys-size-control: 2.5rem;
+  --poe-sys-size-control-compact: 2.125rem;
+  --poe-sys-size-content: 90rem;
+  --poe-sys-shape-xs: var(--poe-ref-curve-xs);
+  --poe-sys-shape-sm: var(--poe-ref-curve-sm);
+  --poe-sys-shape-md: var(--poe-ref-curve-md);
+  --poe-sys-shape-lg: var(--poe-ref-curve-lg);
+  --poe-sys-shape-pill: var(--poe-ref-curve-pill);
+  --poe-sys-focus-ring: 2px solid var(--poe-sys-color-focus);
+  --poe-sys-focus-offset: 3px;
+
+  font-family: var(--poe-sys-type-family-ui);
+  font-synthesis: none;
+}
+
+/* Component roles link to system decisions. Intrinsic scene textures live with the loot board. */
+:root {
+  --poe-comp-header-container: color-mix(
+    in srgb,
+    var(--poe-sys-color-surface-container) 90%,
+    transparent
+  );
+  --poe-comp-header-outline: var(--poe-sys-color-outline-variant);
+  --poe-comp-brand-outline: var(--poe-ref-color-peach-40);
+  --poe-comp-brand-icon: var(--poe-sys-color-primary-hover);
+  --poe-comp-brand-container: linear-gradient(
+    145deg,
+    var(--poe-ref-color-plum-40),
+    var(--poe-ref-color-plum-25)
+  );
+  --poe-comp-button-container: var(--poe-sys-color-surface-highest);
+  --poe-comp-button-container-hover: color-mix(
+    in srgb,
+    var(--poe-sys-color-on-surface) 7%,
+    var(--poe-comp-button-container)
+  );
+  --poe-comp-button-label: var(--poe-sys-color-on-surface);
+  --poe-comp-button-outline: var(--poe-sys-color-outline);
+  --poe-comp-button-outline-hover: var(--poe-sys-color-outline-hover);
+  --poe-comp-button-primary-container: var(--poe-sys-color-primary);
+  --poe-comp-button-primary-container-hover: var(--poe-sys-color-primary-hover);
+  --poe-comp-button-primary-label: var(--poe-sys-color-on-primary);
+  --poe-comp-button-height: var(--poe-sys-size-control);
+  --poe-comp-button-height-compact: var(--poe-sys-size-control-compact);
+  --poe-comp-button-shape: var(--poe-sys-shape-md);
+  --poe-comp-button-text-size: var(--poe-sys-type-size-label);
+  --poe-comp-card-container: var(--poe-sys-color-surface-container);
+  --poe-comp-card-outline: var(--poe-sys-color-outline-variant);
+  --poe-comp-card-shape: var(--poe-sys-shape-lg);
+  --poe-comp-card-padding: var(--poe-sys-space-lg);
+  --poe-comp-field-container: var(--poe-sys-color-surface-low);
+  --poe-comp-field-label: var(--poe-sys-color-on-surface-variant);
+  --poe-comp-field-text: var(--poe-sys-color-on-surface);
+  --poe-comp-field-outline: var(--poe-sys-color-outline-variant);
+  --poe-comp-field-shape: var(--poe-sys-shape-sm);
+  --poe-comp-field-height: var(--poe-sys-size-control);
+  --poe-comp-field-check: var(--poe-sys-color-primary);
+  --poe-comp-tab-indicator: var(--poe-sys-color-primary);
+  --poe-comp-tab-selected-label: var(--poe-sys-color-primary-hover);
+  --poe-comp-tab-label: var(--poe-sys-color-on-surface-variant);
+  --poe-comp-tab-state-hover: var(--poe-sys-color-state-hover);
+  --poe-comp-code-container: var(--poe-sys-color-surface-low);
+  --poe-comp-code-chip-container: var(--poe-ref-color-plum-25);
+  --poe-comp-code-chip-text: var(--poe-sys-color-primary-hover);
+  --poe-comp-dialog-container: var(--poe-sys-color-surface-container);
+  --poe-comp-dialog-scrim: var(--poe-sys-color-scrim);
+  --poe-comp-dialog-depth: 0 15px 80px var(--poe-sys-color-scrim);
+  --poe-comp-dialog-outline: var(--poe-sys-color-outline);
+  --poe-comp-dialog-shape: var(--poe-sys-shape-lg);
+  --poe-comp-status-positive-container: var(--poe-sys-color-success-container);
+  --poe-comp-status-positive-label: var(--poe-sys-color-success);
+  --poe-comp-status-positive-outline: var(--poe-sys-color-success-outline);
+  --poe-comp-status-muted-container: var(--poe-sys-color-surface-highest);
+  --poe-comp-status-muted-label: var(--poe-sys-color-on-surface-variant);
+  --poe-comp-status-muted-outline: var(--poe-sys-color-outline);
+
+  --poe-comp-loot-default-text: var(--poe-ref-color-neutral-85);
+  --poe-comp-loot-default-container: color-mix(
+    in srgb,
+    var(--poe-sys-color-surface-container) 91%,
+    transparent
+  );
+  --poe-comp-loot-untargeted-text: var(--poe-sys-color-on-surface-variant);
+  --poe-comp-loot-untargeted-container: color-mix(
+    in srgb,
+    var(--poe-sys-color-surface-highest) 90%,
+    transparent
+  );
+  --poe-comp-loot-untargeted-outline: var(--poe-sys-color-outline-hover);
+  --poe-comp-loot-tier-text: var(--poe-sys-color-secondary);
+  --poe-comp-loot-font-scale: 0.04rem;
+  --poe-comp-loot-light-beam: var(--poe-sys-drop-effect-white);
+  --poe-comp-loot-shadow: 0 3px 7px color-mix(in srgb, var(--poe-sys-color-shadow) 33%, transparent);
+  --poe-comp-loot-readability-shadow:
+    0 1px 3px var(--poe-sys-color-shadow), 0 1px 5px var(--poe-sys-color-shadow);
+  --poe-comp-loot-outline-selected: color-mix(
+    in srgb,
+    var(--poe-sys-drop-effect-white) 70%,
+    transparent
+  );
+  --poe-comp-loot-effect-brown: var(--poe-sys-drop-effect-brown);
+  --poe-comp-loot-effect-red: var(--poe-sys-drop-effect-red);
+  --poe-comp-loot-effect-green: var(--poe-sys-drop-effect-green);
+  --poe-comp-loot-effect-blue: var(--poe-sys-drop-effect-blue);
+  --poe-comp-loot-effect-white: var(--poe-sys-drop-effect-white);
+  --poe-comp-loot-effect-yellow: var(--poe-sys-drop-effect-yellow);
+  --poe-comp-loot-effect-cyan: var(--poe-sys-drop-effect-cyan);
+  --poe-comp-loot-effect-grey: var(--poe-sys-drop-effect-grey);
+  --poe-comp-loot-effect-orange: var(--poe-sys-drop-effect-orange);
+  --poe-comp-loot-effect-pink: var(--poe-sys-drop-effect-pink);
+  --poe-comp-loot-effect-purple: var(--poe-sys-drop-effect-purple);
+
+  --poe-comp-loot-stone-base: #1e242a;
+  --poe-comp-loot-stone-texture:
+    radial-gradient(circle at 43% 47%, #354044b0, transparent 61%),
+    radial-gradient(ellipse at 77% 100%, #3933279e, transparent 45%),
+    radial-gradient(ellipse at 12% 16%, #3936249e, transparent 51%),
+    repeating-linear-gradient(147deg, transparent 0 4px, #0d11131f 5px 6px, transparent 7px 22px),
+    repeating-linear-gradient(29deg, transparent 0 43px, #11131654 45px 46px, transparent 48px 94px);
+  --poe-comp-loot-light-base: #74745f;
+  --poe-comp-loot-light-texture:
+    radial-gradient(ellipse at 52% 35%, #b7ae8b, transparent 72%),
+    radial-gradient(ellipse at 6% 0%, #908d6c, transparent 60%),
+    radial-gradient(ellipse at 84% 100%, #575d56, transparent 57%),
+    repeating-linear-gradient(147deg, transparent 0 4px, #38382d29 5px 6px, transparent 7px 22px),
+    repeating-linear-gradient(29deg, transparent 0 40px, #3633273b 42px 44px, transparent 46px 84px);
+  --poe-comp-loot-ash-base: #292425;
+  --poe-comp-loot-ash-texture:
+    radial-gradient(ellipse at 8% 100%, #7450449c, transparent 52%),
+    radial-gradient(ellipse at 87% 11%, #594741a6, transparent 61%),
+    repeating-linear-gradient(153deg, transparent 0 6px, #130f103a 7px 9px, transparent 10px 21px),
+    repeating-linear-gradient(
+      33deg,
+      transparent 0 54px,
+      #10101541 57px 59px,
+      transparent 61px 104px
+    );
+  --poe-comp-loot-ground-effect:
+    radial-gradient(ellipse at 5% 18%, transparent 0 18%, #0a0c15 96%),
+    repeating-radial-gradient(
+      ellipse at 10% 22%,
+      #b1a39d36 0 1px,
+      #1313155c 2px 3px,
+      transparent 4px 8px
+    );
+}

@@ -1,0 +1,42 @@
+[project]
+name = "poe2-companion-api"
+version = "0.1.0"
+description = "Loot filter compilation, preview, and preset storage for PoE 2 Companion"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "alembic>=1.17,<2",
+    "fastapi>=0.121,<1",
+    "fastapi-swagger==0.4.68",
+    "psycopg[binary]>=3.3,<4",
+    "pydantic>=2.12,<3",
+    "sqlalchemy>=2.0.44,<3",
+    "starlette>=1.10,<2",
+    "uvicorn>=0.38,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2",
+    "jsonschema>=4.26,<5",
+    "openapi-spec-validator>=0.7.2,<1",
+    "pytest>=8.4,<10",
+    "ruff>=0.14,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/companion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["postgres: requires TEST_DATABASE_URL pointing to a PostgreSQL test database"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
